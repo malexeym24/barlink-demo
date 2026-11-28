@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="theme-color" content="#faf6ee">
+<title>Green Room Poblenou · Demo BARLINK</title>
+<meta property="og:title" content="Green Room Poblenou · Demo BARLINK">
+<meta property="og:description" content="La carta en el móvil: el cliente escanea el QR de la mesa, pide y paga.">
+<meta property="og:image" content="https://malexeym24.github.io/barlink-demo/greenroom/img/gr/cover.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BARLINK demo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+/* Layout: one phone-width column (max 480px) centred on any screen. Screens: bar picker (hub) -> welcome -> menu -> checkout -> status.
+   Sheets slide up from the bottom; history entries make the phone's Back gesture close a sheet or step back one screen.
+   Tokens copied from the live BARLINK guest page (light = derived theme, dark = canonical). */
+:root {
+  --bg: #f0ebe0;
+  --surface: #faf6ee;
+  --card: #ffffff;
+  --card-border: rgba(31,24,14,0.09);
+  --line: rgba(38,30,20,0.08);
+  --line-2: rgba(38,30,20,0.16);
+  --text: #211a12;
+  --text-2: rgba(38,30,20,0.7);
+  --text-3: rgba(38,30,20,0.45);
+  --brass: #a97a1e;
+  --brass-num: #7d5a14;
+  --cta: #241c11;
+  --cta-text: #f8f0dc;
+  --ok: #276b41;
+  --ok-bg: rgba(46,122,74,0.14);
+  --chip: #ffffff;
+  --scrim: rgba(20,15,8,0.45);
+  --desk: #2b241b;
+  --paper: #fffdf7;
+  --ink: #161310;
+  --ph: #e6dfd2;
+  --font: "Manrope", "Avenir Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r: 14px;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #080706; --surface: #100d09; --card: #15110b; --card-border: rgba(224,163,62,0.17);
+    --line: rgba(244,236,224,0.08); --line-2: rgba(244,236,224,0.16);
+    --text: #fbf6ec; --text-2: rgba(244,236,224,0.62); --text-3: rgba(244,236,224,0.45);
+    --brass: #e0a33e; --brass-num: #e9c578; --cta: #e0a33e; --cta-text: #19120a;
+    --ok: #6cc08a; --ok-bg: rgba(108,192,138,0.15); --chip: #14100b; --scrim: rgba(0,0,0,0.6);
+    --desk: #000000; --ph: #1d1810; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #080706; --surface: #100d09; --card: #15110b; --card-border: rgba(224,163,62,0.17);
+  --line: rgba(244,236,224,0.08); --line-2: rgba(244,236,224,0.16);
+  --text: #fbf6ec; --text-2: rgba(244,236,224,0.62); --text-3: rgba(244,236,224,0.45);
+  --brass: #e0a33e; --brass-num: #e9c578; --cta: #e0a33e; --cta-text: #19120a;
+  --ok: #6cc08a; --ok-bg: rgba(108,192,138,0.15); --chip: #14100b; --scrim: rgba(0,0,0,0.6);
+  --desk: #000000; --ph: #1d1810; color-scheme: dark;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.4; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, .item:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+img { display: block; }
+.app { max-width: 480px; margin: 0 auto; min-height: 100%; position: relative; }
+.pad { padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.price { color: var(--brass-num); font-weight: 800; font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-2); }
+.faint { color: var(--text-3); }
+.demo-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; letter-spacing: .12em; color: var(--text-2); background: var(--chip); border: 1px solid var(--line-2); border-radius: 999px; padding: 2px 10px; }
+.cta { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; border-radius: 12px; background: var(--cta); color: var(--cta-text); font-weight: 700; font-size: 15px; }
+.cta[disabled] { opacity: .35; cursor: not-allowed; }
+.ghost { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--card); font-weight: 600; }
+
+/* Hub: pick a bar */
+.hub { padding-block: calc(16px + env(safe-area-inset-top, 0px)) 40px; }
+.brand { display: flex; align-items: center; justify-content: space-between; }
+.wordmark { font-weight: 800; letter-spacing: .24em; font-size: 13px; color: var(--brass); }
+.hub h1 { font-size: 27px; font-weight: 800; margin: 22px 0 6px; letter-spacing: -.01em; text-wrap: balance; }
+.hub .lead { color: var(--text-2); margin: 0 0 20px; text-wrap: pretty; }
+.barcards { display: grid; gap: 16px; }
+.barcard { display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; overflow: hidden; padding: 0; box-shadow: 0 6px 22px rgba(60,40,10,.07); }
+.barcard .ph { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; background: var(--ph); }
+.barcard .bi { display: flex; gap: 12px; align-items: center; padding: 12px 14px 14px; }
+.barcard .lg { width: 52px; height: 52px; border-radius: 13px; border: 2px solid var(--card); background: #fff; object-fit: contain; margin-top: -38px; box-shadow: 0 4px 14px rgba(0,0,0,.18); flex: none; }
+.barcard .tx { min-width: 0; flex: 1; }
+.barcard b { display: block; font-size: 17px; font-weight: 800; }
+.barcard .sub { display: block; font-size: 12.5px; color: var(--text-2); }
+.barcard .meta { display: block; font-size: 12px; color: var(--text-3); margin-top: 3px; }
+.barcard .go { width: 36px; height: 36px; border-radius: 10px; background: var(--cta); color: var(--cta-text); display: grid; place-items: center; font-size: 18px; flex: none; }
+.hub .fine { text-align: center; margin-top: 22px; }
+
+/* Welcome */
+.welcome { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; padding-bottom: 28px; text-align: center; }
+.hero { position: relative; height: 40vh; min-height: 230px; max-height: 340px; background: var(--ph); overflow: hidden; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.28), rgba(0,0,0,0) 32%, rgba(0,0,0,0) 55%, var(--bg)); }
+.hero .topbar { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+.pillbtn { font-size: 12px; font-weight: 700; background: rgba(255,255,255,.9); color: #211a12; border-radius: 999px; padding: 6px 12px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.welcome .mid { position: relative; z-index: 1; margin-top: -58px; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 360px; align-self: center; }
+.logo-xl { width: 104px; height: 104px; border-radius: 24px; background: #fff; box-shadow: 0 10px 30px rgba(60,40,10,.18); display: grid; place-items: center; overflow: hidden; border: 3px solid var(--bg); }
+.logo-xl img { width: 92px; height: 92px; object-fit: contain; }
+.welcome h1 { margin: 4px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+.table-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+.table-chip b { color: var(--brass-num); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-bg); }
+.welcome .cta { margin-top: 10px; }
+.welcome .foot { font-size: 11.5px; color: var(--text-3); display: grid; gap: 4px; margin-top: 26px; }
+
+/* Header + menu */
+.hdr { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.hdr .pillrow { display: flex; justify-content: center; padding-top: 6px; }
+.hdr .row { display: flex; align-items: center; gap: 10px; padding-block: 6px 10px; }
+.logo-s { width: 38px; height: 38px; border-radius: 10px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; flex: none; }
+.logo-s img { width: 34px; height: 34px; object-fit: contain; }
+.hdr .who { min-width: 0; flex: 1; }
+.hdr .who b { display: block; font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hdr .who span { font-size: 12px; color: var(--text-2); display: inline-flex; align-items: center; gap: 6px; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--brass); color: var(--cta-text); display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: none; }
+.avatar.empty { background: var(--chip); color: var(--text-3); border: 1px solid var(--line-2); }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-block: 0 10px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--chip); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.chip.on { background: var(--cta); color: var(--cta-text); border-color: var(--cta); }
+.search { padding-block: 12px 4px; }
+.search input { width: 100%; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 0 14px 0 38px; font: inherit; font-size: 15px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 13px center; }
+.sec { scroll-margin-top: 130px; padding-block: 14px 2px; }
+.sec h2 { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+.sec .cnote { margin: -4px 0 10px; font-size: 12.5px; color: var(--text-2); }
+.items { display: grid; gap: 10px; }
+.item { display: flex; gap: 12px; align-items: flex-end; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--r); padding: 13px 13px 13px 15px; text-align: left; width: 100%; cursor: pointer; }
+.item .txt { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.item .nm { font-weight: 700; font-size: 15px; }
+.item .ds { font-size: 12.5px; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.item .pr { margin-top: 4px; font-size: 15px; }
+.item .pr small { font-weight: 500; color: var(--text-3); font-size: 12px; margin-left: 4px; }
+.item.ph { align-items: stretch; padding: 10px 10px 10px 15px; }
+.item.ph .txt { align-content: center; }
+.thumb { position: relative; width: 104px; height: 104px; flex: none; border-radius: 12px; overflow: hidden; background: var(--ph); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb .add { position: absolute; right: 6px; bottom: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.thumb .qtybadge { position: absolute; left: 6px; top: 6px; min-width: 26px; height: 26px; font-size: 13px; border-radius: 8px; }
+.add { width: 34px; height: 34px; border-radius: 10px; background: var(--cta); color: var(--cta-text); display: grid; place-items: center; flex: none; font-size: 20px; line-height: 1; }
+.qtybadge { min-width: 34px; height: 34px; border-radius: 10px; background: var(--brass); color: var(--cta-text); display: grid; place-items: center; font-weight: 800; flex: none; padding: 0 8px; }
+.empty-search { padding: 40px 0; text-align: center; color: var(--text-3); }
+.spacer { height: 110px; }
+.feat { padding-block: 12px 2px; }
+.feat h2 { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+.featrow { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; scroll-snap-type: x mandatory; }
+.featrow::-webkit-scrollbar { display: none; }
+.fcard { flex: none; width: 148px; scroll-snap-align: start; display: grid; text-align: left; background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; overflow: hidden; padding: 0 0 10px; }
+.fcard img { width: 100%; height: 124px; object-fit: cover; background: var(--ph); }
+.fcard .fn { padding: 8px 10px 2px; font-weight: 700; font-size: 13.5px; line-height: 1.25; }
+.fcard .fp { padding: 0 10px; font-size: 13.5px; }
+.fcard .fp small { display: none; }
+.cbanner { margin: 0 0 10px; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 7; background: var(--ph); }
+.cbanner img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Cart bar */
+.cartbar { position: fixed; z-index: 25; bottom: 0; left: 50%; transform: translateX(-50%); width: min(480px, 100%); padding: 10px var(--gutter-r) calc(10px + env(safe-area-inset-bottom, 0px)) var(--gutter-l); background: linear-gradient(to top, var(--bg) 70%, transparent); }
+.cartbar .cta { justify-content: space-between; padding: 0 18px; }
+.cartbar .n { background: var(--cta-text); color: var(--cta); border-radius: 999px; min-width: 24px; height: 24px; display: inline-grid; place-items: center; font-size: 13px; font-weight: 800; padding: 0 7px; }
+
+/* Sheets */
+.scrim { position: fixed; inset: 0; z-index: 40; background: var(--scrim); display: flex; align-items: flex-end; justify-content: center; animation: fade .18s ease-out; }
+.sheet { position: relative; width: min(480px, 100%); max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-radius: 22px 22px 0 0; padding: 8px var(--gutter-r) calc(18px + env(safe-area-inset-bottom, 0px)) var(--gutter-l); animation: up .22s cubic-bezier(.2,.8,.2,1); }
+.handle { width: 40px; height: 4px; border-radius: 4px; background: var(--line-2); margin: 4px auto 12px; }
+.x { position: absolute; top: 10px; right: 12px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; background: var(--chip); border: 1px solid var(--line-2); display: grid; place-items: center; font-size: 20px; line-height: 1; color: var(--text-2); }
+.shimg { margin: 0 0 14px; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; max-height: 44vh; background: var(--ph); }
+.shimg img { width: 100%; height: 100%; object-fit: cover; }
+.sheet h3 { margin: 0; font-size: 20px; font-weight: 800; text-wrap: balance; padding-right: 36px; }
+.sheet .shimg + .faint + h3, .sheet .shimg ~ h3 { padding-right: 0; }
+.sheet .lead { margin: 6px 0 0; color: var(--text-2); font-size: 14px; }
+.opts { display: grid; gap: 8px; margin-top: 16px; }
+.opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--card); font-weight: 600; text-align: left; }
+.opt.on { border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); }
+.opt .r { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line-2); flex: none; }
+.opt.on .r { border-color: var(--brass); background: radial-gradient(var(--brass) 45%, transparent 50%); }
+.lbl { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin: 18px 0 8px; }
+textarea, .field { width: 100%; border-radius: 12px; border: 1px solid var(--line-2); background: var(--card); color: var(--text); font: inherit; font-size: 16px; padding: 12px 14px; }
+textarea { min-height: 64px; resize: vertical; }
+.stepper { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); padding: 3px; }
+.stepper button { width: 36px; height: 36px; border-radius: 9px; font-size: 20px; font-weight: 700; display: grid; place-items: center; }
+.stepper span { min-width: 26px; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sheet-actions { display: flex; gap: 10px; align-items: center; margin-top: 20px; }
+.sheet-actions .cta { flex: 1; }
+
+/* Checkout */
+.bar { display: flex; align-items: center; gap: 10px; padding-block: 10px; }
+.back { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--card); display: grid; place-items: center; font-size: 18px; flex: none; }
+.bar h1 { margin: 0; font-size: 19px; font-weight: 800; }
+.bar small { display: block; color: var(--text-2); font-size: 12.5px; }
+.block { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--r); padding: 4px 14px; }
+.line { display: flex; align-items: center; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.line:last-child { border-bottom: 0; }
+.line .mini { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; background: var(--ph); flex: none; }
+.line .txt { flex: 1; min-width: 0; }
+.line .nm { font-weight: 700; }
+.line .meta { font-size: 12.5px; color: var(--text-2); }
+.line .stepper { padding: 2px; }
+.line .stepper button { width: 30px; height: 30px; font-size: 17px; }
+.upsell { display: flex; gap: 8px; overflow-x: auto; padding-block: 2px 4px; scrollbar-width: none; }
+.upsell::-webkit-scrollbar { display: none; }
+.up { flex: none; display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 7px 8px 7px 8px; font-size: 13.5px; font-weight: 600; }
+.up img { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; }
+.up .nm { padding-left: 4px; }
+.up .price { font-size: 13px; }
+.up .add { width: 28px; height: 28px; font-size: 17px; border-radius: 8px; }
+.sum { display: grid; gap: 8px; padding-block: 14px; }
+.sum div { display: flex; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; }
+.sum .tot { font-size: 18px; font-weight: 800; padding-top: 8px; border-top: 1px solid var(--line); }
+.info { font-size: 12.5px; color: var(--text-2); background: var(--surface); border: 1px dashed var(--line-2); border-radius: 12px; padding: 10px 12px; }
+.stack { display: grid; gap: 14px; padding-block: 4px 140px; }
+.stack > * { min-width: 0; } /* grid items may shrink: the "¿Algo más?" strip scrolls instead of widening the page */
+.paybar { position: fixed; z-index: 25; bottom: 0; left: 50%; transform: translateX(-50%); width: min(480px, 100%); padding: 10px var(--gutter-r) calc(12px + env(safe-area-inset-bottom, 0px)) var(--gutter-l); background: linear-gradient(to top, var(--bg) 75%, transparent); display: grid; gap: 6px; }
+.paybar .note { text-align: center; font-size: 11.5px; color: var(--text-3); }
+
+/* Payment sheet */
+.amount { font-size: 34px; font-weight: 800; letter-spacing: -.01em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.pm { display: grid; gap: 10px; margin-top: 16px; }
+.pm button { min-height: 52px; border-radius: 12px; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.pm .apple { background: #000; color: #fff; }
+.pm .google { background: #fff; color: #1f1f1f; border: 1px solid #d6d6d6; }
+.pm .bizum { background: #05c3dd; color: #04313a; }
+.pm .card { background: var(--card); border: 1px solid var(--line-2); color: var(--text); }
+.cardform { display: grid; gap: 8px; margin-top: 4px; }
+.cardform .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.secure { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; font-size: 12px; color: var(--text-3); }
+.sim { margin-top: 10px; text-align: center; font-size: 12px; color: var(--brass); font-weight: 600; }
+
+/* Processing */
+.proc { position: fixed; inset: 0; z-index: 60; background: var(--scrim); display: grid; place-items: center; }
+.proc .box { background: var(--surface); border-radius: 18px; padding: 26px 30px; display: grid; justify-items: center; gap: 12px; font-weight: 700; }
+.spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--line-2); border-top-color: var(--brass); animation: rot .8s linear infinite; }
+
+/* Status */
+.done { text-align: center; padding-block: 18px 8px; display: grid; justify-items: center; gap: 6px; }
+.check { width: 74px; height: 74px; border-radius: 50%; background: var(--ok-bg); display: grid; place-items: center; animation: pop .45s cubic-bezier(.2,1.4,.4,1); }
+.check svg { width: 38px; height: 38px; stroke: var(--ok); }
+.done h1 { margin: 8px 0 0; font-size: 23px; font-weight: 800; text-wrap: balance; }
+.ordno { font-family: var(--mono); font-weight: 700; color: var(--brass-num); letter-spacing: .04em; }
+.track { list-style: none; margin: 0; padding: 4px 14px; }
+.track li { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: start; padding-block: 11px; position: relative; }
+.track li::after { content: ""; position: absolute; left: 12px; top: 34px; bottom: -8px; width: 2px; background: var(--line-2); }
+.track li:last-child::after { display: none; }
+.track .b { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line-2); background: var(--card); display: grid; place-items: center; font-size: 13px; color: var(--cta-text); z-index: 1; }
+.track li.on .b { background: var(--ok); border-color: var(--ok); }
+.track li.now .b { background: var(--brass); border-color: var(--brass); animation: pulse 1.4s ease-in-out infinite; }
+.track .t b { display: block; font-weight: 700; }
+.track .t span { font-size: 12.5px; color: var(--text-2); }
+.track li:not(.on):not(.now) .t { opacity: .5; }
+.track time { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.btns { display: grid; gap: 10px; }
+
+/* Receipt */
+.rcpt { font-variant-numeric: tabular-nums; }
+.rcpt .row2 { display: flex; justify-content: space-between; gap: 10px; padding-block: 5px; font-size: 14px; }
+.rcpt hr { border: 0; border-top: 1px dashed var(--line-2); margin: 8px 0; }
+
+/* Kitchen ticket */
+.kitchen { position: fixed; inset: 0; z-index: 50; background: var(--desk); overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: calc(14px + env(safe-area-inset-top, 0px)) var(--gutter-r) calc(24px + env(safe-area-inset-bottom, 0px)) var(--gutter-l); color: #f3ead9; }
+.kitchen .cap { max-width: 360px; text-align: center; display: grid; gap: 4px; margin-bottom: 16px; }
+.kitchen .cap b { font-size: 17px; }
+.kitchen .cap span { font-size: 13px; color: rgba(243,234,217,.7); }
+.printer { width: min(340px, 100%); height: 22px; border-radius: 10px 10px 4px 4px; background: #57493a; box-shadow: inset 0 -6px 0 #3c3228; position: relative; z-index: 2; flex: none; }
+.paperwrap { width: min(300px, 92%); overflow: hidden; margin-top: -8px; flex: none; }
+.ticket { background: var(--paper); color: var(--ink); font-family: var(--mono); font-size: 12.5px; line-height: 1.45; padding: 20px 16px 22px; animation: print 1.6s cubic-bezier(.3,.7,.2,1) both; }
+.ticket .c { text-align: center; }
+.ticket .big { font-size: 26px; font-weight: 700; letter-spacing: .04em; }
+.ticket .sep { border-top: 1px dashed #8a8175; margin: 9px 0; }
+.ticket .it { display: grid; grid-template-columns: 30px 1fr; }
+.ticket .note { padding-left: 30px; font-style: italic; }
+.ticket .paid { text-align: center; font-weight: 700; font-size: 15px; border: 2px solid var(--ink); padding: 4px; margin-top: 4px; }
+.kitchen .ghost { margin-top: 20px; max-width: 300px; background: transparent; color: #f3ead9; border-color: rgba(243,234,217,.35); flex: none; }
+
+/* Toast */
+.toast { position: fixed; z-index: 70; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--cta); color: var(--cta-text); padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.2); animation: up .2s ease-out; max-width: calc(100% - 32px); text-align: center; }
+
+/* Guide */
+.steps { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 14px; }
+.steps li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%; background: var(--chip); border: 1px solid var(--line-2); display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--brass-num); }
+.fine { font-size: 12px; color: var(--text-3); margin-top: 14px; }
+
+@keyframes fade { from { opacity: 0 } }
+@keyframes up { from { transform: translateY(24px); opacity: 0 } }
+@keyframes rot { to { transform: rotate(360deg) } }
+@keyframes pop { from { transform: scale(.4); opacity: 0 } }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px var(--ok-bg) } }
+@keyframes print { from { transform: translateY(-100%) } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+</head>
+<body>
+<div class="app" id="app"></div>
+<div id="layer"></div>
+
+<script>
+(function () {
+  "use strict";
+  var FEE = 10; // céntimos: tarifa de uso BARLINK por pedido
+
+  // ===================== BARES =====================
+  // Each bar sits between: build.mjs cuts a public one-bar page from these blocks (see _Demo_tools/public.json).
+
+  /*BAR:greenroom*/
+  // Green Room: carta del bar (13 páginas, versión española, descargada el 12.11.2026). Fotos de los platos: Glovo (19.11.2026).
+  var V = "Carne de vacuno 100% a la parrilla, ";
+  var GREENROOM = {
+    key: "greenroom", dir: "gr", name: "Green Room Poblenou", short: "Green Room", table: "1",
+    tagline: "Pub restaurante · Rambla del Poblenou",
+    address: "Rambla del Poblenou, 20 · Barcelona",
+    logo: "img/gr/logo.jpg", cover: "img/gr/cover.jpg",
+    source: "Carta y precios de la carta de Green Room (noviembre de 2026). Fotos de los platos de Glovo.",
+    kitchen: ["Entrantes", "Patatas", "Frankfurts", "Hamburguesas", "Ensaladas", "Sándwiches", "Desayuno", "Carnes a la brasa", "Fish & chips", "Postres"],
+    upsell: ["Patatas bravas", "Aros de cebolla · 10 uds.", "Tarta de queso", "Agua"],
+    sample: [["Green Room · 180 g", 0, 2, "una sin cebolla"], ["Nachos Green Room", 1, 1, ""], ["Guinness", 1, 2, ""]],
+    photos: {
+      "Alitas de pollo caseras · 6 uds.": "alitas", "Tiras de pollo caseras con salsa BBQ · 6 uds.": "tiras_pollo",
+      "Aros de cebolla · 10 uds.": "aros", "Jalapeños rellenos de cheddar · 6 uds.": "jalapenos", "Colas de cigala rebozadas": "cigala",
+      "Surtido de tapas holandesa": "tapas_holandesa", "Plato de jamón ibérico y pan con tomate": "jamon",
+      "Queso provolone a la plancha": "provolone", "Queso manchego curado": "manchego",
+      "Huevos estrellados Green Room": "huevos_gr", "Huevos estrellados jamón ibérico y parmesano": "huevos_jamon",
+      "Patatas bravas": "pat_bravas", "Patatas fritas": "pat_fritas", "Patatas con queso": "pat_queso",
+      "Patatas wedges": "pat_wedges", "Patatas con chili con carne": "pat_chili",
+      "Frankfurt clásico": "frank_clasico", "Frankfurt con salsa picante": "frank_picante",
+      "Green Room · 180 g": "burger_gr", "Queso de cabra · 180 g": "burger_cabra", "Trufada · 180 g": "burger_trufada",
+      "Buffalo mozzarella · 180 g": "burger_bufala", "Clásica · 180 g": "burger_clasica", "Pollo Kentucky": "burger_kentucky",
+      "Pollo clásica": "burger_pollo_clasica", "Veggie burger": "burger_veggie", "XL · 360 g": "burger_xl",
+      "Americana · 180 g": "burger_americana", "Mexicana · 180 g": "burger_mexicana", "Queso brie · 180 g": "burger_brie",
+      "Chilli con carne · 180 g": "burger_chilli",
+      "Ensalada mozzarella di búfala": "ens_bufala", "Ensalada César": "ens_cesar", "Ensalada de queso de cabra": "ens_cabra",
+      "Ensalada de atún": "ens_atun", "Ensalada de queso brie": "ens_brie",
+      "Club sándwich": "sw_club", "BLT": "sw_blt", "Sándwich buffalo mozzarella": "sw_bufala", "Sándwich americano": "sw_americana",
+      "Sándwich Green Room": "sw_gr", "English sándwich": "sw_english", "Sándwich de atún": "sw_atun", "Sándwich queso y bacon": "sw_queso_bacon",
+      "Desayuno inglés": "desayuno", "Entrecot de ternera · 300 g": "entrecot", "Costillas de cerdo caseras · 550-600 g": "costillas",
+      "Pechuga de pollo al cajún · 300 g": "cajun", "Chilli con carne": "chilli", "Lasaña boloñesa": "lasana",
+      "Fish & chips · 250 g": "fish", "Heineken Lager": "heineken", "Agua": "agua"
+    },
+    menu: [
+      ["Entrantes", [
+        ["Nachos Green Room", "Nachos de maíz, queso cheddar, tomate, cebolla roja, nata agria, guacamole, salsa mexicana y jalapeños, al horno", 1295,
+          [["Sin extra", 1295], ["Con chilli con carne", 1515], ["Con carnitas de cerdo", 1515]]],
+        ["Alitas de pollo caseras · 6 uds.", "Alitas a la parrilla con salsa a tu gusto", 685, [["Salsa barbacoa", 685], ["Salsa piri piri", 685]]],
+        ["Tiras de pollo caseras con salsa BBQ · 6 uds.", "Tiras de pollo rebozadas con panko, crujientes, con salsa BBQ", 745],
+        ["Aros de cebolla · 10 uds.", "Rebozados, extra crujientes, con salsa BBQ", 645],
+        ["Jalapeños rellenos de cheddar · 6 uds.", "Jalapeños rebozados rellenos de queso cheddar, con salsa mexicana", 745],
+        ["Surtido de tres croquetas", "Ibérico, pollo y chorizo manchego", 895],
+        ["Colas de cigala rebozadas", "Con salsa tártara", 695],
+        ["Surtido de tapas holandesa", "Bocaditos de pollo, arroz, ternera y queso, con curry ketchup", 745],
+        ["Plato de jamón ibérico y pan con tomate", "100 g", 1450],
+        ["Queso provolone a la plancha", "Con pesto y balsámico", 725],
+        ["Queso manchego curado", "Con nueces y pasas", 675],
+        ["Olivas", "", 385], ["Pan con tomate", "", 375], ["Pan", "", 275]]],
+      ["Patatas", [
+        ["Huevos estrellados Green Room", "Patatas fritas, queso cheddar, bacon GR y huevo frito", 925],
+        ["Huevos estrellados jamón ibérico y parmesano", "Patatas fritas, huevos, jamón ibérico y queso parmesano", 985],
+        ["Patatas bravas", "", 625], ["Patatas fritas", "Crujientes, corte fino", 475],
+        ["Patatas con queso", "Cubiertas con queso cheddar", 595], ["Patatas con queso y bacon", "Cubiertas con queso cheddar y bacon GR", 695],
+        ["Patatas wedges", "", 565], ["Patatas con chili con carne", "Cubiertas con chili con carne casero", 685]]],
+      ["Frankfurts", [
+        ["Frankfurt clásico", "Frankfurt alemán con pan Viena", 495],
+        ["Frankfurt con salsa picante", "Frankfurt alemán con pan Viena y salsa picante", 510],
+        ["Súper cervela XL", "Cervela alemana de 190 g con pan Viena", 675]]],
+      ["Hamburguesas", [
+        ["Green Room · 180 g", V + "queso cheddar, lechuga, cebolla, pepinillos, tomate, ensalada de col y pan brioche", 1395],
+        ["Tejana · 180 g", V + "queso cheddar, bacon GR, lechuga, tomate, pepinillos, huevo frito y pan brioche", 1450],
+        ["Queso de cabra · 180 g", V + "queso de cabra, cebolla caramelizada, crema balsámica, rúcula, tomate y pan brioche", 1450],
+        ["Ibérica · 180 g", V + "queso manchego, jamón ibérico, rúcula, tomate y pan brioche", 1450],
+        ["Trufada · 180 g", V + "queso cheddar, huevo frito, mayonesa trufada y pan brioche", 1395],
+        ["Buffalo mozzarella · 180 g", V + "mozzarella de búfala, rúcula, tomate, pesto y pan brioche", 1450],
+        ["Clásica · 180 g", V + "queso cheddar, lechuga, tomate, pepinillos y pan brioche", 1325],
+        ["Pollo Kentucky", "Pechuga rebozada con panko, lechuga, tomate, queso cheddar, salsa BBQ y pan brioche", 1325],
+        ["Pollo clásica", "Pechuga de pollo a la parrilla, queso cheddar, lechuga, cebolla, tomate, pepinillos, salsa BBQ y pan brioche", 1295],
+        ["Veggie burger", "Carne vegana premium, rúcula, tomate, guacamole, cebolla roja, pepinillos, salsa BBQ y pan de masa madre", 1395],
+        ["XL · 360 g", V + "queso cheddar, bacon GR, lechuga, tomate, pepinillos y pan brioche", 1845],
+        ["Americana · 180 g", V + "carnitas de cerdo, lechuga, tomate, aros de cebolla, pepinillos, salsa BBQ y pan brioche", 1425],
+        ["Mexicana · 180 g", V + "queso cheddar, lechuga, tomate, guacamole, jalapeños, salsa mexicana y pan brioche", 1395],
+        ["Queso brie · 180 g", V + "queso brie, rúcula, bacon GR, tomate, cebolla caramelizada y pan brioche", 1465],
+        ["Chilli con carne · 180 g", V + "queso, lechuga, tomate, chilli con carne casero y pan brioche", 1425]],
+        "Caseras, hechas a la brasa y servidas con patatas fritas."],
+      ["Ensaladas", [
+        ["Ensalada mozzarella di búfala", "Mozzarella de búfala, olivas, rúcula y pesto", 1165],
+        ["Ensalada César", "Pollo rebozado, lechuga, picatostes, parmesano, tomate cherry y salsa césar", 1195],
+        ["Ensalada de queso de cabra", "Queso de cabra, cebolla caramelizada, lechuga, tomate, nueces, pasas y crema balsámica", 1175],
+        ["Ensalada de atún", "Atún, lechuga, tomate, cebolla, olivas y pimienta roja", 1165],
+        ["Ensalada de queso brie", "Queso brie, lechuga, tomate, pera, frutas de temporada y vinagreta de fresas", 1175]]],
+      ["Sándwiches", [
+        ["Club sándwich", "Pollo, bacon, lechuga, tomate, cebolla, mayonesa y patatas fritas", 1150],
+        ["BLT", "Bacon, lechuga, tomate, mayonesa y patatas fritas", 1090],
+        ["Sándwich buffalo mozzarella", "Mozzarella, rúcula, tomate y pesto casero", 950],
+        ["Sándwich americano", "Carnitas de cerdo, queso cheddar, ensalada de col, pepinillos y salsa BBQ", 995],
+        ["Sándwich Green Room", "Pechuga de pollo, bacon, queso cheddar, lechuga, tomate y salsa BBQ", 965],
+        ["English sándwich", "Bacon, salchicha, huevo y patatas fritas", 875],
+        ["Sándwich de atún", "Atún, lechuga, tomate y mayonesa", 825],
+        ["Sándwich queso y bacon", "Bacon, queso cheddar y patatas fritas", 695]]],
+      ["Desayuno", [
+        ["Desayuno inglés", "Salchichas inglesas, croquetas de patata, bacon inglés, huevo, judías Heinz, champiñones, tomate a la plancha y tostada con mantequilla", 1375]],
+        "Desayuno para campeones."],
+      ["Carnes a la brasa", [
+        ["Solomillo de ternera · 250 g", "A la parrilla, con ensalada y patatas wedges", 2495, [["Sin extra", 2495], ["Con mantequilla de ajo y hierbas", 2645]]],
+        ["Entrecot de ternera · 300 g", "A la parrilla, con ensalada y patatas wedges", 1995, [["Sin extra", 1995], ["Con mantequilla de ajo y hierbas", 2145]]],
+        ["Costillas de cerdo caseras · 550-600 g", "Con ensalada de col, patatas wedges y salsa BBQ", 1895],
+        ["Pechuga de pollo al cajún · 300 g", "Marinada con especias cajún, a la parrilla, con ensalada y patatas wedges", 1495],
+        ["Chilli con carne", "Con arroz, ensalada, patatas wedges y nata agria", 1450],
+        ["Pollo al curry", "Con arroz y pan naan", 1425],
+        ["Lasaña boloñesa", "", 1250]]],
+      ["Fish & chips", [
+        ["Fish & chips · 250 g", "Bacalao en tempura de cerveza a la inglesa, patatas fritas, puré de guisantes y salsa tártara", 1745]]],
+      ["Postres", [
+        ["Tarta de manzana", "Con helado de vainilla y sirope de caramelo", 585], ["Tarta de chocolate", "", 545], ["Tarta de queso", "", 565],
+        ["Gofres con banana", "Con salsa de chocolate y helado de vainilla", 630],
+        ["Banana split", "2 bolas de helado a elegir, banana, salsa de chocolate y nata", 595],
+        ["Bola de helado", "Por unidad", 225, [["Fresa", 225], ["Vainilla", 225]]]]],
+      ["Cervezas de barril", [
+        ["Heineken Original", "Lager · 4,2%", 295, [["25 cl", 295], ["50 cl", 525]]],
+        ["Heineken clara", "", 295, [["25 cl", 295], ["50 cl", 525]]],
+        ["Paulaner Original", "Lager · 5,5%", 395, [["30 cl", 395], ["50 cl", 625]]],
+        ["Paulaner Weissbier", "Trigo · 5,5%", 400, [["30 cl", 400], ["50 cl", 645]]],
+        ["Águila", "Cerveza nacional · 5,5%", 325, [["30 cl", 325], ["50 cl", 525]]],
+        ["Lagunitas IPA", "IPA · 6,2%", 395, [["30 cl", 395], ["50 cl", 615]]],
+        ["Guinness", "Stout · 4,2%", 420, [["30 cl", 420], ["50 cl", 675]]],
+        ["Murphy's", "Irish red ale · 4,3%", 420, [["30 cl", 420], ["50 cl", 675]]],
+        ["La Chouffe", "Strong ale · 8%", 495, [["33 cl", 495], ["50 cl", 665]]],
+        ["La Chouffe Blanche", "6,5%", 495, [["33 cl", 495], ["50 cl", 665]]],
+        ["Cherry Chouffe", "8%", 495, [["33 cl", 495], ["50 cl", 665]]]]],
+      ["Sidras y afrutadas", [
+        ["Ladrón de Manzana", "Sidra de barril · 4,5%", 325, [["30 cl", 325], ["50 cl", 580]]],
+        ["Mort Subite Kriek", "Barril · 4,3% · 25 cl", 425], ["Magners sidra", "4,5% · 56 cl", 695], ["Magners sidra berry", "4,5% · 56 cl", 695],
+        ["Lindemans Kriek", "3,5% · 25 cl", 425], ["Lindemans Peach", "2,5% · 25 cl", 425]]],
+      ["Cervezas de botella", [
+        ["Bucket promo", "6 botellas de 33 cl según oferta Green Room", 1500],
+        ["Cruzcampo sin gluten", "4,8% · 33 cl", 350], ["Duvel", "Strong ale · 8,5% · 33 cl", 495], ["Leffe Blond", "6,6% · 33 cl", 495],
+        ["Hop House 13", "Lager · 5% · 33 cl", 525], ["Delirium Tremens", "Strong ale · 8,3% · 33 cl", 595], ["Judas", "8,5% · 33 cl", 485],
+        ["Pilsner Urquell", "Pils · 4,4% · 33 cl", 425], ["18/70", "Lager · 6,2% · 33 cl", 335], ["Heineken Lager", "5% · 33 cl", 370],
+        ["Stella Artois", "Lager · 5,2% · 33 cl", 390], ["Jupiler", "Lager · 5,2% · 33 cl", 390], ["Desperados", "Lager · 5,9% · 33 cl", 390],
+        ["Sol", "Lager · 4,5% · 33 cl", 390], ["Coronita", "Lager · 4,5% · 33 cl", 450],
+        ["Satan", "Strong red ale · 8% · 33 cl", 445], ["Leffe Bruin", "Tostada · 6,5% · 33 cl", 485], ["Gulden Draak", "Strong dark ale · 10,5% · 33 cl", 565],
+        ["Hoegaarden", "Blanca · 4,9% · 33 cl", 475], ["Franziskaner Weissbier", "Blanca · 5% · 50 cl", 595], ["Vedett White", "Blanca · 4,7% · 33 cl", 525],
+        ["Punk IPA", "IPA · 6% · 33 cl", 495], ["La Chouffe Houblon", "IPA belga · 9% · 33 cl", 525], ["Cerdo Volador", "IPA · 4,5% · 33 cl", 445],
+        ["Orval", "Trappist ale · 6,2% · 33 cl", 645], ["Westmalle Tripel", "Trappist · 9,5% · 33 cl", 655],
+        ["Chimay Rouge", "Trappist doble · 7% · 33 cl", 625], ["Chimay Bleue", "Trappist quadruple · 9% · 33 cl", 660],
+        ["Chimay Tripel", "Trappist · 8% · 33 cl", 625], ["Rochefort 8", "Trappist quadruple · 9,2% · 33 cl", 695],
+        ["Heineken 0,0", "Sin alcohol · 33 cl", 370], ["La Chouffe 0,0", "Sin alcohol · 33 cl", 470], ["Coronita 0,0", "Sin alcohol · 33 cl", 450],
+        ["Amstel 0,0 Tostada", "Sin alcohol · 33 cl", 335], ["Leffe 0,0 Tostada", "Sin alcohol · 33 cl", 400]]],
+      ["Cócteles", [
+        ["Aperol Spritz", "", 750], ["Limoncello Spritz", "", 750], ["Campari Spritz", "", 750], ["Jameson, ginger ale y lima", "", 950],
+        ["Long Island", "Ginebra, vodka, ron, cointreau, tequila, limón y cola", 1100],
+        ["Espresso Martini", "Vodka, kahlua y doble espresso", 1000],
+        ["Margarita", "Tequila, cointreau, limón o curaçao azul", 950, [["Frozen", 950], ["Classic", 950], ["Blue", 950]]],
+        ["Cosmopolitan", "Vodka, cointreau, lima y zumo de arándanos", 900], ["Moscow Mule", "Vodka, ginger beer y lima", 850],
+        ["Negroni", "Campari, martini rojo y soda", 900], ["Tom Collins", "Ginebra, limón, cointreau y soda", 900],
+        ["Mojito", "Lima, menta, ron, azúcar moreno y soda", 850, [["Clásico", 850], ["Fresa", 850], ["Passion", 850]]],
+        ["Whiskey Sour", "Whisky, limón, azúcar y clara de huevo", 1000], ["Caipirinha", "Lima, cachaça, azúcar y soda", 875],
+        ["Caipiroska", "Lima o fresas, azúcar, vodka y soda", 925],
+        ["Daiquiri", "Ron blanco, fresas o limón, soda y azúcar", 950, [["Fresa", 950], ["Limón", 950]]],
+        ["Tequila Sunrise", "Tequila, zumo de naranja y granadina", 875], ["Piña Colada", "Ron, coco, piña, azúcar y crema de leche", 1100],
+        ["Sex on the Beach", "Vodka, licor de melocotón, zumo de naranja y granadina", 875],
+        ["Bloody Mary", "Vodka, limón, zumo de tomate, tabasco, worcester, sal y pimienta", 950]]],
+      ["Copas", [
+        ["J&B", "Whisky", 795], ["Ballantine's", "Whisky", 850], ["Jim Beam", "Whisky", 850], ["Jack Daniel's", "Whisky", 1000],
+        ["Four Roses", "Whisky", 950], ["Red Label", "Whisky", 850], ["Jameson", "Whisky", 900], ["Black Label", "Whisky 12 años", 1200],
+        ["Cardhu", "Whisky 12 años", 1200], ["Glenfiddich", "Whisky 12 años", 1600], ["Macallan", "Whisky 12 años", 1500],
+        ["Chivas", "Whisky 12 años", 1100], ["Baileys", "", 750], ["Fireball", "", 800],
+        ["Beefeater", "Ginebra", 900], ["Seagram's", "Ginebra", 925], ["Tanqueray", "Ginebra", 900], ["Tanqueray Nº10", "Ginebra", 1100],
+        ["Bombay Sapphire", "Ginebra", 1050], ["Citadelle", "Ginebra", 1050], ["London", "Ginebra", 1085], ["Gin Mare", "Ginebra", 1150],
+        ["Bulldog", "Ginebra", 1100], ["Hendrick's", "Ginebra", 1150], ["G'Vine", "Ginebra", 1100], ["Bombay Dry", "Ginebra", 900],
+        ["Puerto de Indias", "Ginebra", 985],
+        ["Havana 3", "Ron", 850], ["Havana 7", "Ron", 925], ["Cacique Añejo", "Ron", 945], ["Barceló Blanco", "Ron", 850],
+        ["Barceló Añejo", "Ron", 950], ["Brugal Añejo", "Ron", 950], ["Bacardi", "Ron", 850], ["Captain Morgan Spiced", "Ron", 925],
+        ["Matusalem Añejo", "Ron", 950], ["Malibu", "Ron", 750],
+        ["Smirnoff", "Vodka", 800], ["Eristoff Black", "Vodka", 820], ["Absolut", "Vodka", 875], ["Belvedere", "Vodka", 1150],
+        ["Grey Goose", "Vodka", 1250], ["Ciroc", "Vodka", 1150], ["Sky", "Vodka", 900],
+        ["Veterano", "Coñac", 450], ["Magno", "Coñac", 450], ["Carlos I", "Coñac", 650], ["Carlos III", "Coñac", 450], ["Cardenal M.", "Coñac", 665]],
+        "60 ml · refresco incluido · Red Bull, suplemento de 1 €."],
+      ["Licores y chupitos", [
+        ["Baby Guinness", "", 400], ["Jägerbomb", "", 480], ["Jägermeister", "", 350], ["Limoncello", "", 250],
+        ["Tequila dorado", "Jose Cuervo", 400], ["Tequila blanco", "Jose Cuervo", 350], ["Tequila Don Julio Reposado", "", 625],
+        ["Sambuca", "", 275], ["Fernet Branca", "", 350], ["Orujo de hierbas", "", 250], ["Fireball", "", 400],
+        ["Chupitos premium", "", 450], ["Chupito whisky super premium", "Black Label, Cardhu o Glenfiddich", 600]],
+        "30 ml."],
+      ["Sangría", [
+        ["Sangría clásica", "De vino", 595, [["Copa", 595], ["1 L", 1850]]], ["Sangría de cava", "1 L", 2250], ["Sangría de fresas", "1 L", 2250]]],
+      ["Vinos y cava", [
+        ["Vino de la casa", "Tinto, blanco o rosado", 425, [["Copa", 425], ["Botella 75 cl", 2200]]],
+        ["Embrumas Verdejo", "Blanco", 425, [["Copa", 425], ["Botella 75 cl", 2300]]],
+        ["Pinot Grigio", "Blanco · botella 75 cl", 2300], ["Heredero Crianza D.O. Rioja", "Tinto · botella 75 cl", 2200],
+        ["Grimau Brut Nature", "Cava · botella 75 cl", 2300]]],
+      ["Refrescos y zumos", [
+        ["Pepsi / Pepsi Max", "35 cl", 325], ["Schweppes limón / naranja", "27,5 cl", 295], ["Schweppes tónica original", "20 cl", 300],
+        ["7UP", "20 cl", 285], ["Lipton Ice Tea", "35 cl", 325], ["Agua", "50 cl", 245], ["Agua con gas", "33 cl", 265],
+        ["Red Bull", "33 cl", 390], ["Aquarade limón zero", "27,5 cl", 300], ["Ginger beer", "20 cl", 320], ["Ginger ale", "20 cl", 320],
+        ["Zumo", "25 cl", 265, [["Naranja", 265], ["Melocotón", 265], ["Piña", 265], ["Manzana", 265]]]]],
+      ["Batidos y sin alcohol", [
+        ["Batido Green Room", "Zumo de naranja, piña, plátano y leche de soja", 650],
+        ["Batido Strawberry Field", "Fresas, zumo de piña, plátano y leche de soja", 650],
+        ["Batido sorpresa", "Fruta de temporada", 650],
+        ["Virgin Mojito", "Cóctel sin alcohol", 690], ["Piña con nada", "Cóctel sin alcohol", 690], ["San Francisco", "Cóctel sin alcohol", 690],
+        ["Florida", "Cóctel sin alcohol", 690], ["Virgin Mary", "Cóctel sin alcohol", 690]],
+        "Nuestra fruta es 100% natural."],
+      ["Café y té", [
+        ["Café solo", "", 185], ["Cortado", "", 185], ["Café con leche", "", 245], ["Cappuccino", "", 275], ["Americano", "", 225],
+        ["Irish coffee", "", 695], ["Café con hielo", "", 180], ["Carajillo", "", 280], ["Tés e infusiones", "", 240]]]
+    ]
+  };
+  /*END:greenroom*/
+
+
+
+
+  var BARS = [GREENROOM]; /*BARS*/
+  // One-bar page (public link of a single bar): no bar picker, no way to the other bars.
+  var SOLO = BARS.length === 1;
+  // Photos: the password build serves them decrypted as blob: URLs (the marker is replaced at unlock); here it stays null.
+  var IMGMAP = /*__IMGMAP__*/null;
+  function IMG(p) { return (IMGMAP && IMGMAP[p]) || p; }
+  BARS.forEach(function (b) { b.logo = IMG(b.logo); b.cover = IMG(b.cover); });
+  function barByKey(k) { for (var i = 0; i < BARS.length; i++) if (BARS[i].key === k) return BARS[i]; return null; }
+  function photoOf(b, name) { var p = b.photos[name]; return p ? IMG("img/" + b.dir + "/" + p + ".jpg") : null; }
+  function counts(b) {
+    var n = 0, p = 0;
+    b.menu.forEach(function (c) { c[1].forEach(function (it) { n++; if (b.photos[it[0]]) p++; }); });
+    return { n: n, p: p };
+  }
+
+  // ===================== estado =====================
+  var B = null, ITEMS = [], CATS = [];
+  function fresh(k) { return { bar: k || null, screen: "hub", cart: [], name: "", q: "", order: null, timers: [] }; }
+  var S = fresh();
+
+  function selectBar(k) {
+    S.timers.forEach(clearTimeout);
+    S = fresh(k); B = barByKey(k); ITEMS = []; CATS = [];
+    B.menu.forEach(function (c, ci) {
+      CATS.push(c[0]);
+      c[1].forEach(function (it, ii) {
+        ITEMS.push({ id: ci + "-" + ii, cat: c[0], name: it[0], desc: it[1], price: it[2], vars: it[3] || null, img: photoOf(B, it[0]) });
+      });
+    });
+  }
+  function byId(id) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i]; return null; }
+  function byName(n) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].name === n) return ITEMS[i]; return null; }
+  function isFood(it) { return B.kitchen.indexOf(it.cat) >= 0; }
+
+  // ---------- helpers ----------
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); }
+  function fmtMenu(c) { return c % 100 === 0 ? (c / 100) + " €" : (c / 100).toFixed(2).replace(".", ",") + " €"; }
+  function fmt(c) { return (c / 100).toFixed(2).replace(".", ",") + " €"; }
+  function fold(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function hhmm(d) { return d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }); }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  var app = $("#app"), layer = $("#layer");
+
+  function priceLabel(it) {
+    if (!it.vars) return fmtMenu(it.price);
+    var ps = it.vars.map(function (v) { return v[1]; });
+    var mn = Math.min.apply(null, ps), mx = Math.max.apply(null, ps);
+    var names = it.vars.map(function (v) { return v[0]; }).join(" · ");
+    var hint = names.length <= 22 ? names : it.vars.length + " opciones";
+    return (mn !== mx ? "desde " : "") + fmtMenu(mn) + "<small>· " + esc(hint) + "</small>";
+  }
+
+  function unitPrice(line) { var it = byId(line.id); return it.vars ? it.vars[line.v][1] : it.price; }
+  function cartCount() { return S.cart.reduce(function (a, l) { return a + l.qty; }, 0); }
+  function subtotal() { return S.cart.reduce(function (a, l) { return a + unitPrice(l) * l.qty; }, 0); }
+  function addToCart(id, v, qty, note) {
+    note = (note || "").trim();
+    for (var i = 0; i < S.cart.length; i++) {
+      var l = S.cart[i];
+      if (l.id === id && l.v === v && l.note === note) { l.qty += qty; return; }
+    }
+    S.cart.push({ id: id, v: v, qty: qty, note: note });
+  }
+
+  var toastT;
+  function toast(msg) {
+    var old = $(".toast"); if (old) old.remove();
+    var t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+    document.body.appendChild(t); clearTimeout(toastT); toastT = setTimeout(function () { t.remove(); }, 1700);
+  }
+
+  // ---------- history: Back closes a sheet first, then steps back one screen ----------
+  var H = { ok: true, layer: false, skip: 0 };
+  function hpush(st) { if (!H.ok) return; try { history.pushState(st, ""); } catch (e) { H.ok = false; } }
+  function hreplace(st) { if (!H.ok) return; try { history.replaceState(st, ""); } catch (e) { H.ok = false; } }
+  var layerHandler = null;
+  function openLayer() { if (!H.layer) { H.layer = true; hpush({ s: S.screen, b: S.bar, l: 1 }); } }
+  function closeLayer(fromPop) {
+    layer.innerHTML = ""; layerHandler = null;
+    if (H.layer) {
+      H.layer = false;
+      if (!fromPop && H.ok) { H.skip++; try { history.back(); } catch (e) { H.skip--; } }
+    }
+  }
+  function go(screen) {
+    var hadLayer = H.layer;
+    layer.innerHTML = ""; layerHandler = null; H.layer = false;
+    S.screen = screen;
+    if (hadLayer) hreplace({ s: screen, b: S.bar }); else hpush({ s: screen, b: S.bar });
+    render(); window.scrollTo(0, 0);
+  }
+  window.addEventListener("popstate", function (e) {
+    if (H.skip) { H.skip--; return; }
+    if (H.layer) { closeLayer(true); return; }
+    var st = e.state || { s: "hub" };
+    if (st.b && st.b !== S.bar) selectBar(st.b);
+    var s = st.s || "hub";
+    if (s !== "hub" && !S.bar) s = "hub";
+    if (SOLO && s === "hub") { if (!S.bar) selectBar(BARS[0].key); s = "welcome"; }
+    if (s === "checkout" && !S.cart.length) s = "menu";
+    if (s === "status" && !S.order) s = "menu";
+    S.screen = s; layer.innerHTML = ""; layerHandler = null;
+    render(); window.scrollTo(0, 0);
+  });
+
+  // ---------- screens ----------
+  function render() {
+    document.title = S.screen === "hub" || !B ? "BARLINK Demo" : B.name;
+    if (S.screen === "hub") return renderHub();
+    if (S.screen === "welcome") return renderWelcome();
+    if (S.screen === "menu") return renderMenu();
+    if (S.screen === "checkout") return renderCheckout();
+    if (S.screen === "status") return renderStatus();
+  }
+
+  function demoPill() { return '<button class="demo-pill" data-act="guide" aria-label="Guía de la demo">DEMO</button>'; }
+
+  function renderHub() {
+    app.innerHTML =
+      '<section class="hub pad">' +
+        '<div class="brand"><span class="wordmark">BARLINK</span><span class="demo-pill">DEMO</span></div>' +
+        '<h1>Elige un bar para la demo</h1>' +
+        '<p class="lead">Su carta, sus fotos y sus precios. Así piden y pagan sus clientes desde la mesa con el QR.</p>' +
+        '<div class="barcards">' + BARS.map(function (b) {
+          var c = counts(b);
+          return '<button class="barcard" data-act="pick" data-bar="' + b.key + '">' +
+            '<img class="ph" src="' + b.cover + '" alt="" loading="lazy">' +
+            '<span class="bi"><img class="lg" src="' + b.logo + '" alt="Logo de ' + esc(b.short) + '">' +
+              '<span class="tx"><b>' + esc(b.name) + '</b><span class="sub">' + esc(b.tagline) + '</span>' +
+              '<span class="meta">' + c.n + ' platos y bebidas · ' + c.p + ' con foto · Mesa ' + b.table + '</span></span>' +
+              '<span class="go" aria-hidden="true">→</span></span>' +
+          '</button>';
+        }).join("") + '</div>' +
+        '<p class="fine">Demo: el pago es simulado y no se cobra nada.</p>' +
+      '</section>';
+  }
+
+  function renderWelcome() {
+    app.innerHTML =
+      '<section class="welcome">' +
+        '<div class="hero"><img src="' + B.cover + '" alt="">' +
+          '<div class="topbar pad">' + (SOLO ? '<span></span>' : '<button class="pillbtn" data-act="hub">‹ Bares</button>') + demoPill() + '</div></div>' +
+        '<div class="mid pad">' +
+          '<div class="logo-xl"><img src="' + B.logo + '" alt="Logo de ' + esc(B.short) + '"></div>' +
+          '<h1>' + esc(B.name) + '</h1>' +
+          '<div class="muted">La carta del bar, siempre al día.</div>' +
+          '<div class="table-chip"><span class="dot"></span><b>Mesa ' + B.table + '</b><span class="faint">· vinculada por QR</span></div>' +
+          '<button class="cta" data-act="open-menu">Abrir la carta</button>' +
+          '<div class="foot"><span>Cómo funciona · Privacidad · Ayuda</span><span>RGPD · Solo tu nombre, solo para tu pedido</span></div>' +
+        '</div>' +
+      '</section>';
+  }
+
+  function header() {
+    var ini = S.name ? esc(S.name.trim().charAt(0).toUpperCase()) : "";
+    return '<header class="hdr pad">' +
+      '<div class="pillrow">' + demoPill() + '</div>' +
+      '<div class="row">' +
+        '<div class="logo-s"><img src="' + B.logo + '" alt=""></div>' +
+        '<div class="who"><b>' + esc(B.name) + '</b><span><span class="dot"></span>Mesa ' + B.table + '</span></div>' +
+        '<div class="avatar' + (ini ? "" : " empty") + '" aria-hidden="true">' + (ini || "·") + '</div>' +
+      '</div>' +
+      '<nav class="chips" id="chips" aria-label="Categorías">' +
+        CATS.map(function (c, i) { return '<button class="chip' + (i === 0 ? " on" : "") + '" data-act="jump" data-cat="' + i + '">' + esc(c) + '</button>'; }).join("") +
+      '</nav>' +
+    '</header>';
+  }
+
+  function qtyOf(id) { return S.cart.reduce(function (a, l) { return a + (l.id === id ? l.qty : 0); }, 0); }
+
+  function itemCard(it) {
+    var q = qtyOf(it.id);
+    var txt = '<div class="txt"><span class="nm">' + esc(it.name) + '</span>' +
+      (it.desc ? '<span class="ds">' + esc(it.desc) + '</span>' : "") +
+      '<span class="pr price">' + priceLabel(it) + '</span></div>';
+    var add = '<button class="add" data-act="quick-add" data-id="' + it.id + '" aria-label="Añadir ' + esc(it.name) + '">+</button>';
+    var badge = q ? '<span class="qtybadge" aria-label="En tu pedido">' + q + '</span>' : "";
+    if (it.img) {
+      return '<div class="item ph" data-act="open-item" data-id="' + it.id + '" role="button" tabindex="0">' + txt +
+        '<div class="thumb"><img src="' + it.img + '" alt="" loading="lazy">' + badge + add + '</div></div>';
+    }
+    return '<div class="item" data-act="open-item" data-id="' + it.id + '" role="button" tabindex="0">' + txt + badge + add + '</div>';
+  }
+
+  function featuredHtml() {
+    var list = (B.featured || []).map(byName).filter(function (it) { return it && it.img; });
+    if (!list.length) return "";
+    return '<section class="feat"><h2>Lo más pedido</h2><div class="featrow">' + list.map(function (it) {
+      return '<button class="fcard" data-act="open-item" data-id="' + it.id + '"><img src="' + it.img + '" alt="" loading="lazy">' +
+        '<span class="fn">' + esc(it.name) + '</span><span class="price fp">' + priceLabel(it) + '</span></button>';
+    }).join("") + '</div></section>';
+  }
+
+  function menuBody() {
+    var q = fold(S.q.trim());
+    var html = q ? "" : featuredHtml(), hits = 0;
+    B.menu.forEach(function (c, ci) {
+      var list = ITEMS.filter(function (it) { return it.cat === c[0] && (!q || fold(it.name + " " + it.desc + " " + it.cat).indexOf(q) >= 0); });
+      if (!list.length) return;
+      hits += list.length;
+      html += '<section class="sec" id="cat-' + ci + '"><h2>' + esc(c[0]) + '</h2>' + (c[2] && !q ? '<p class="cnote">' + esc(c[2]) + '</p>' : "") +
+        (!q && B.banners && B.banners[c[0]] ? '<div class="cbanner"><img src="' + IMG("img/" + B.dir + "/" + B.banners[c[0]] + ".jpg") + '" alt="" loading="lazy"></div>' : "") +
+        '<div class="items">' + list.map(itemCard).join("") + '</div></section>';
+    });
+    if (!hits) html = '<div class="empty-search">No hay platos con «' + esc(S.q) + '».</div>';
+    return html;
+  }
+
+  function renderMenu() {
+    app.innerHTML = header() +
+      '<main class="pad">' +
+        '<div class="search"><input id="q" type="search" placeholder="Buscar en la carta…" autocomplete="off" value="' + esc(S.q) + '" aria-label="Buscar en la carta"></div>' +
+        '<div id="menu-body">' + menuBody() + '</div>' +
+        '<div class="spacer"></div>' +
+      '</main>' + cartBar();
+    $("#q").addEventListener("input", function (e) { S.q = e.target.value; $("#menu-body").innerHTML = menuBody(); });
+  }
+
+  function cartBar() {
+    var n = cartCount();
+    if (!n) return "";
+    return '<div class="cartbar"><button class="cta" data-act="checkout"><span><span class="n">' + n + '</span>&nbsp; Ver pedido</span><span>' + fmt(subtotal()) + '</span></button></div>';
+  }
+  function refreshMenuBits() {
+    if (S.screen !== "menu") return;
+    var y = window.scrollY;
+    $("#menu-body").innerHTML = menuBody();
+    var old = $(".cartbar"); if (old) old.remove();
+    app.insertAdjacentHTML("beforeend", cartBar());
+    window.scrollTo(0, y);
+  }
+
+  function renderCheckout() {
+    if (!S.cart.length) { S.screen = "menu"; return renderMenu(); }
+    var sub = subtotal(), total = sub + FEE;
+    var ups = B.upsell.map(byName).filter(function (it) { return it && !qtyOf(it.id); }).slice(0, 3);
+    app.innerHTML =
+      '<header class="hdr pad"><div class="pillrow">' + demoPill() + '</div>' +
+        '<div class="bar"><button class="back" data-act="to-menu" aria-label="Volver a la carta">←</button>' +
+        '<div><h1>Tu pedido</h1><small>' + esc(B.name) + ' · Mesa ' + B.table + '</small></div></div></header>' +
+      '<main class="pad stack">' +
+        '<div class="block">' + S.cart.map(function (l, i) {
+          var it = byId(l.id);
+          var meta = [];
+          if (it.vars) meta.push(it.vars[l.v][0]);
+          if (l.note) meta.push("Nota: " + l.note);
+          return '<div class="line">' + (it.img ? '<img class="mini" src="' + it.img + '" alt="">' : "") +
+            '<div class="txt"><div class="nm">' + esc(it.name) + '</div>' +
+            (meta.length ? '<div class="meta">' + esc(meta.join(" · ")) + '</div>' : "") +
+            '<div class="price" style="font-size:14px;margin-top:2px">' + fmt(unitPrice(l) * l.qty) + '</div></div>' +
+            '<div class="stepper"><button data-act="dec" data-i="' + i + '" aria-label="Quitar uno">−</button><span>' + l.qty + '</span><button data-act="inc" data-i="' + i + '" aria-label="Añadir uno">+</button></div></div>';
+        }).join("") + '</div>' +
+        (ups.length ? '<div><span class="lbl" style="margin-top:4px">¿Algo más?</span><div class="upsell">' + ups.map(function (it) {
+          return '<div class="up">' + (it.img ? '<img src="' + it.img + '" alt="">' : "") + '<span class="nm">' + esc(it.name) + '</span><span class="price">' + fmtMenu(it.vars ? it.vars[0][1] : it.price) + '</span><button class="add" data-act="up-add" data-id="' + it.id + '" aria-label="Añadir ' + esc(it.name) + '">+</button></div>';
+        }).join("") + '</div></div>' : "") +
+        '<div class="block sum">' +
+          '<div><span class="muted">Subtotal</span><span>' + fmt(sub) + '</span></div>' +
+          '<div><span class="muted">Tarifa de uso</span><span>' + fmt(FEE) + '</span></div>' +
+          '<div class="tot"><span>Total</span><span>' + fmt(total) + '</span></div>' +
+          '<div class="faint" style="font-size:12px;display:block">IVA incluido.</div>' +
+        '</div>' +
+        '<div class="info">Pedir desde el móvil tiene una tarifa de uso de 0,10 € por pedido. Si lo prefieres, pide al camarero como siempre, sin tarifa.</div>' +
+        '<div><label class="lbl" for="guest-name" style="margin-top:2px">Tu nombre</label>' +
+        '<input class="field" id="guest-name" autocomplete="given-name" placeholder="Para avisarte cuando esté listo" value="' + esc(S.name) + '"></div>' +
+      '</main>' +
+      '<div class="paybar"><button class="cta" id="pay" data-act="pay"' + (S.name.trim() ? "" : " disabled") + '>Pagar ' + fmt(total) + '</button>' +
+      '<div class="note">Pagas ahora y el pedido va directo a cocina.</div></div>';
+    $("#guest-name").addEventListener("input", function (e) { S.name = e.target.value; $("#pay").disabled = !S.name.trim(); });
+  }
+
+  var STEPS = [
+    ["Pagado", "Pago confirmado. Ya no hay que pedir la cuenta."],
+    ["En cocina", "El ticket ha salido en la impresora del bar."],
+    ["Va de camino", "Un camarero lo lleva a tu mesa."],
+    ["Servido", "¡Buen provecho!"]
+  ];
+
+  function renderStatus() {
+    var o = S.order;
+    if (!o) { S.screen = "menu"; return renderMenu(); }
+    app.innerHTML =
+      '<header class="hdr pad"><div class="pillrow">' + demoPill() + '</div>' +
+        '<div class="row"><div class="logo-s"><img src="' + B.logo + '" alt=""></div><div class="who"><b>' + esc(B.name) + '</b><span><span class="dot"></span>Mesa ' + B.table + '</span></div>' +
+        '<div class="avatar">' + esc(o.name.charAt(0).toUpperCase()) + '</div></div></header>' +
+      '<main class="pad stack" style="padding-bottom:40px">' +
+        '<div class="done"><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+          '<h1>¡Pedido enviado a cocina!</h1>' +
+          '<div class="muted">Pedido <span class="ordno">' + o.no + '</span> · ' + esc(o.name) + ' · ' + fmt(o.total) + '</div></div>' +
+        '<ol class="block track" id="track">' + trackHtml() + '</ol>' +
+        '<div class="btns">' +
+          '<button class="cta" data-act="kitchen">Ver el ticket que sale en cocina</button>' +
+          '<button class="ghost" data-act="receipt">Ver justificante de pago</button>' +
+          '<button class="ghost" data-act="again">¿Otra ronda? Pedir más</button>' +
+        '</div>' +
+        '<div class="fine" style="text-align:center">Demo: el estado avanza solo para mostrar el recorrido.</div>' +
+      '</main>';
+  }
+  function trackHtml() {
+    var o = S.order;
+    return STEPS.map(function (s, i) {
+      var cls = i < o.step ? "on" : (i === o.step ? (i === STEPS.length - 1 ? "on" : "now") : "");
+      var t = o.times[i] ? hhmm(o.times[i]) : "";
+      return '<li class="' + cls + '"><span class="b">' + (i <= o.step ? "✓" : "") + '</span><span class="t"><b>' + s[0] + '</b><span>' + s[1] + '</span></span><time>' + t + '</time></li>';
+    }).join("");
+  }
+  function advance() {
+    var o = S.order; if (!o || o.step >= STEPS.length - 1) return;
+    o.step += 1; o.times[o.step] = new Date();
+    var tr = $("#track"); if (tr && S.screen === "status") tr.innerHTML = trackHtml();
+  }
+
+  // ---------- sheets ----------
+  function sheet(html) {
+    openLayer();
+    layer.innerHTML = '<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-modal="true"><div class="handle"></div>' +
+      '<button class="x" data-act="close" aria-label="Cerrar">×</button>' + html + '</div></div>';
+  }
+  layer.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-act]");
+    if (a) {
+      var act = a.getAttribute("data-act");
+      if (act === "close" || (act === "scrim" && e.target === a)) { closeLayer(); return; }
+    }
+    if (layerHandler) layerHandler(e, a);
+  });
+  // Swipe a sheet down to close it
+  var drag = null;
+  layer.addEventListener("touchstart", function (e) {
+    var sh = e.target.closest(".sheet");
+    if (!sh || sh.scrollTop > 0 || e.target.closest("textarea, input")) { drag = null; return; }
+    drag = { sh: sh, y: e.touches[0].clientY, dy: 0 };
+  }, { passive: true });
+  layer.addEventListener("touchmove", function (e) {
+    if (!drag) return;
+    drag.dy = Math.max(0, e.touches[0].clientY - drag.y);
+    if (drag.dy > 6) drag.sh.style.transform = "translateY(" + drag.dy + "px)";
+  }, { passive: true });
+  layer.addEventListener("touchend", function () {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (d.dy > 90) { closeLayer(); return; }
+    d.sh.style.transition = "transform .18s ease-out"; d.sh.style.transform = "";
+    setTimeout(function () { d.sh.style.transition = ""; }, 200);
+  });
+
+  function openItem(id) {
+    var it = byId(id), st = { v: 0, qty: 1, note: "" };
+    function draw() {
+      var p = (it.vars ? it.vars[st.v][1] : it.price) * st.qty;
+      var sc = layer.querySelector(".sheet"), keepScroll = sc ? sc.scrollTop : 0;
+      sheet(
+        (it.img ? '<div class="shimg"><img src="' + it.img + '" alt="' + esc(it.name) + '"></div>' : "") +
+        '<div class="faint" style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">' + esc(it.cat) + '</div>' +
+        '<h3 style="margin-top:4px">' + esc(it.name) + '</h3>' +
+        (it.desc ? '<p class="lead">' + esc(it.desc) + '</p>' : "") +
+        (it.vars ? '<span class="lbl">Elige</span><div class="opts">' + it.vars.map(function (v, i) {
+          return '<button class="opt' + (i === st.v ? " on" : "") + '" data-act="var" data-v="' + i + '"><span style="display:flex;align-items:center;gap:10px"><span class="r"></span>' + esc(v[0]) + '</span><span class="price">' + fmtMenu(v[1]) + '</span></button>';
+        }).join("") + '</div>' : '<div class="price" style="font-size:20px;margin-top:10px">' + fmtMenu(it.price) + '</div>') +
+        (isFood(it) ? '<label class="lbl" for="note">Comentario para cocina</label><textarea id="note" placeholder="Ej.: sin cebolla, salsa aparte"></textarea>' : "") +
+        '<div class="sheet-actions"><div class="stepper"><button data-act="q-" aria-label="Menos">−</button><span>' + st.qty + '</span><button data-act="q+" aria-label="Más">+</button></div>' +
+        '<button class="cta" data-act="add-item">Añadir · ' + fmt(p) + '</button></div>'
+      );
+      var sc2 = layer.querySelector(".sheet"); if (sc2 && keepScroll) { sc2.style.animation = "none"; sc2.scrollTop = keepScroll; }
+      var ta = $("#note"); if (ta) { ta.value = st.note; ta.addEventListener("input", function () { st.note = ta.value; }); }
+    }
+    draw();
+    layerHandler = function (e, a) {
+      if (!a) return;
+      var act = a.getAttribute("data-act");
+      if (act === "var") { st.v = +a.getAttribute("data-v"); draw(); }
+      if (act === "q-") { st.qty = Math.max(1, st.qty - 1); draw(); }
+      if (act === "q+") { st.qty = Math.min(20, st.qty + 1); draw(); }
+      if (act === "add-item") {
+        addToCart(it.id, st.v, st.qty, st.note);
+        closeLayer(); refreshMenuBits();
+        toast("Añadido: " + it.name + (st.qty > 1 ? " ×" + st.qty : ""));
+      }
+    };
+  }
+
+  function openPay() {
+    var total = subtotal() + FEE, cardOpen = false;
+    function draw() {
+      sheet(
+        '<div class="muted" style="font-weight:600">' + esc(B.name) + ' · Mesa ' + B.table + '</div>' +
+        '<div class="amount">' + fmt(total) + '</div>' +
+        '<div class="faint" style="font-size:13px">Pago seguro desde el móvil</div>' +
+        '<div class="pm">' +
+          '<button class="apple" data-act="paid" data-m="Apple Pay">Pagar con Apple Pay</button>' +
+          '<button class="google" data-act="paid" data-m="Google Pay">Pagar con Google Pay</button>' +
+          '<button class="bizum" data-act="paid" data-m="Bizum">Pagar con Bizum</button>' +
+          (cardOpen ?
+            '<div class="cardform"><input class="field" id="cc" inputmode="numeric" value="4242 4242 4242 4242" aria-label="Número de tarjeta"><div class="two"><input class="field" id="exp" value="12 / 28" aria-label="Caducidad"><input class="field" id="cvc" value="123" aria-label="CVC"></div>' +
+            '<button class="cta" data-act="paid" data-m="Tarjeta">Pagar ' + fmt(total) + '</button></div>'
+            : '<button class="card" data-act="card">Tarjeta</button>') +
+        '</div>' +
+        '<div class="secure"><svg width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="6" width="10" height="7" rx="1.5"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2"/></svg>Pago procesado por Stripe</div>' +
+        '<div class="sim">Demo: pago simulado, no se cobra nada.</div>'
+      );
+    }
+    draw();
+    layerHandler = function (e, a) {
+      if (!a) return;
+      var act = a.getAttribute("data-act");
+      if (act === "card") { cardOpen = true; draw(); }
+      if (act === "paid") { layerHandler = null; processPayment(a.getAttribute("data-m"), total); }
+    };
+  }
+
+  function processPayment(method, total) {
+    layer.innerHTML = '<div class="proc" role="alert"><div class="box"><div class="spin"></div>Procesando pago…</div></div>';
+    setTimeout(function () {
+      S.timers.forEach(clearTimeout); S.timers = [];
+      var now = new Date();
+      S.order = {
+        no: String(100 + Math.floor(Math.random() * 900)), name: S.name.trim(), method: method, total: total, fee: FEE,
+        lines: S.cart.map(function (l) { return { id: l.id, v: l.v, qty: l.qty, note: l.note, price: unitPrice(l) }; }),
+        step: 0, times: [now]
+      };
+      S.cart = [];
+      go("status");
+      S.timers.push(setTimeout(advance, 3000), setTimeout(advance, 9000), setTimeout(advance, 15000));
+    }, 1500);
+  }
+
+  function openReceipt() {
+    var o = S.order, sub = o.total - o.fee;
+    sheet(
+      '<h3>Justificante de pago</h3>' +
+      '<p class="lead">' + esc(B.name) + '<br>' + esc(B.address) + '</p>' +
+      '<div class="rcpt" style="margin-top:14px">' +
+        '<div class="row2 faint"><span>Pedido ' + o.no + ' · Mesa ' + B.table + '</span><span>' + o.times[0].toLocaleDateString("es-ES") + ' ' + hhmm(o.times[0]) + '</span></div><hr>' +
+        o.lines.map(function (l) { var it = byId(l.id); return '<div class="row2"><span>' + l.qty + '× ' + esc(it.name) + (it.vars ? " · " + esc(it.vars[l.v][0]) : "") + '</span><span>' + fmt(l.price * l.qty) + '</span></div>'; }).join("") +
+        '<hr><div class="row2 muted"><span>Subtotal</span><span>' + fmt(sub) + '</span></div>' +
+        '<div class="row2 muted"><span>Tarifa de uso</span><span>' + fmt(o.fee) + '</span></div>' +
+        '<div class="row2" style="font-weight:800;font-size:16px"><span>Total pagado</span><span>' + fmt(o.total) + '</span></div>' +
+        '<div class="row2 faint"><span>' + esc(o.method) + '</span><span>IVA incluido</span></div>' +
+      '</div>' +
+      '<div class="sheet-actions"><button class="ghost" data-act="close">Cerrar</button></div>'
+    );
+  }
+
+  function sampleOrder() {
+    var lines = B.sample.map(function (s) { var it = byName(s[0]); return it ? { id: it.id, v: s[1], qty: s[2], note: s[3] } : null; }).filter(Boolean);
+    return { no: "047", name: "María", method: "Apple Pay", total: 0, lines: lines, times: [new Date()] };
+  }
+
+  function openKitchen() {
+    openLayer();
+    var o = S.order || sampleOrder();
+    var food = o.lines.filter(function (l) { return isFood(byId(l.id)); });
+    var drinks = o.lines.filter(function (l) { return !isFood(byId(l.id)); });
+    function lines(arr) {
+      return arr.map(function (l) {
+        var it = byId(l.id);
+        return '<div class="it"><span>' + l.qty + 'x</span><span>' + esc(it.name) + (it.vars ? " · " + esc(it.vars[l.v][0]) : "") + '</span></div>' +
+          (l.note ? '<div class="note">» ' + esc(l.note) + '</div>' : "");
+      }).join("");
+    }
+    layer.innerHTML =
+      '<div class="kitchen" role="dialog" aria-modal="true">' +
+        '<div class="cap"><b>Lo que ve el bar</b><span>El ticket sale solo en la impresora del bar, segundos después del pago. Nadie toma nota ni cobra en la mesa.</span></div>' +
+        '<div class="printer" aria-hidden="true"></div>' +
+        '<div class="paperwrap"><div class="ticket">' +
+          '<div class="c" style="font-weight:700">' + esc(B.name.toUpperCase()) + '</div>' +
+          '<div class="sep"></div>' +
+          '<div class="c big">MESA ' + B.table + '</div>' +
+          '<div class="c">Pedido ' + o.no + ' · ' + hhmm(o.times[0]) + '</div>' +
+          '<div class="c">' + esc(o.name) + '</div>' +
+          (food.length ? '<div class="sep"></div><div style="font-weight:700">COCINA</div>' + lines(food) : "") +
+          (drinks.length ? '<div class="sep"></div><div style="font-weight:700">BARRA</div>' + lines(drinks) : "") +
+          '<div class="sep"></div>' +
+          '<div class="paid">PAGADO · ' + esc(o.method.toUpperCase()) + '</div>' +
+          '<div class="c" style="margin-top:10px;font-size:10.5px">BARLINK</div>' +
+        '</div></div>' +
+        (S.order ? "" : '<div class="cap" style="margin-top:14px"><span>Ejemplo. Haz un pedido en la demo y aquí saldrá el tuyo.</span></div>') +
+        '<button class="ghost" data-act="close">Volver</button>' +
+      '</div>';
+    layerHandler = null;
+  }
+
+  function openGuide() {
+    sheet(
+      '<h3>Demo de BARLINK para ' + esc(B.short) + '</h3>' +
+      '<p class="lead">Así verá su cliente la carta al escanear el QR de la mesa: pide y paga desde el móvil, y el pedido sale impreso en cocina.</p>' +
+      '<ol class="steps">' +
+        '<li>Escanea el QR de la mesa. Sin app, sin registro.</li>' +
+        '<li>Abre la carta de ' + esc(B.short) + ', con sus fotos y precios.</li>' +
+        '<li>Añade platos y deja un comentario para cocina.</li>' +
+        '<li>Paga con Apple Pay, Google Pay, Bizum o tarjeta.</li>' +
+        '<li>El ticket se imprime en el bar y el cliente ve el estado de su pedido.</li>' +
+      '</ol>' +
+      '<div class="btns" style="margin-top:18px">' +
+        '<button class="cta" data-act="g-kitchen">Ver el ticket de cocina</button>' +
+        '<button class="ghost" data-act="g-reset">Empezar la demo de nuevo</button>' +
+        (SOLO ? '' : '<button class="ghost" data-act="g-hub">Cambiar de bar</button>') +
+      '</div>' +
+      '<p class="fine">Demo: el pago es simulado y no se cobra nada. ' + esc(B.source) + '</p>'
+    );
+    layerHandler = function (e, a) {
+      if (!a) return;
+      var act = a.getAttribute("data-act");
+      if (act === "g-kitchen") openKitchen();
+      if (act === "g-reset") { selectBar(B.key); go("welcome"); }
+      if (act === "g-hub") { S.timers.forEach(clearTimeout); go("hub"); }
+    };
+  }
+
+  // ---------- app-level clicks ----------
+  app.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-act]"); if (!a) return;
+    var act = a.getAttribute("data-act");
+    if (act === "pick") { selectBar(a.getAttribute("data-bar")); return go("welcome"); }
+    if (act === "hub") return go("hub");
+    if (act === "guide") return openGuide();
+    if (act === "open-menu") return go("menu");
+    if (act === "jump") {
+      var sec = $("#cat-" + a.getAttribute("data-cat"));
+      if (S.q) { S.q = ""; $("#q").value = ""; $("#menu-body").innerHTML = menuBody(); sec = $("#cat-" + a.getAttribute("data-cat")); }
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (act === "quick-add") {
+      e.stopPropagation();
+      var it = byId(a.getAttribute("data-id"));
+      if (it.vars) return openItem(it.id);
+      addToCart(it.id, 0, 1, ""); refreshMenuBits(); toast("Añadido: " + it.name); return;
+    }
+    if (act === "open-item") return openItem(a.getAttribute("data-id"));
+    if (act === "checkout") return go("checkout");
+    if (act === "to-menu") return go("menu");
+    if (act === "inc" || act === "dec") {
+      var l = S.cart[+a.getAttribute("data-i")];
+      l.qty += act === "inc" ? 1 : -1;
+      if (l.qty <= 0) S.cart.splice(+a.getAttribute("data-i"), 1);
+      var y = window.scrollY; render(); window.scrollTo(0, y); return;
+    }
+    if (act === "up-add") { var u = byId(a.getAttribute("data-id")); addToCart(u.id, 0, 1, ""); var y2 = window.scrollY; render(); window.scrollTo(0, y2); toast("Añadido: " + u.name); return; }
+    if (act === "pay") { if (!S.name.trim()) return; return openPay(); }
+    if (act === "kitchen") return openKitchen();
+    if (act === "receipt") return openReceipt();
+    if (act === "again") { S.cart = []; return go("menu"); }
+  });
+  app.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches(".item")) { e.preventDefault(); openItem(e.target.getAttribute("data-id")); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && layer.innerHTML) closeLayer(); });
+
+  // Highlight the category chip of the section in view
+  window.addEventListener("scroll", function () {
+    if (S.screen !== "menu") return;
+    var secs = document.querySelectorAll(".sec"), cur = null;
+    for (var i = 0; i < secs.length; i++) { if (secs[i].getBoundingClientRect().top < 150) cur = secs[i]; }
+    if (!cur) return;
+    var idx = cur.id.replace("cat-", "");
+    var chips = document.querySelectorAll("#chips .chip");
+    for (var j = 0; j < chips.length; j++) {
+      var on = chips[j].getAttribute("data-cat") === idx;
+      if (on !== chips[j].classList.contains("on")) {
+        chips[j].classList.toggle("on", on);
+        if (on) { var nav = $("#chips"); nav.scrollTo({ left: chips[j].offsetLeft - 16, behavior: "smooth" }); }
+      }
+    }
+  }, { passive: true });
+
+  // ---------- start: bar picker, or straight to a bar with #<key>; a one-bar page opens its bar ----------
+  var start = barByKey((location.hash || "").replace("#", "")) || (SOLO ? BARS[0] : null);
+  if (SOLO) { selectBar(start.key); S.screen = "welcome"; hreplace({ s: "welcome", b: start.key }); }
+  else {
+    hreplace({ s: "hub" });
+    if (start) { selectBar(start.key); S.screen = "welcome"; hpush({ s: "welcome", b: start.key }); }
+  }
+  render();
+})();
+</script>
+
+</body>
+</html>
