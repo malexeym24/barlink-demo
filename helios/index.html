@@ -224,7 +224,7 @@ textarea { min-height: 64px; resize: vertical; }
 .up .add { width: 28px; height: 28px; font-size: 17px; border-radius: 8px; }
 .sum { display: grid; gap: 8px; padding-block: 14px; }
 .sum div { display: flex; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; }
-.sum .tot { font-size: 18px; font-weight: 800; padding-top: 8px; border-top: 1px solid var(--line); }
+.sum .tot { font-size: 18px; font-weight: 800; }
 .info { font-size: 12.5px; color: var(--text-2); background: var(--surface); border: 1px dashed var(--line-2); border-radius: 12px; padding: 10px 12px; }
 .stack { display: grid; gap: 14px; padding-block: 4px 140px; }
 .stack > * { min-width: 0; } /* grid items may shrink: the "¿Algo más?" strip scrolls instead of widening the page */
@@ -315,7 +315,6 @@ textarea { min-height: 64px; resize: vertical; }
 <script>
 (function () {
   "use strict";
-  var FEE = 10; // céntimos: tarifa de uso BARLINK por pedido
 
   // ===================== BARES =====================
   // Each bar sits between: build.mjs cuts a public one-bar page from these blocks (see _Demo_tools/public.json).
@@ -623,7 +622,7 @@ textarea { min-height: 64px; resize: vertical; }
 
   function renderCheckout() {
     if (!S.cart.length) { S.screen = "menu"; return renderMenu(); }
-    var sub = subtotal(), total = sub + FEE;
+    var total = subtotal(); // sin tarifa de uso para el cliente (decisión 28.11.2026)
     var ups = B.upsell.map(byName).filter(function (it) { return it && !qtyOf(it.id); }).slice(0, 3);
     app.innerHTML =
       '<header class="hdr pad"><div class="pillrow">' + demoPill() + '</div>' +
@@ -645,12 +644,9 @@ textarea { min-height: 64px; resize: vertical; }
           return '<div class="up">' + (it.img ? '<img src="' + it.img + '" alt="">' : "") + '<span class="nm">' + esc(it.name) + '</span><span class="price">' + fmtMenu(it.vars ? it.vars[0][1] : it.price) + '</span><button class="add" data-act="up-add" data-id="' + it.id + '" aria-label="Añadir ' + esc(it.name) + '">+</button></div>';
         }).join("") + '</div></div>' : "") +
         '<div class="block sum">' +
-          '<div><span class="muted">Subtotal</span><span>' + fmt(sub) + '</span></div>' +
-          '<div><span class="muted">Tarifa de uso</span><span>' + fmt(FEE) + '</span></div>' +
           '<div class="tot"><span>Total</span><span>' + fmt(total) + '</span></div>' +
           '<div class="faint" style="font-size:12px;display:block">IVA incluido.</div>' +
         '</div>' +
-        '<div class="info">Pedir desde el móvil tiene una tarifa de uso de 0,10 € por pedido. Si lo prefieres, pide al camarero como siempre, sin tarifa.</div>' +
         '<div><label class="lbl" for="guest-name" style="margin-top:2px">Tu nombre</label>' +
         '<input class="field" id="guest-name" autocomplete="given-name" placeholder="Para avisarte cuando esté listo" value="' + esc(S.name) + '"></div>' +
       '</main>' +
@@ -770,7 +766,7 @@ textarea { min-height: 64px; resize: vertical; }
   }
 
   function openPay() {
-    var total = subtotal() + FEE, cardOpen = false;
+    var total = subtotal(), cardOpen = false;
     function draw() {
       sheet(
         '<div class="muted" style="font-weight:600">' + esc(B.name) + ' · Mesa ' + B.table + '</div>' +
@@ -804,7 +800,7 @@ textarea { min-height: 64px; resize: vertical; }
       S.timers.forEach(clearTimeout); S.timers = [];
       var now = new Date();
       S.order = {
-        no: String(100 + Math.floor(Math.random() * 900)), name: S.name.trim(), method: method, total: total, fee: FEE,
+        no: String(100 + Math.floor(Math.random() * 900)), name: S.name.trim(), method: method, total: total,
         lines: S.cart.map(function (l) { return { id: l.id, v: l.v, qty: l.qty, note: l.note, price: unitPrice(l) }; }),
         step: 0, times: [now]
       };
@@ -815,16 +811,14 @@ textarea { min-height: 64px; resize: vertical; }
   }
 
   function openReceipt() {
-    var o = S.order, sub = o.total - o.fee;
+    var o = S.order;
     sheet(
       '<h3>Justificante de pago</h3>' +
       '<p class="lead">' + esc(B.name) + '<br>' + esc(B.address) + '</p>' +
       '<div class="rcpt" style="margin-top:14px">' +
         '<div class="row2 faint"><span>Pedido ' + o.no + ' · Mesa ' + B.table + '</span><span>' + o.times[0].toLocaleDateString("es-ES") + ' ' + hhmm(o.times[0]) + '</span></div><hr>' +
         o.lines.map(function (l) { var it = byId(l.id); return '<div class="row2"><span>' + l.qty + '× ' + esc(it.name) + (it.vars ? " · " + esc(it.vars[l.v][0]) : "") + '</span><span>' + fmt(l.price * l.qty) + '</span></div>'; }).join("") +
-        '<hr><div class="row2 muted"><span>Subtotal</span><span>' + fmt(sub) + '</span></div>' +
-        '<div class="row2 muted"><span>Tarifa de uso</span><span>' + fmt(o.fee) + '</span></div>' +
-        '<div class="row2" style="font-weight:800;font-size:16px"><span>Total pagado</span><span>' + fmt(o.total) + '</span></div>' +
+        '<hr><div class="row2" style="font-weight:800;font-size:16px"><span>Total pagado</span><span>' + fmt(o.total) + '</span></div>' +
         '<div class="row2 faint"><span>' + esc(o.method) + '</span><span>IVA incluido</span></div>' +
       '</div>' +
       '<div class="sheet-actions"><button class="ghost" data-act="close">Cerrar</button></div>'
