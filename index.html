@@ -12,7 +12,7 @@
 <title>BARLINK Demo</title>
 <meta property="og:title" content="Demo BARLINK">
 <meta property="og:description" content="Elige un bar y prueba su carta en el móvil: el cliente escanea el QR de la mesa, pide y paga.">
-<meta property="og:image" content="https://malexeym24.github.io/barlink-demo/img/ak/cover.jpg">
+<meta property="og:image" content="https://malexeym24.github.io/barlink-demo/img/sb/cover.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BARLINK demo">
@@ -1204,7 +1204,179 @@ textarea { min-height: 64px; resize: vertical; }
   };
   /*END:akiromadrid*/
 
-  var BARS = [AKIRO, AKIROMADRID, CABONOU, BUENASMIGAS, SECRETS, GREENROOM, HELIOS]; /*BARS*/
+  /*BAR:sportsbar*/
+  // Sports Bar Italian Food (Google: «Sports Bar Menjar Italià»), Av. Diagonal 123, Sant Martí, 29.11.2026. Cadena de pizzerías napolitanas.
+  // Carta y precios: sportsbaritalianfood.it/menu (carta de la cadena). Bruschette a 8 € según la carta del escaparate de este local (foto en Google, marzo 2026; la web dice 15 €).
+  // Postres, café, Aquarius y Valpolicella: ticket del local publicado en Google (precios 6 €, 2,50 €, 1,90 €, 3,20 €, 27 €). Tiramisù: precio del ticket para los otros postres, sin confirmar.
+  // Fotos: las de la propia web (cortes de estudio), las de estudio del local en Google Maps y fotos de clientes (997 revisadas a mano).
+  // Polpette di melanzane, por su aspecto. Sin foto: sauté di vongole, mozzarella fritta, ravioli con burrata, linguine, scaloppine, entrecôte ai funghi, pollo,
+  // calamari alla griglia, hawaiana, vesuvio, boscaiola, ariccia, nostromo, saltimbocca positano y ariccia, pan di stelle, refrescos, agua panna, cervezas de barril, café.
+  var SPORTSBAR = {
+    key: "sportsbar", dir: "sb", name: "Sports Bar Italian Food", short: "Sports Bar", table: "4",
+    tagline: "Pizzería napolitana y fútbol · Poblenou",
+    address: "Sports Bar Italian Food · Av. Diagonal, 123 · 08018 Barcelona",
+    logo: "img/sb/logo.jpg", cover: "img/sb/cover.jpg",
+    source: "Carta y precios de sportsbaritalianfood.it; postres, café y vino según un ticket del local. Fotos de su web y de clientes en Google Maps.",
+    kitchen: ["Entrantes fríos", "Entrantes calientes", "Entrantes de mar", "Carpaccio", "Pasta", "Pasta al horno", "Pasta fresca rellena", "Pasta de mar", "Risotti", "Carnes", "Pescados", "Pizze", "Pizze bianche", "Saltimbocca", "Pizze fritte", "Suggestioni", "Postres"],
+    upsell: ["Arancino", "Crocchè di patate", "Tiramisù", "Birra Messina Cristalli di Sale"],
+    sample: [["Margherita con bufala", 0, 1, ""], ["Mortadella e pistacchio", 0, 1, ""], ["Peroni Nastro Azzurro", 0, 2, ""]],
+    featured: ["Luna Rossa", "Mortadella e pistacchio", "Pizza Burrata", "Margherita con bufala", "'O Cuopp e Terr", "Scialatielli ai frutti di mare al cartoccio", "Burrata pugliese", "Paccheri Sports Bar", "Tagliata di manzo", "Tiramisù"],
+    banners: { "Entrantes fríos": "b_entrantes", "Pasta": "b_pasta", "Pizze": "b_pizze", "Postres": "b_postres" },
+    menuHero: { "2": "hero_spread", "3": "hero_room" }, rating: "4,6 ★ en Google",
+    featuredPro: ["Luna Rossa", "Mortadella e pistacchio", "Pizza Burrata", "Margherita", "'O Cuopp e Terr", "Scialatielli ai frutti di mare al cartoccio", "Bruschette", "Tagliata di manzo", "Carpaccio di manzo", "Tiramisù"],
+    hi: ["Luna Rossa", "Mortadella e pistacchio", "Pizza Burrata", "Margherita", "'O Cuopp e Terr", "Scialatielli ai frutti di mare al cartoccio", "Bruschette", "Tagliata di manzo", "Carpaccio di manzo", "Tiramisù"],
+    photos: {
+      "Burrata pugliese": "burrata", "Insalata Fantasia": "fantasia", "Insalata Caesar": "caesar", "Bruschette": "bruschette", "Fresella": "fresella", "Tagliere salumi e formaggi": "tagliere",
+      "Parmigiana di melanzane": "parmigiana", "'O Cuopp e Terr": "cuoppo", "'E Ciurill": "ciurill", "Polpette di carne al ragù": "polpette", "Polpette di melanzane": "polpette_mel",
+      "Crocchè di patate": "crocche", "Arancino": "arancino",
+      "Impepata di cozze": "impepata", "Cozze e vongole alla marinara": "cozze_vongole", "Polpo all'insalata": "polpo_insalata", "Gamberi e calamari fritti con tempura": "fritti",
+      "Carpaccio di manzo": "carpaccio", "Carpaccio di bresaola": "bresaola",
+      "Rigatoni alla bolognese": "rigatoni", "Spaghetti alla carbonara": "carbonara", "Spaghetti Sofia Loren": "sofia", "Paccheri Sports Bar": "paccheri",
+      "Zito alla genovese": "genovese", "Zito al ragù napoletano": "ragu", "Lasagne alla bolognese": "lasagne", "Gnocchi alla sorrentina": "gnocchi",
+      "Ravioli con provolone": "ravioli_provolone", "Ravioli ricotta e pera con gorgonzola e noci": "ravioli_pera",
+      "Spaghetti a vongole": "vongole", "Scialatielli ai frutti di mare al cartoccio": "scialatielli",
+      "Risotto funghi porcini e salsiccia": "risotto_porcini", "Risotto alla pescatora": "risotto_pescatora", "Risotto cremoso verdure e mascarpone": "risotto_verdure",
+      "Cotoletta alla milanese": "cotoletta", "Entrecôte ai ferri": "entrecote", "Tagliata di manzo": "tagliata", "Filetto alla griglia al pepe nero": "filetto",
+      "Filetto di salmone alla brace": "salmone", "Polpo alla griglia": "polpo_griglia",
+      "Marinara": "marinara", "Margherita": "margherita", "Margherita con bufala": "margherita_bufala", "Diavola": "diavola", "Napoli": "napoli",
+      "Prosciutto e funghi": "prosciutto_funghi", "Mascarpone e bacon": "mascarpone", "4 Formaggi": "formaggi", "Ortolana": "ortolana", "Calzone al forno": "calzone",
+      "4 Stagioni": "stagioni", "Capricciosa": "capricciosa", "Fantastica": "fantastica", "Siciliana": "siciliana",
+      "Salsiccia e friarielli": "salsiccia_friarielli", "Pizza Sports Bar": "pz_sportsbar", "Marechiaro": "marechiaro", "Bufala a filetto": "bufala_filetto", "Siciliana bianca": "siciliana_bianca",
+      "Saltimbocca salsiccia e friarielli": "salt_salsiccia", "Saltimbocca Marechiaro": "salt_marechiaro",
+      "Totò": "toto", "Pizza fritta completa": "fritta_completa",
+      "Luna Rossa": "luna_rossa", "Pizza Burrata": "pizza_burrata", "Mortadella e pistacchio": "mortadella", "Luna Bianca": "luna_bianca", "Pizza Carbonara": "pz_carbonara",
+      "Tiramisù": "tiramisu", "Babà": "baba", "Tarta de la casa": "torta",
+      "San Pellegrino": "pellegrino", "Peroni": "peroni", "Peroni Nastro Azzurro": "nastro", "Birra Messina Cristalli di Sale": "messina", "Ichnusa non filtrata": "ichnusa",
+      "Valpolicella": "valpolicella"
+    },
+    menu: [
+      ["Entrantes fríos", [
+        ["Burrata pugliese", "Burrata, rúcula, bresaola, láminas de parmesano y tomate cherry", 1400],
+        ["Insalata Fantasia", "Mezclum, alcachofa, atún, olivas verdes, mozzarella de búfala y parmesano", 1250],
+        ["Insalata Caesar", "Mezclum, tomate cherry, maíz, cebolla de Figueres, pollo a la plancha, picatostes y salsa César", 1300],
+        ["Bruschette", "2 piezas · tomate cherry, stracciatella de burrata y jamón de Parma", 800],
+        ["Fresella", "1 pieza · pan crujiente, tomate cherry, stracciatella, albahaca, aceitunas y anchoas", 850],
+        ["Tagliere salumi e formaggi", "Tabla de embutidos y quesos · para 2 personas", 2600]]],
+      ["Entrantes calientes", [
+        ["Parmigiana di melanzane", "Pastel de berenjena, tomate, mozzarella, albahaca y parmesano", 1300],
+        ["'O Cuopp e Terr", "Arancini, croquetas de patata, mozzarella empanada, montanara y tempura de verdura", 1600],
+        ["'E Ciurill", "1 pieza · flor de calabacín rellena de ricotta, provola y parmesano", 350],
+        ["Polpette di carne al ragù", "2 piezas · albóndigas de carne con ragú de tomate", 800],
+        ["Polpette di melanzane", "2 piezas · albóndigas de berenjena y provola", 800],
+        ["Crocchè di patate", "Croqueta de patata con mozzarella ahumada, parmesano y pimienta", 300, [["1 pieza", 300], ["Ración", 800]]],
+        ["Mozzarella fritta", "1 pieza · mozzarella rebozada", 300],
+        ["Arancino", "1 pieza · bola de arroz con jamón dulce, queso, guisantes y parmesano", 300]]],
+      ["Entrantes de mar", [
+        ["Sauté di vongole", "Almejas al vapor con picatostes", 1600],
+        ["Impepata di cozze", "Mejillones al vapor con pimienta negra", 1300],
+        ["Cozze e vongole alla marinara", "Almejas y mejillones con tomatito del Vesubio y picatostes", 1700],
+        ["Polpo all'insalata", "Ensalada de pulpo", 1800],
+        ["Gamberi e calamari fritti con tempura", "Gambas y calamares fritos con tempura de verduras", 1950]]],
+      ["Carpaccio", [
+        ["Carpaccio di manzo", "Ternera con rúcula y láminas de parmesano", 1500],
+        ["Carpaccio di bresaola", "Bresaola con rúcula y láminas de parmesano", 1500]]],
+      ["Pasta", [
+        ["Rigatoni alla bolognese", "Rigatoni, tomate, carne picada, albahaca y parmesano", 1400],
+        ["Spaghetti alla carbonara", "Guanciale, huevo y pecorino", 1600],
+        ["Spaghetti Sofia Loren", "Aceite con ajo, guindilla, ricotta de búfala, nueces, albahaca y parmesano", 1400],
+        ["Paccheri Sports Bar", "Cebolla, panceta curada, calabacín, ricotta de búfala, albahaca y parmesano", 1500],
+        ["Zito alla genovese", "Especialidad de la casa · pasta con carne y cebolla", 1600],
+        ["Zito al ragù napoletano", "Especialidad de la casa · pasta al ragú de carne napolitano", 1600]]],
+      ["Pasta al horno", [
+        ["Lasagne alla bolognese", "Láminas de pasta fresca con salsa boloñesa", 1400],
+        ["Gnocchi alla sorrentina", "Ñoquis con ragú napolitano, mozzarella, albahaca y parmesano", 1400]]],
+      ["Pasta fresca rellena", [
+        ["Ravioli con provolone", "Rellenos de provolone y cebolla caramelizada, con salsa carbonara", 1600],
+        ["Ravioli con burrata e pomodorini del Piennolo", "Raviolis de burrata con tomate del Vesubio", 1600],
+        ["Ravioli ricotta e pera con gorgonzola e noci", "Rellenos de ricotta y pera, con salsa de nueces y gorgonzola", 1800]]],
+      ["Pasta de mar", [
+        ["Spaghetti a vongole", "Con almejas y tomatito del Vesubio", 1800],
+        ["Scialatielli ai frutti di mare al cartoccio", "Pasta fresca en papillote con marisco y tomate del Vesubio", 2100],
+        ["Linguine con gamberi rossi, pistacchio e burrata", "Linguine con gambas rojas, pistacho y burrata", 2000]]],
+      ["Risotti", [
+        ["Risotto funghi porcini e salsiccia", "Setas porcini y salchicha, con aceite de trufa", 1600],
+        ["Risotto alla pescatora", "Risotto con marisco", 2000],
+        ["Risotto cremoso verdure e mascarpone", "Cremoso, con verduras y queso mascarpone", 1600]]],
+      ["Carnes", [
+        ["Cotoletta alla milanese", "Chuleta de ternera o de pollo, con ensalada o patatas", 1400],
+        ["Scaloppina di vitello al limone", "Escalopines de ternera con salsa de limón", 1400],
+        ["Scaloppina di vitello al vino bianco", "Escalopines de ternera al vino blanco", 1400],
+        ["Entrecôte ai funghi porcini", "Entrecot a la parrilla con setas", 2000],
+        ["Entrecôte ai ferri", "Entrecot a la brasa", 2000],
+        ["Tagliata di manzo", "Ternera en lonchas con rúcula, tomates y parmesano", 2000],
+        ["Filetto alla griglia al pepe nero", "Solomillo a la brasa con demi-glace a la pimienta", 2100],
+        ["Pollo ai ferri", "Pollo a la plancha con lechuga, patatas o verdura a la parrilla", 1400]]],
+      ["Pescados", [
+        ["Filetto di salmone alla brace", "Filete de salmón a la plancha con lechuga", 1800],
+        ["Calamari alla griglia", "Calamares a la parrilla con ensalada o patatas", 1800],
+        ["Polpo alla griglia", "Pulpo a la brasa con parmentier de patata y alcachofas a la parrilla", 1900]]],
+      ["Pizze", [
+        ["Marinara", "Tomate, orégano, ajo y albahaca", 850],
+        ["Margherita", "Tomate, mozzarella, albahaca y parmesano", 950],
+        ["Margherita con bufala", "Tomate, mozzarella de búfala, albahaca y parmesano", 1200],
+        ["Diavola", "Tomate, mozzarella, salami picante, albahaca y parmesano", 1150],
+        ["Napoli", "Tomate, mozzarella, anchoas, olivas negras, alcaparras, albahaca y parmesano", 1300],
+        ["Prosciutto e funghi", "Tomate, mozzarella, jamón dulce, champiñones, albahaca y parmesano", 1200],
+        ["Mascarpone e bacon", "Tomate, mozzarella, beicon, mascarpone, albahaca y parmesano", 1300],
+        ["4 Formaggi", "Tomate, 4 quesos y albahaca", 1250],
+        ["Ortolana", "Tomate, mozzarella, verduras variadas, albahaca y parmesano", 1250],
+        ["Calzone al forno", "Tomate, mozzarella, ricotta, jamón dulce, albahaca, parmesano y pimienta negra", 1300],
+        ["4 Stagioni", "Tomate, mozzarella, jamón dulce, champiñones, alcachofas, emmental, albahaca y parmesano", 1250],
+        ["Capricciosa", "Tomate, mozzarella, jamón dulce, champiñones, alcachofas, olivas negras, albahaca y parmesano", 1300],
+        ["Fantastica", "Tomate, mozzarella, beicon, champiñones, huevo, albahaca y parmesano", 1400],
+        ["Hawaiana", "Tomate, mozzarella, jamón dulce, piña, albahaca y parmesano", 1400],
+        ["Vesuvio", "Con forma de volcán, rellena de tomate, mozzarella, ricotta, salami, albahaca y parmesano", 1500],
+        ["Boscaiola", "Tomate, mozzarella, butifarra, champiñones, cebolla, albahaca y parmesano", 1400],
+        ["Siciliana", "Tomate, provola ahumada, berenjena, albahaca y parmesano", 1200]],
+        "Todas con parmesano y albahaca. Ingredientes extra de 1,50 a 2,50 €."],
+      ["Pizze bianche", [
+        ["Salsiccia e friarielli", "Provola ahumada, butifarra, friarielli (grelos), albahaca y parmesano", 1400],
+        ["Pizza Sports Bar", "Relleno de ricotta, tomatitos frescos de rama, mozzarella de búfala, albahaca y parmesano", 1500],
+        ["Marechiaro", "Tomatitos frescos, jamón de Parma, rúcula, parmesano y mozzarella de búfala", 1500],
+        ["Ariccia", "Provola ahumada, porchetta (cerdo asado), berenjena, albahaca y parmesano", 1400],
+        ["Bufala a filetto", "Tomatitos frescos, mozzarella de búfala, albahaca y parmesano", 1300],
+        ["Nostromo", "Tomatitos frescos, atún, olivas negras, orégano, mozzarella, albahaca y parmesano", 1400],
+        ["Siciliana bianca", "Provola ahumada, ricotta, pimienta negra, berenjena, albahaca y parmesano", 1300]],
+        "Pizzas sin tomate."],
+      ["Saltimbocca", [
+        ["Saltimbocca Positano", "Jamón de Parma, tomatitos, mozzarella y berenjena frita", 1400],
+        ["Saltimbocca salsiccia e friarielli", "Butifarra, provola ahumada y friarielli (grelos)", 1400],
+        ["Saltimbocca Ariccia", "Porchetta (cerdo asado), provola ahumada y berenjena", 1400],
+        ["Saltimbocca Marechiaro", "Tomatitos frescos, jamón de Parma, rúcula, parmesano y mozzarella de búfala", 1500]],
+        "Bocadillo hecho con masa de pizza."],
+      ["Pizze fritte", [
+        ["Totò", "Provola ahumada, tomate y pimienta negra", 1250],
+        ["Pizza fritta completa", "Tomate, provola ahumada, ricotta, cicoli y pimienta negra", 1400]]],
+      ["Suggestioni", [
+        ["Luna Rossa", "Mitad calzone con salami, ricotta y búfala; mitad pizza margherita con búfala", 1400],
+        ["Pizza Burrata", "Burrata, bresaola, parmesano, rúcula y tomatitos", 1600],
+        ["Mortadella e pistacchio", "Mortadela, pistacho, provola, burrata y láminas de parmesano", 1600],
+        ["Luna Bianca", "Mitad calzone con provola de búfala, jamón dulce, pimiento y albahaca; mitad pizza con mozzarella, tomate fresco y parmesano", 1400],
+        ["Pizza Carbonara", "33 cm · mozzarella, nata, tocino, huevo, albahaca, pimiento y parmesano · sin tomate", 1400]]],
+      ["Postres", [
+        ["Tiramisù", "", 600],
+        ["Babà", "Bizcocho napolitano al ron", 600],
+        ["Delizia al limone", "", 600],
+        ["Pan di Stelle", "", 600],
+        ["Tarta de la casa", "", 600]]],
+      ["Bebidas", [
+        ["Acqua Panna", "Agua sin gas", 320], ["San Pellegrino", "Agua con gas", 350],
+        ["Coca-Cola", "", 320, [["Coca-Cola", 320], ["Zero", 320], ["Light", 320]]],
+        ["Fanta", "", 320, [["Limón", 320], ["Naranja", 320]]], ["Sprite", "", 320], ["Nestea", "", 290], ["Aquarius limón", "", 320]]],
+      ["Cervezas", [
+        ["Moritz", "", 300, [["Caña", 300], ["Jarra", 550]]],
+        ["Clara Moritz", "", 300],
+        ["Epidor Moritz", "", 350, [["Caña", 350], ["Jarra", 600]]],
+        ["Peroni", "", 350], ["Peroni Nastro Azzurro", "", 350], ["Peroni Gran Riserva Doppio Malto", "", 550],
+        ["Birra Messina Cristalli di Sale", "", 500], ["Ichnusa non filtrata", "", 400]]],
+      ["Vino y café", [
+        ["Valpolicella", "Tinto · Véneto · botella", 2700],
+        ["Café con leche", "", 250], ["Cortado", "", 190]]]
+    ]
+  };
+  /*END:sportsbar*/
+
+  var BARS = [SPORTSBAR, AKIRO, AKIROMADRID, CABONOU, BUENASMIGAS, SECRETS, GREENROOM, HELIOS]; /*BARS*/
   // One-bar page (public link of a single bar): no bar picker, no way to the other bars.
   var SOLO = BARS.length === 1;
   // Menu design version: default 2 (chosen by Alexey 29.11.2026); ?v=1 = the earlier design, ?v=3 = full-width photo version. See CSS «Menu design versions».
