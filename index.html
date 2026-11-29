@@ -172,6 +172,38 @@ img { display: block; }
 .cbanner { margin: 0 0 10px; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 7; background: var(--ph); }
 .cbanner img { width: 100%; height: 100%; object-fit: cover; }
 
+/* Menu design versions: ?v=2 (photo card on top + big cards), ?v=3 (full-width photo + featured dish + photo cards). No ?v = version 1. */
+.mhero { position: relative; margin: 12px 0 2px; border-radius: 18px; overflow: hidden; aspect-ratio: 2 / 1; background: var(--ph); }
+.mhero img { width: 100%; height: 100%; object-fit: cover; }
+.mhero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.66), rgba(0,0,0,0) 60%); }
+.mhero .mh-txt { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; display: grid; gap: 2px; color: #fff; }
+.mhero .mh-txt b { font-size: 22px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+.mhero .mh-txt span { font-size: 13px; color: rgba(255,255,255,.88); }
+[data-dv="2"] .fcard { width: 236px; border-radius: 16px; }
+[data-dv="2"] .fcard img { height: 177px; }
+[data-dv="2"] .fcard .fn { font-size: 15px; padding: 10px 12px 2px; }
+[data-dv="2"] .fcard .fp { padding: 0 12px; font-size: 15px; }
+[data-dv="2"] .thumb img, [data-dv="3"] .thumb img, [data-dv="2"] .cbanner img, [data-dv="3"] .cbanner img { filter: saturate(1.1) contrast(1.03); }
+.mhero3 { position: relative; margin: 0 calc(-1 * var(--gutter-r)) 4px calc(-1 * var(--gutter-l)); height: 300px; overflow: hidden; background: var(--ph); }
+.mhero3 img { width: 100%; height: 100%; object-fit: cover; }
+.mhero3::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.74), rgba(0,0,0,.18) 48%, rgba(0,0,0,0) 70%); }
+.mhero3 .mh-txt { position: absolute; left: var(--gutter-l); right: var(--gutter-r); bottom: 18px; z-index: 1; display: grid; gap: 4px; }
+.mhero3 .mh-k { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #f3d9a4; }
+.mhero3 .mh-txt b { font-size: 28px; font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: -.01em; }
+.mhero3 .mh-s { font-size: 14px; color: rgba(255,255,255,.9); }
+.fcard.fbig, .fcard.fov { position: relative; padding: 0; }
+.fcard.fbig { width: 100%; border-radius: 18px; margin-bottom: 16px; }
+.fcard.fbig img { height: auto; aspect-ratio: 4 / 3; }
+.fcard.fov { width: 172px; height: 224px; border-radius: 16px; }
+.fcard.fov img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fcard.fbig::after, .fcard.fov::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,0) 48%); pointer-events: none; }
+.fcard.fbig .fn, .fcard.fbig .fp, .fcard.fov .fn, .fcard.fov .fp { position: absolute; z-index: 1; padding: 0; }
+.fcard.fbig .fn { left: 16px; right: 16px; bottom: 40px; color: #fff; font-size: 21px; line-height: 1.15; }
+.fcard.fbig .fp { left: 16px; bottom: 14px; color: #f3d9a4; font-size: 16px; }
+.fcard.fov .fn { left: 12px; right: 12px; bottom: 32px; color: #fff; font-size: 14px; }
+.fcard.fov .fp { left: 12px; bottom: 10px; color: #f3d9a4; }
+.feat .h2b { margin-top: 2px; }
+
 /* Cart bar */
 .cartbar { position: fixed; z-index: 25; bottom: 0; left: 50%; transform: translateX(-50%); width: min(480px, 100%); padding: 10px var(--gutter-r) calc(10px + env(safe-area-inset-bottom, 0px)) var(--gutter-l); background: linear-gradient(to top, var(--bg) 70%, transparent); }
 .cartbar .cta { justify-content: space-between; padding: 0 18px; }
@@ -898,6 +930,10 @@ textarea { min-height: 64px; resize: vertical; }
     sample: [["4 Hand Rolls", 0, 1, ""], ["Hand roll short rib", 0, 1, ""], ["Pisco Sour Maracuyá", 0, 2, ""]],
     featured: ["4 Hand Rolls", "Hand roll short rib", "Nigiri toro caviar", "Ceviche de hamachi", "Tartar de atún", "Gunkan tartar de wagyu", "Hand roll ebi furai", "Edamame en salsa nikkei", "Brownie de miso y chocolate", "Pisco Sour Maracuyá"],
     banners: { "Hand rolls": "b_handrolls", "Nigiris": "b_nigiris", "Un viaje nikkei": "b_nikkei" },
+    // Design versions 2 and 3 (?v=2, ?v=3): photo on top of the menu, first row led by the restaurant's own professional photos (hi-res, slightly more vivid).
+    menuHero: { "2": "hero_spread", "3": "hero_facade" }, rating: "4,9 ★ en Google",
+    featuredPro: ["Ceviche de hamachi", "Hand roll short rib", "Hand roll de cangrejo", "Nigiri de toro", "Tiradito de corvina", "Tartar de atún", "Nigiri toro caviar", "Sopa Ushío-Miso", "Edamame en salsa nikkei", "Pisco Sour Maracuyá"],
+    hi: ["Ceviche de hamachi", "Hand roll short rib", "Hand roll de cangrejo", "Nigiri de toro", "Tiradito de corvina", "Tartar de atún", "Nigiri toro caviar", "Sopa Ushío-Miso", "Edamame en salsa nikkei", "Pisco Sour Maracuyá"],
     photos: {
       "3 Hand Rolls": "set3", "4 Hand Rolls": "set4", "5 Hand Rolls": "set5", "6 Hand Rolls": "set6",
       "Hand roll ebi furai": "hr_ebi", "Hand roll de toro": "hr_toro", "Hand roll de atún": "hr_atun", "Hand roll de salmón": "hr_salmon",
@@ -1025,9 +1061,155 @@ textarea { min-height: 64px; resize: vertical; }
   };
   /*END:akiro*/
 
-  var BARS = [AKIRO, CABONOU, BUENASMIGAS, SECRETS, GREENROOM, HELIOS]; /*BARS*/
+  /*BAR:akiromadrid*/
+  // Akiro Madrid (Calle Hermosilla 40, barrio de Salamanca), 29.11.2026. Mismo grupo que Akiro Barcelona («Chapter I», abierto en 2023).
+  // Carta y precios: PDF «madrid-es.pdf» de akironikkei.com/locations/madrid (archivo del 21.11.2026). Copia: Sales/Bares/Akiro Madrid/Demo/.
+  // Fotos reales de Madrid: las del propio local en Google Maps (barra, fachada, hand rolls, ceviche, tiradito, miso, langostinos, tartares, edamame, nigiris, mochi).
+  // Del resto se usan las fotos de la demo de Akiro Barcelona (de clientes de Barcelona o ilustrativas generadas): sets, varios hand rolls y nigiris, sashimi, postres, bebidas.
+  // Sin foto: Tako Su, brocheta de wagyu, Katsu Burger, hand roll de pulpo, nigiri de anguila, suspiro, Sakura, tinto de verano, Lychee Natsumi, Fanta, Aquarius, Fuze Tea, vodka.
+  var AKIROMADRID = {
+    key: "akiromadrid", dir: "am", name: "Akiro Madrid", short: "Akiro Madrid", table: "4",
+    tagline: "Nikkei hand roll bar · Salamanca",
+    address: "Akiro Madrid · Calle de Hermosilla, 40 · 28001 Madrid",
+    logo: "img/am/logo.jpg", cover: "img/am/cover.jpg",
+    source: "Carta y precios de akironikkei.com (carta de Madrid, noviembre 2026). Fotos del local en Google Maps; algunas son de Akiro Barcelona o ilustrativas.",
+    kitchen: ["Set de hand rolls", "Hand rolls", "Nigiris", "Un viaje nikkei", "Sashimi", "Postres"],
+    upsell: ["Edamame en salsa nikkei", "Sopa Ushío-Miso", "Mochi", "Pisco Sour"],
+    sample: [["4 Hand Rolls", 0, 1, ""], ["Ceviche de hamachi", 0, 1, ""], ["Pisco Sour", 1, 2, ""]],
+    featured: ["4 Hand Rolls", "Ceviche de hamachi", "Tartar de atún", "Nigiri toro premium", "Hand roll de cangrejo", "Tempura de langostinos", "Edamame en salsa nikkei", "Mochi", "Pisco Sour"],
+    banners: { "Hand rolls": "b_handrolls", "Nigiris": "b_nigiris", "Un viaje nikkei": "b_nikkei", "Sashimi": "b_sashimi", "Cócteles": "b_cocteles" },
+    menuHero: { "2": "hero_rolls", "3": "hero_facade" }, rating: "4,9 ★ en Google",
+    featuredPro: ["Ceviche de hamachi", "Tartar de atún", "Hand roll de cangrejo", "Nigiri de salmón", "Tempura de langostinos", "Sopa Ushío-Miso", "Tiradito de corvina", "Tartar de toro", "Edamame en salsa nikkei", "Mochi"],
+    hi: ["Ceviche de hamachi", "Tartar de atún", "Hand roll de cangrejo", "Nigiri de salmón", "Tempura de langostinos", "Sopa Ushío-Miso", "Tiradito de corvina", "Tartar de toro", "Edamame en salsa nikkei", "Mochi", "Hand roll de salmón", "Nigiri de hamachi", "Nigiri premium de salmón"],
+    photos: {"3 Hand Rolls": "set3", "4 Hand Rolls": "set4", "5 Hand Rolls": "set5", "6 Hand Rolls": "set6", "Hand roll ebi furai": "hr_ebi", "Hand roll de toro": "hr_toro", "Hand roll de atún": "hr_atun", "Hand roll de salmón": "hr_salmon", "Hand roll de hamachi": "hr_hamachi", "Hand roll acevichado": "hr_acevichado", "Hand roll de vieira": "hr_vieira", "Hand roll de cangrejo": "hr_cangrejo", "Hand roll de anguila": "hr_anguila", "Hand roll ika": "hr_ika", "Hand roll de wagyu": "hr_wagyu", "Salsas de la casa": "salsas", "Nigiri de calamar": "ni_calamar", "Nigiri de toro": "ni_toro", "Nigiri de hamachi": "ni_hamachi", "Nigiri de wagyu": "ni_wagyu", "Nigiri de vieira": "ni_vieira", "Nigiri de salmón": "ni_salmon", "Nigiri premium de salmón": "ni_premium_salmon", "Nigiri de atún": "ni_atun", "Gunkan tartar de wagyu": "gunkan_wagyu", "Nigiri toro premium": "ni_toro_caviar", "Edamame en salsa nikkei": "edamame", "Tiradito de corvina": "tiradito", "Ceviche de hamachi": "ceviche", "Sopa Ushío-Miso": "miso", "Tempura de langostinos": "langostinos", "Tartar de toro": "tartar_toro", "Tartar de atún": "tartar_atun", "Ostras Poget Special nº 2": "ostras", "Sashimi de salmón": "sash_salmon", "Sashimi de atún": "sash_atun", "Sashimi de toro": "sash_toro", "Sashimi de hamachi": "sash_hamachi", "Sashimi Akiro Especial": "sash_especial", "Brownie de miso y chocolate": "brownie", "Tres leches": "suspiro", "Helado": "helado", "Mochi": "mochi", "Pisco Sour": "pisco_maracuya", "Chilcano": "chilcano", "Sake Sour Maracuyá": "sake_sour", "Akiro Spicy Mule": "spicy_mule", "Moscow Mule": "moscow_mule", "Aperol Spritz": "aperol", "Mahou": "cerveza", "Mahou sin gluten": "cerveza", "Alhambra": "cerveza", "Kirin": "cerveza", "Sapporo": "cerveza", "Pilsen Callao": "cerveza", "Limonada": "limonada", "Coca-Cola": "cola", "Coca-Cola Zero": "cola", "Agua": "agua", "Agua con gas": "agua_gas", "Mahou tostada sin alcohol": "cerveza", "Cava Reserva Brut Nature 2022": "espumoso", "Champagne Grande Réserve Brut": "espumoso", "Supernova 2025": "vino_rosado", "La Nave 2023": "vino_blanco", "Cantayano 2025": "vino_blanco", "Sal 2024": "vino_blanco", "Mengoba 2024": "vino_blanco", "Kallstadter Saumagen 2022": "vino_blanco", "Coeur de Roche 2022": "vino_blanco", "J. Neus 2023": "vino_blanco", "Milú 2024": "vino_tinto", "Rayos Uva 2023": "vino_tinto", "Brezo 2024": "vino_tinto", "L'Alegría 2024": "vino_tinto", "Terrer d'Aubert 2020": "vino_tinto", "Julieta 2024": "vino_tinto", "Fukumitsuya Tokubetsu Junmai 300 ml": "sake", "Junmaishu Taiheiyo 300 ml": "sake", "Schichiken Namasake Junmai 300 ml": "sake", "Fukumitsuya Tokubetsu Junmai 720 ml": "sake", "Junmaishu Taiheiyo 720 ml": "sake", "Sanshoraku Yamahai Junmai": "sake", "Shirakabegura Junmai Daiginjo": "sake", "Kiku-Masamune Tarusake Junmai 300 ml": "sake", "Kiku-Masamune Tarusake Junmai 720 ml": "sake", "Toki Suntory": "whisky", "Hibiki Harmony": "whisky", "Yamazaki 12 años": "whisky", "Hakushu": "whisky", "Nikka Miyagikyo Peated": "whisky", "Etsu": "gin"},
+    menu: [
+      ["Set de hand rolls", [
+        ["3 Hand Rolls", "Salmón, atún y ebi furai", 1600],
+        ["4 Hand Rolls", "Salmón, atún, ebi furai y toro", 2300],
+        ["5 Hand Rolls", "Salmón, toro, atún, vieira y ebi furai", 2900],
+        ["6 Hand Rolls", "Salmón, toro, atún, vieira, ebi furai y hamachi", 3600]], "Cada hand roll se prepara en la barra y se sirve al momento."],
+      ["Hand rolls", [
+        ["Hand roll ebi furai", "Langostino empanado, aguacate, mayo de chili-garlic y migas de tempura", 600],
+        ["Hand roll de toro", "Con cebolleta y migas de panko", 700],
+        ["Hand roll de atún", "Con chile jalapeño, mayo de sriracha y umeboshi", 650],
+        ["Hand roll de salmón", "Con nuestra salsa ocopa, sésamo, cebollino e hilos de boniato frito", 600],
+        ["Hand roll de hamachi", "Con tiras de ají amarillo, aguacate, cilantro y salsa de ostras especial", 800],
+        ["Hand roll acevichado", "Corvina, tiras de ají amarillo en vinagre, cilantro, aguacate y salsa acevichada", 800],
+        ["Hand roll de vieira", "Con yuzu kosho y mayo de ponzu", 750],
+        ["Hand roll de cangrejo", "Con mayo de yuzu y rocoto, migas de tempura y aguacate", 700],
+        ["Hand roll de anguila", "Crocante con miel de naranja", 800],
+        ["Hand roll ika", "Chicharrón de calamar, alioli con tinta de calamar y cebolla encurtida", 600],
+        ["Hand roll de wagyu", "Flameado con sal de Maras ahumada", 1200],
+        ["Hand roll pulpo anticuchero", "Con shiso, cebolla encurtida y mayo de aceituna", 800],
+        ["Salsas de la casa", "Soja especial y anguila", 200]], "Pregunta por las opciones de hand roll veganas."],
+      ["Nigiris", [
+        ["Nigiri de calamar", "Flameado, con mantequilla de miso y yema de huevo deshidratada", 400],
+        ["Nigiri de toro", "Flameado, con kizami wasabi, migas de tempura y miel de caña", 400],
+        ["Nigiri de hamachi", "Con chalaquita de pepino y salsa pachikay", 400],
+        ["Nigiri de wagyu", "Flameado con sal de Maras ahumada", 800],
+        ["Nigiri de vieira", "Flameado con salsa huancaína trufada, aguacate, cebolla encurtida y panko", 400],
+        ["Nigiri de salmón", "Flameado, con ají amarillo y chalaquita", 300],
+        ["Nigiri premium de salmón", "Flameado, con foie curado en especias, paté de trufa, miel de caña y sal de Maras especiada", 450],
+        ["Nigiri de atún", "Con salsa pachikay de sésamo y jengibre", 350],
+        ["Gunkan tartar de wagyu", "Yema de huevo de codorniz marinada en vinagreta nikkei, cebollino y chip de ajo", 800],
+        ["Nigiri toro premium", "Con caviar y tuétano flameado", 1200],
+        ["Nigiri de anguila", "Con chocolate blanco y haba tonka. Nuevo", 450]], "Precio por unidad. Suplemento de caviar beluga: 8 €."],
+      ["Un viaje nikkei", [
+        ["Edamame en salsa nikkei", "", 400],
+        ["Tiradito de corvina", "", 900],
+        ["Ceviche de hamachi", "Con leche de tigre de ají amarillo al wasabi", 1800],
+        ["Sopa Ushío-Miso", "Caldo de pescado blanco, miso, tofu y algas", 550],
+        ["Tempura de langostinos", "Acompañados de una salsa cremosa de la casa", 800],
+        ["Tartar de toro", "Con almendras, negi y panko", 1400],
+        ["Tako Su Nikkei", "Láminas de pulpo con algas, pepino, mayo de olivas peruanas, ponzu y tierra de aceitunas", 800],
+        ["Tartar de atún", "Con salsa yuzu kosho y ají amarillo, chips de ajo y pan carasatu", 1300],
+        ["Ostras Poget Special nº 2", "1 unidad. Consultar aliños", 650],
+        ["Brocheta de wagyu", "Con salsa satay y anticuchera, lechuga, cebollas encurtidas, ajo y cebolleta", 2100],
+        ["Katsu Burger", "Filete de wagyu con hilos de zanahoria, salsa de gorgonzola, miso, trufa y miel-mostaza. Nuevo", 900]]],
+      ["Sashimi", [
+        ["Sashimi de salmón", "4 cortes", 800],
+        ["Sashimi de atún", "4 cortes", 1100],
+        ["Sashimi de toro", "4 cortes", 1200],
+        ["Sashimi de hamachi", "4 cortes", 1400],
+        ["Sashimi Akiro Especial", "3 cortes c/u", 2800]]],
+      ["Postres", [
+        ["Brownie de miso y chocolate", "Con helado de lúcuma", 950],
+        ["Suspiro de la Geisha", "", 800],
+        ["Tres leches", "", 850],
+        ["Helado", "", 600, [["Chocolate", 600], ["Matcha", 600], ["Maracuyá", 600], ["Pistacho", 600]]],
+        ["Mochi", "", 700, [["Té verde", 700], ["Doble chocolate", 700], ["Tarta de queso", 700], ["Mango con maracuyá", 700]]]]],
+      ["Cócteles", [
+        ["Pisco Sour", "", 1000, [["Clásico", 1000], ["Maracuyá", 1000]]],
+        ["Chilcano", "", 1000],
+        ["Sake Sour Maracuyá", "", 1000],
+        ["Akiro Spicy Mule", "", 1000],
+        ["Moscow Mule", "", 1000],
+        ["Sakura", "Nuevo", 1000],
+        ["Aperol Spritz", "", 900],
+        ["Tinto de verano", "", 450]]],
+      ["Cervezas", [
+        ["Mahou", "", 400],
+        ["Mahou sin gluten", "", 400],
+        ["Alhambra", "", 450],
+        ["Kirin", "Japonesa", 450],
+        ["Sapporo", "Japonesa", 450],
+        ["Pilsen Callao", "", 400]]],
+      ["Sin alcohol", [
+        ["Limonada", "", 450],
+        ["Lychee Natsumi", "Mocktail. Nuevo", 800],
+        ["Coca-Cola", "", 350],
+        ["Coca-Cola Zero", "", 350],
+        ["Fanta Naranja", "", 350],
+        ["Aquarius Limón", "", 350],
+        ["Fuze Tea Limón", "", 350],
+        ["Agua", "", 300],
+        ["Agua con gas", "", 350],
+        ["Mahou tostada sin alcohol", "", 400]]],
+      ["Vinos", [
+        ["La Nave 2023", "Blanco · Viura y garnacha blanca · Rioja", 400, [["Copa", 400], ["Botella", 2300]]],
+        ["Cantayano 2025", "Blanco · Verdejo · Rueda", 450, [["Copa", 450], ["Botella", 2600]]],
+        ["Sal 2024", "Blanco · Albariño · Rías Baixas", 500, [["Copa", 500], ["Botella", 2900]]],
+        ["Mengoba 2024", "Blanco · Godello · Bierzo", 650, [["Copa", 650], ["Botella", 3800]]],
+        ["Kallstadter Saumagen 2022", "Blanco · Riesling · Pfalz · botella", 4000],
+        ["Coeur de Roche 2022", "Blanco · Sauvignon blanc · Touraine · botella", 4000],
+        ["J. Neus 2023", "Blanco · Chardonnay · Rheinhessen · botella", 4400],
+        ["Supernova 2025", "Rosado · Mantonegro · Mallorca", 600, [["Copa", 600], ["Botella", 3500]]],
+        ["Milú 2024", "Tinto · Tempranillo · Ribera del Duero", 400, [["Copa", 400], ["Botella", 2300]]],
+        ["Rayos Uva 2023", "Tinto · Garnacha, tempranillo y graciano · Rioja", 450, [["Copa", 450], ["Botella", 2600]]],
+        ["Brezo 2024", "Tinto · Mencía · Bierzo", 450, [["Copa", 450], ["Botella", 2600]]],
+        ["L'Alegría 2024", "Tinto · Bobal · Utiel-Requena · botella", 2900],
+        ["Terrer d'Aubert 2020", "Tinto · Cabernet sauvignon · Tarragona · botella", 3200],
+        ["Julieta 2024", "Tinto · Trepat · Conca de Barberà · botella", 4400],
+        ["Sake Hana Awaka 250 ml", "Sake espumoso · botella", 1500],
+        ["Cava Reserva Brut Nature 2022", "Espumoso · Xarel·lo, macabeo y parellada", 500, [["Copa", 500], ["Botella", 3000]]],
+        ["Champagne Grande Réserve Brut", "Espumoso · Pinot meunier · Champagne · botella", 5500]], "Por copa o por botella."],
+      ["Sake y destilados", [
+        ["Fukumitsuya Tokubetsu Junmai 300 ml", "Sake · botella", 1900],
+        ["Junmaishu Taiheiyo 300 ml", "Sake · botella", 2100],
+        ["Schichiken Namasake Junmai 300 ml", "Sake · botella", 2200],
+        ["Fukumitsuya Tokubetsu Junmai 720 ml", "Sake", 550, [["Copa", 550], ["Botella", 4500]]],
+        ["Junmaishu Taiheiyo 720 ml", "Sake", 600, [["Copa", 600], ["Botella", 4500]]],
+        ["Sanshoraku Yamahai Junmai", "Sake", 650, [["Copa", 650], ["Botella", 4800]]],
+        ["Shirakabegura Junmai Daiginjo", "Sake", 800, [["Copa", 800], ["Botella", 6200]]],
+        ["Kiku-Masamune Tarusake Junmai 300 ml", "Sake · botella", 2200],
+        ["Kiku-Masamune Tarusake Junmai 720 ml", "Sake", 600, [["Copa", 600], ["Botella", 4600]]],
+        ["Toki Suntory", "Whisky japonés · copa", 1100],
+        ["Hibiki Harmony", "Whisky japonés · copa", 1400],
+        ["Yamazaki 12 años", "Whisky japonés · copa", 2000],
+        ["Hakushu", "Whisky japonés · copa", 2400],
+        ["Nikka Miyagikyo Peated", "Whisky japonés · copa", 2800],
+        ["Etsu", "Ginebra japonesa · copa", 1200],
+        ["Nikka Coffey Vodka", "Vodka japonés · copa", 1200]]]
+    ]
+  };
+  /*END:akiromadrid*/
+
+  var BARS = [AKIRO, AKIROMADRID, CABONOU, BUENASMIGAS, SECRETS, GREENROOM, HELIOS]; /*BARS*/
   // One-bar page (public link of a single bar): no bar picker, no way to the other bars.
   var SOLO = BARS.length === 1;
+  // Menu design version: ?v=2 or ?v=3 (default 1). See CSS «Menu design versions».
+  var DV = (location.search.match(/[?&]v=([123])(?![0-9])/) || [])[1] || "1";
+  document.documentElement.setAttribute("data-dv", DV);
   // Photos: the password build serves them decrypted as blob: URLs (the marker is replaced at unlock); here it stays null.
   var IMGMAP = /*__IMGMAP__*/null;
   function IMG(p) { return (IMGMAP && IMGMAP[p]) || p; }
@@ -1165,7 +1347,7 @@ textarea { min-height: 64px; resize: vertical; }
   function renderWelcome() {
     app.innerHTML =
       '<section class="welcome">' +
-        '<div class="hero"><img src="' + B.cover + '" alt="">' +
+        '<div class="hero"><img src="' + welcomeCover() + '" alt="">' +
           '<div class="topbar pad">' + (SOLO ? '<span></span>' : '<button class="pillbtn" data-act="hub">‹ Bares</button>') + demoPill() + '</div></div>' +
         '<div class="mid pad">' +
           '<div class="logo-xl"><img src="' + B.logo + '" alt="Logo de ' + esc(B.short) + '"></div>' +
@@ -1209,13 +1391,33 @@ textarea { min-height: 64px; resize: vertical; }
     return '<div class="item" data-act="open-item" data-id="' + it.id + '" role="button" tabindex="0">' + txt + badge + add + '</div>';
   }
 
+  function hiImg(it) {
+    return (DV !== "1" && B.hi && B.hi.indexOf(it.name) >= 0) ? IMG("img/" + B.dir + "/hi_" + B.photos[it.name] + ".jpg") : it.img;
+  }
+  // Version 2 opens with a food photo on the welcome screen too (like Secrets); versions 1 and 3 keep the place photo.
+  function welcomeCover() {
+    return (DV === "2" && B.menuHero && B.menuHero["2"]) ? IMG("img/" + B.dir + "/" + B.menuHero["2"] + ".jpg") : B.cover;
+  }
+  function heroHtml() {
+    if (DV === "1") return "";
+    var src = (B.menuHero && B.menuHero[DV]) ? IMG("img/" + B.dir + "/" + B.menuHero[DV] + ".jpg") : B.cover;
+    var sub = esc(B.tagline) + (B.rating ? " · " + esc(B.rating) : "");
+    if (DV === "2") return '<section class="mhero"><img src="' + src + '" alt=""><div class="mh-txt"><b>' + esc(B.name) + '</b><span>' + sub + '</span></div></section>';
+    return '<section class="mhero3"><img src="' + src + '" alt=""><div class="mh-txt"><span class="mh-k">Mesa ' + B.table + ' · Pide y paga desde aquí</span><b>' + esc(B.name) + '</b><span class="mh-s">' + sub + '</span></div></section>';
+  }
   function featuredHtml() {
-    var list = (B.featured || []).map(byName).filter(function (it) { return it && it.img; });
+    var names = (DV !== "1" && B.featuredPro) ? B.featuredPro : (B.featured || []);
+    var list = names.map(byName).filter(function (it) { return it && it.img; });
     if (!list.length) return "";
-    return '<section class="feat"><h2>Lo más pedido</h2><div class="featrow">' + list.map(function (it) {
-      return '<button class="fcard" data-act="open-item" data-id="' + it.id + '"><img src="' + it.img + '" alt="" loading="lazy">' +
+    function card(it, cls) {
+      return '<button class="fcard' + cls + '" data-act="open-item" data-id="' + it.id + '"><img src="' + hiImg(it) + '" alt="" loading="lazy">' +
         '<span class="fn">' + esc(it.name) + '</span><span class="price fp">' + priceLabel(it) + '</span></button>';
-    }).join("") + '</div></section>';
+    }
+    if (DV === "3") {
+      return '<section class="feat"><h2>Destacado</h2>' + card(list[0], " fbig") +
+        '<h2 class="h2b">Lo más pedido</h2><div class="featrow">' + list.slice(1).map(function (it) { return card(it, " fov"); }).join("") + '</div></section>';
+    }
+    return '<section class="feat"><h2>Lo más pedido</h2><div class="featrow">' + list.map(function (it) { return card(it, ""); }).join("") + '</div></section>';
   }
 
   function menuBody() {
@@ -1236,6 +1438,7 @@ textarea { min-height: 64px; resize: vertical; }
   function renderMenu() {
     app.innerHTML = header() +
       '<main class="pad">' +
+        heroHtml() +
         '<div class="search"><input id="q" type="search" placeholder="Buscar en la carta…" autocomplete="off" value="' + esc(S.q) + '" aria-label="Buscar en la carta"></div>' +
         '<div id="menu-body">' + menuBody() + '</div>' +
         '<div class="spacer"></div>' +
