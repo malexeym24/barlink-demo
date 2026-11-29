@@ -12,7 +12,7 @@
 <title>BARLINK Demo</title>
 <meta property="og:title" content="Demo BARLINK">
 <meta property="og:description" content="Elige un bar y prueba su carta en el móvil: el cliente escanea el QR de la mesa, pide y paga.">
-<meta property="og:image" content="https://malexeym24.github.io/barlink-demo/img/cn/cover.jpg">
+<meta property="og:image" content="https://malexeym24.github.io/barlink-demo/img/ak/cover.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BARLINK demo">
@@ -882,7 +882,151 @@ textarea { min-height: 64px; resize: vertical; }
   };
   /*END:cabonou*/
 
-  var BARS = [CABONOU, BUENASMIGAS, SECRETS, GREENROOM, HELIOS]; /*BARS*/
+  /*BAR:akiro*/
+  // Akiro Hand Roll Bar (Carrer de Mallorca 237 bis, Eixample), 29.11.2026.
+  // Carta y precios: PDF «barcelona-es.pdf» de akironikkei.com/locations/barcelona (archivo del 22.11.2026). Copia: Sales/Bares/Akiro Hand Roll Bar/Demo/.
+  // Fotos reales: las del propio local en Google Maps (barra, tiradito, ceviche, langostinos, miso, nigiris, short rib, hand roll de cangrejo, pisco sour) y de clientes.
+  // Ilustrativas (generadas 29.11.2026 en el estilo de sus fotos): hand rolls ebi furai, hamachi, acevichado, wagyu, vieira, anguila, veggie, ika,
+  // antxovada; sets de 3, 5 y 6; nigiris calamar, hamachi, salmón, vieira; helado; salsas; cócteles salvo pisco sour; cervezas, aguas, vinos, sake, whisky, gin.
+  var AKIRO = {
+    key: "akiro", dir: "ak", name: "Akiro Hand Roll Bar", short: "Akiro", table: "4",
+    tagline: "Nikkei hand roll bar · Eixample",
+    address: "Akiro Barcelona · Carrer de Mallorca, 237 bis · 08008 Barcelona",
+    logo: "img/ak/logo.jpg", cover: "img/ak/cover.jpg",
+    source: "Carta y precios de akironikkei.com (carta de Barcelona, noviembre 2026). Fotos del local y de clientes en Google Maps; algunas son ilustrativas.",
+    kitchen: ["Set de hand rolls", "Hand rolls", "Nigiris", "Un viaje nikkei", "Sashimi", "Postres"],
+    upsell: ["Edamame en salsa nikkei", "Sopa Ushío-Miso", "Mochi", "Pisco Sour Maracuyá"],
+    sample: [["4 Hand Rolls", 0, 1, ""], ["Hand roll short rib", 0, 1, ""], ["Pisco Sour Maracuyá", 0, 2, ""]],
+    featured: ["4 Hand Rolls", "Hand roll short rib", "Nigiri toro caviar", "Ceviche de hamachi", "Tartar de atún", "Gunkan tartar de wagyu", "Hand roll ebi furai", "Edamame en salsa nikkei", "Brownie de miso y chocolate", "Pisco Sour Maracuyá"],
+    banners: { "Hand rolls": "b_handrolls", "Nigiris": "b_nigiris", "Un viaje nikkei": "b_nikkei" },
+    photos: {
+      "3 Hand Rolls": "set3", "4 Hand Rolls": "set4", "5 Hand Rolls": "set5", "6 Hand Rolls": "set6",
+      "Hand roll ebi furai": "hr_ebi", "Hand roll de toro": "hr_toro", "Hand roll de atún": "hr_atun", "Hand roll de salmón": "hr_salmon",
+      "Hand roll de hamachi": "hr_hamachi", "Hand roll acevichado": "hr_acevichado", "Hand roll de wagyu": "hr_wagyu", "Hand roll de vieira": "hr_vieira",
+      "Hand roll de cangrejo": "hr_cangrejo", "Hand roll de anguila": "hr_anguila", "Hand roll veggie aguacate": "hr_veggie", "Hand roll ika": "hr_ika",
+      "Hand roll antxovada": "hr_antxovada", "Hand roll short rib": "hr_shortrib", "Salsas de la casa": "salsas",
+      "Nigiri de calamar": "ni_calamar", "Nigiri de toro": "ni_toro", "Nigiri de hamachi": "ni_hamachi", "Nigiri de anguila": "ni_anguila",
+      "Gunkan tartar de wagyu": "gunkan_wagyu", "Nigiri toro caviar": "ni_toro_caviar", "Nigiri de salmón": "ni_salmon", "Nigiri premium de salmón": "ni_premium_salmon",
+      "Nigiri de atún": "ni_atun", "Gunkan anchoa": "gunkan_anchoa", "Nigiri de wagyu": "ni_wagyu", "Nigiri de vieira": "ni_vieira",
+      "Edamame en salsa nikkei": "edamame", "Tiradito de corvina": "tiradito", "Ceviche de hamachi": "ceviche", "Tempura de langostinos": "langostinos",
+      "Tartar de toro": "tartar_toro", "Tartar de atún": "tartar_atun", "Ostras Daniel Sorlut": "ostras", "Sopa Ushío-Miso": "miso",
+      "Sashimi de salmón": "sash_salmon", "Sashimi de atún": "sash_atun", "Sashimi de hamachi": "sash_hamachi", "Sashimi de toro": "sash_toro", "Sashimi Akiro Especial": "sash_especial",
+      "Brownie de miso y chocolate": "brownie", "Suspiro de la Geisha": "suspiro", "Helado": "helado", "Mochi": "mochi",
+      "Aperol Spritz": "aperol", "Pisco Sour Clásico": "pisco_clasico", "Pisco Sour Maracuyá": "pisco_maracuya", "Chilcano": "chilcano",
+      "Sake Sour Maracuyá": "sake_sour", "Moscow Mule": "moscow_mule", "Akiro Spicy Mule": "spicy_mule",
+      "Mahou barril": "cerveza", "Mahou sin gluten": "cerveza", "Clara con limón": "clara", "Alhambra": "cerveza", "Kirin": "cerveza", "Sapporo": "cerveza", "Pilsen Callao": "cerveza",
+      "Coca-Cola": "cola", "Coca-Cola Zero": "cola", "Limonada": "limonada", "Agua de maracuyá": "maracuya", "Agua": "agua", "Agua con gas": "agua_gas", "Mahou tostada sin alcohol": "cerveza",
+      "Desig": "vino_blanco", "Cantayano": "vino_blanco", "Abadía de San Campio": "vino_blanco", "Neno": "vino_blanco", "LaLume": "vino_blanco", "Tanca els Ulls Cartoixà": "vino_blanco", "Montmains": "vino_blanco",
+      "Succès Vinícola Patxanga": "vino_rosado", "Fio jo jo": "vino_naranja", "Sophia L'Orange": "vino_naranja",
+      "Luno Negre": "vino_tinto", "Heraclio Alfaro": "vino_tinto", "La Fita": "vino_tinto", "Les Crestes": "vino_tinto", "Julieta": "vino_tinto",
+      "Llopart Brut Nature Reserva": "espumoso", "Bufadors Les Voranes": "espumoso", "Inspiration 1818": "espumoso",
+      "Kurobi Yuyui Junmai 300 ml": "sake", "Kurobi Yuyui Junmai 720 ml": "sake", "Shichiken Junmai 300 ml": "sake", "Taiheiyo Junmaishu": "sake",
+      "Sansyouraku Junmai-Yamahai": "sake", "Shochikubai Junmai-Daiginjo": "sake", "Iwa 5 Junmai-Daiginjo": "sake",
+      "Hibiki Harmony": "whisky", "Yamazaki 12 años": "whisky", "Roku gin": "gin"
+    },
+    menu: [
+      ["Set de hand rolls", [
+        ["3 Hand Rolls", "Salmón, atún y ebi furai", 1600],
+        ["4 Hand Rolls", "Salmón, ebi furai, atún y toro", 2300],
+        ["5 Hand Rolls", "Salmón, vieira, atún, ebi furai y toro", 2800],
+        ["6 Hand Rolls", "Salmón, vieira, atún, ebi furai, hamachi y toro", 3500]],
+        "Cada hand roll se prepara en la barra y se sirve al momento."],
+      ["Hand rolls", [
+        ["Hand roll ebi furai", "Langostino empanado, aguacate, mayo de chili-garlic y panko", 600],
+        ["Hand roll de toro", "Con cebolleta y panko", 700],
+        ["Hand roll de atún", "Con chile jalapeño, mayo de sriracha y umeboshi", 650],
+        ["Hand roll de salmón", "Cebollino, sésamo, hilos de boniato y salsa de ají amarillo", 600],
+        ["Hand roll de hamachi", "Con tiras de ají amarillo, aguacate, cilantro y salsa pachikay", 800],
+        ["Hand roll acevichado", "Corvina, tiras de ají amarillo en vinagre, cilantro, aguacate y salsa acevichada", 800],
+        ["Hand roll de wagyu", "Flameado con sal de Maras ahumada", 1200],
+        ["Hand roll de vieira", "Con yuzu kosho y mayo de ponzu", 750],
+        ["Hand roll de cangrejo", "Tempurako, aguacate y yuzu rocoto", 700],
+        ["Hand roll de anguila", "Crocante con miel de naranja", 750],
+        ["Hand roll veggie aguacate", "Boniato cocido en zumo de naranja y aguacate", 400],
+        ["Hand roll ika", "Chicharrón de calamar, alioli cítrico con tinta de calamar y cebolla encurtida", 600],
+        ["Hand roll antxovada", "Anchoa, aderezo de tomate seco, aguacate y panko", 800],
+        ["Hand roll short rib", "Cocción lenta 12 horas en salsa criolla, yuzu rocoto, hilos de boniato y salsa de chicha morada", 1000],
+        ["Salsas de la casa", "Soja especial y anguila", 200]]],
+      ["Nigiris", [
+        ["Nigiri de calamar", "Flameado, con mantequilla de miso y yema de huevo deshidratada", 400],
+        ["Nigiri de toro", "Flameado, con kizami wasabi, panko y salsa dulce", 400],
+        ["Nigiri de hamachi", "Con chalaquita de pepino, salsa pachikay y quinoa crocante", 400],
+        ["Nigiri de anguila", "Con confitura de jengibre, miel de caña, chocolate al rocoto y sal", 450],
+        ["Gunkan tartar de wagyu", "Yema de huevo de codorniz marinada en vinagreta nikkei, cebollino y chip de ajo", 800],
+        ["Nigiri toro caviar", "Con caviar y tuétano flameado", 1200],
+        ["Nigiri de salmón", "Flameado, con ají amarillo y chalaquita de cebolla roja", 400],
+        ["Nigiri premium de salmón", "Flameado, foie curado en especias, paté de trufa, miel de caña y sal de Maras", 450],
+        ["Nigiri de atún", "Flameado con salsa panca-miso", 400],
+        ["Gunkan anchoa", "Anchoa, cremoso de aguacate, aderezo de tomate seco, piparra y panko. Solo en Barcelona", 500],
+        ["Nigiri de wagyu", "Flameado con sal de Maras", 800],
+        ["Nigiri de vieira", "Flameado con salsa huancaína trufada, aguacate, cebolla encurtida y panko", 400]],
+        "Precio por unidad. Suplemento de caviar imperial: 7 €."],
+      ["Un viaje nikkei", [
+        ["Edamame en salsa nikkei", "", 400],
+        ["Tiradito de corvina", "", 950],
+        ["Ceviche de hamachi", "Con leche de tigre de ají amarillo al wasabi", 1800],
+        ["Tempura de langostinos", "Acompañados de una salsa de la casa", 800],
+        ["Tartar de toro", "Con almendras y negi", 1400],
+        ["Tartar de atún", "Con salsa yuzu kosho y ají amarillo, chips de ajo y pan carasatu", 1300],
+        ["Ostras Daniel Sorlut", "1 unidad. Consultar aliños", 650],
+        ["Sopa Ushío-Miso", "Caldo de pescado blanco, miso, tofu, algas, migas de pescado y cebolleta", 550]]],
+      ["Sashimi", [
+        ["Sashimi de salmón", "4 cortes", 800],
+        ["Sashimi de atún", "4 cortes", 1100],
+        ["Sashimi de hamachi", "4 cortes", 1400],
+        ["Sashimi de toro", "4 cortes", 1200],
+        ["Sashimi Akiro Especial", "3 cortes c/u", 2800]]],
+      ["Postres", [
+        ["Brownie de miso y chocolate", "Con helado de capuccino", 900],
+        ["Suspiro de la Geisha", "", 750],
+        ["Helado", "", 500, [["Chocolate", 500], ["Matcha", 500], ["Maracuyá", 500], ["Pistacho", 500]]],
+        ["Mochi", "", 700, [["Té verde", 700], ["Tarta de queso", 700], ["Doble chocolate", 700], ["Yuzu", 700]]]]],
+      ["Cócteles", [
+        ["Pisco Sour Maracuyá", "", 1000], ["Pisco Sour Clásico", "", 1000], ["Chilcano", "", 1000],
+        ["Sake Sour Maracuyá", "", 1000], ["Akiro Spicy Mule", "", 1000], ["Moscow Mule", "", 1000], ["Aperol Spritz", "", 900]]],
+      ["Cervezas", [
+        ["Mahou barril", "", 400], ["Mahou sin gluten", "", 400], ["Clara con limón", "", 350], ["Alhambra", "", 450],
+        ["Kirin", "Japonesa", 450], ["Sapporo", "Japonesa", 450], ["Pilsen Callao", "", 450]]],
+      ["Sin alcohol", [
+        ["Limonada", "", 450], ["Agua de maracuyá", "", 500], ["Coca-Cola", "", 350], ["Coca-Cola Zero", "", 350],
+        ["Fanta Naranja", "", 350], ["Aquarius Limón", "", 350], ["Fuze Tea Limón", "", 350],
+        ["Agua", "", 300], ["Agua con gas", "", 350], ["Mahou tostada sin alcohol", "", 400]]],
+      ["Vinos", [
+        ["Desig", "Blanco · Xarel·lo · Penedès", 400, [["Copa", 400], ["Botella", 1900]]],
+        ["Cantayano", "Blanco · Verdejo · Castilla y León", 600, [["Copa", 600], ["Botella", 2700]]],
+        ["Abadía de San Campio", "Blanco · Albariño · Rías Baixas", 550, [["Copa", 550], ["Botella", 2500]]],
+        ["Neno", "Blanco · Godello · Valdeorras · botella", 2700],
+        ["LaLume", "Blanco · Treixadura · Ribeiro · botella", 3500],
+        ["Tanca els Ulls Cartoixà", "Blanco · Xarel·lo vermell · Terra Alta · botella", 3300],
+        ["Montmains", "Blanco · Chardonnay · Chablis · botella", 6000],
+        ["Succès Vinícola Patxanga", "Rosado · Penedès", 400, [["Copa", 400], ["Botella", 2100]]],
+        ["Fio jo jo", "Naranja · Riesling · Mosel · botella", 3500],
+        ["Sophia L'Orange", "Naranja · Quebranta-Mollar · Pisco · botella", 5500],
+        ["Luno Negre", "Tinto · Garnacha, cariñena y syrah · Montsant", 400, [["Copa", 400], ["Botella", 1900]]],
+        ["Heraclio Alfaro", "Tinto · Garnacha y tempranillo · Rioja", 500, [["Copa", 500], ["Botella", 2400]]],
+        ["La Fita", "Xarel·lo vermell, xarel·lo y macabeu · Penedès · botella", 3300],
+        ["Les Crestes", "Tinto · Garnatxa, carinyena y syrah · Priorat · botella", 3700],
+        ["Julieta", "Tinto · Trepat · Conca de Barberà · botella", 3500],
+        ["Llopart Brut Nature Reserva", "Espumoso · Corpinnat", 550, [["Copa", 550], ["Botella", 3000]]],
+        ["Bufadors Les Voranes", "Espumoso · Brut Nature · Corpinnat · botella", 3900],
+        ["Inspiration 1818", "Champagne", 850, [["Copa", 850], ["Botella", 4900]]]],
+        "Por copa o por botella."],
+      ["Sake y destilados", [
+        ["Kurobi Yuyui Junmai 300 ml", "Sake · botella", 1650],
+        ["Kurobi Yuyui Junmai 720 ml", "Sake", 500, [["Copa", 500], ["Botella", 3200]]],
+        ["Shichiken Junmai 300 ml", "Sake · botella", 1850],
+        ["Taiheiyo Junmaishu", "Sake", 650, [["Copa", 650], ["Botella", 3600]]],
+        ["Sansyouraku Junmai-Yamahai", "Sake · botella", 3900],
+        ["Shochikubai Junmai-Daiginjo", "Sake · botella", 5500],
+        ["Iwa 5 Junmai-Daiginjo", "Sake · botella", 15000],
+        ["Hibiki Harmony", "Whisky japonés · copa", 1400],
+        ["Yamazaki 12 años", "Whisky japonés · copa", 2000],
+        ["Roku gin", "Gin japonés · copa", 1400]]]
+    ]
+  };
+  /*END:akiro*/
+
+  var BARS = [AKIRO, CABONOU, BUENASMIGAS, SECRETS, GREENROOM, HELIOS]; /*BARS*/
   // One-bar page (public link of a single bar): no bar picker, no way to the other bars.
   var SOLO = BARS.length === 1;
   // Photos: the password build serves them decrypted as blob: URLs (the marker is replaced at unlock); here it stays null.
