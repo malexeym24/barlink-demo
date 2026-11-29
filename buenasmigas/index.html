@@ -172,7 +172,7 @@ img { display: block; }
 .cbanner { margin: 0 0 10px; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 7; background: var(--ph); }
 .cbanner img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Menu design versions: ?v=2 (photo card on top + big cards), ?v=3 (full-width photo + featured dish + photo cards). No ?v = version 1. */
+/* Menu design versions: 2 = default (photo card on top + big cards), ?v=3 (full-width photo + featured dish + photo cards), ?v=1 = earlier design. */
 .mhero { position: relative; margin: 12px 0 2px; border-radius: 18px; overflow: hidden; aspect-ratio: 2 / 1; background: var(--ph); }
 .mhero img { width: 100%; height: 100%; object-fit: cover; }
 .mhero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.66), rgba(0,0,0,0) 60%); }
@@ -439,8 +439,8 @@ textarea { min-height: 64px; resize: vertical; }
   var BARS = [BUENASMIGAS]; /*BARS*/
   // One-bar page (public link of a single bar): no bar picker, no way to the other bars.
   var SOLO = BARS.length === 1;
-  // Menu design version: ?v=2 or ?v=3 (default 1). See CSS «Menu design versions».
-  var DV = (location.search.match(/[?&]v=([123])(?![0-9])/) || [])[1] || "1";
+  // Menu design version: default 2 (chosen by Alexey 29.11.2026); ?v=1 = the earlier design, ?v=3 = full-width photo version. See CSS «Menu design versions».
+  var DV = (location.search.match(/[?&]v=([123])(?![0-9])/) || [])[1] || "2";
   document.documentElement.setAttribute("data-dv", DV);
   // Photos: the password build serves them decrypted as blob: URLs (the marker is replaced at unlock); here it stays null.
   var IMGMAP = /*__IMGMAP__*/null;
