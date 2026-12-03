@@ -12,7 +12,7 @@
 <title>BARLINK Demo</title>
 <meta property="og:title" content="Demo BARLINK">
 <meta property="og:description" content="Elige un bar y prueba su carta en el móvil: el cliente escanea el QR de la mesa, pide y paga.">
-<meta property="og:image" content="https://malexeym24.github.io/barlink-demo/img/sb/cover.jpg">
+<meta property="og:image" content="https://malexeym24.github.io/barlink-demo/img/zc/cover.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BARLINK demo">
@@ -1376,7 +1376,118 @@ textarea { min-height: 64px; resize: vertical; }
   };
   /*END:sportsbar*/
 
-  var BARS = [SPORTSBAR, AKIRO, AKIROMADRID, CABONOU, BUENASMIGAS, SECRETS, GREENROOM, HELIOS]; /*BARS*/
+  /*BAR:ziacarolina*/
+  // Zia Carolina, pizzeria popolare napolitana, Carrer de Pere IV 178, Poblenou (Sant Martí), 03.12.2026. El grupo tiene otro local en Bac de Roda 38.
+  // Carta y precios: PDF de la carta oficial (enlace «Ver Menu» de ziacarolinabcn.com, archivo del 28.04.2026). Copia: Sales/Bares/Zia Carolina/Demo/.
+  // «Dolce della Zia»: la carta de abril no pone precio; 6 € según las cartas anteriores del local en Google Maps (sin confirmar). Refrescos: lista de esas cartas.
+  // Fotos reales: las del propio local en Google Maps (Margherita, Completa, Trufa, Burratina, Filetto, Wrustel, Fritta, Calzone, antipasti, Dolce, sala, rótulo)
+  // y de clientes (513 revisadas a mano). Maremmana, La Saporita y Cocozza por su aspecto.
+  // Ilustrativas (generadas 03.12.2026 en el estilo de sus fotos): Cosacca, Provola e pepe, Tropea, Pizza parmigiana, Sofia Loren, Zeppoline,
+  // Pasta e fagioli, Scarpariello, Spaghetti con gamberi, Caponata, aguas, refrescos, copas de vino, Peroni de barril.
+  var ZIACAROLINA = {
+    key: "ziacarolina", dir: "zc", name: "Zia Carolina", short: "Zia Carolina", table: "4",
+    tagline: "Pizzeria popolare napolitana · Poblenou",
+    address: "Zia Carolina · Carrer de Pere IV, 178 · 08005 Barcelona",
+    logo: "img/zc/logo.jpg", cover: "img/zc/cover.jpg",
+    source: "Carta y precios de la carta oficial de Zia Carolina (abril 2026). Fotos del local y de clientes en Google Maps; algunas son ilustrativas.",
+    kitchen: ["Antipasti", "Piatti della tradizione", "Insalate", "Pizzas tradizionali", "Pizzas della casa", "Pizzas speciali", "Dolce della Zia"],
+    upsell: ["Crocchè", "Arancino napoletano", "Dolce della Zia", "Peroni de barril"],
+    sample: [["Margherita", 0, 1, ""], ["Maradona", 0, 1, ""], ["Peroni de barril", 1, 2, ""]],
+    featured: ["Maradona", "Margherita", "Trufa", "Completa", "Burratina", "Scugnizzielli", "Parmigiana di melanzane", "Polpette al ragù napoletano", "Fritta", "Dolce della Zia"],
+    banners: { "Antipasti": "b_antipasti", "Piatti della tradizione": "b_piatti", "Pizzas tradizionali": "b_trad", "Pizzas della casa": "b_casa", "Pizzas speciali": "b_speciali", "Dolce della Zia": "b_dolce" },
+    // Design versions 2 and 3 (?v=2, ?v=3): photo on top of the menu, first row led by the restaurant's own professional photos.
+    menuHero: { "2": "hero_spread", "3": "hero_room" }, rating: "4,5 ★ en Google",
+    featuredPro: ["Margherita", "Maradona", "Trufa", "Completa", "Burratina", "Scugnizzielli", "Parmigiana di melanzane", "Polpette al ragù napoletano", "Fritta", "Crocchè"],
+    hi: ["Margherita", "Maradona", "Trufa", "Completa", "Burratina", "Scugnizzielli", "Parmigiana di melanzane", "Polpette al ragù napoletano", "Fritta", "Crocchè"],
+    photos: {
+      "Bruschetta": "bruschetta", "Tris di montanare": "montanare", "Scugnizzielli": "scugnizzielli", "Crocchè": "crocche", "Arancino napoletano": "arancino",
+      "Frittatina": "frittatina", "Parmigiana di melanzane": "parmigiana", "Burrata": "burrata", "Polpette al ragù napoletano": "polpette", "Zeppoline": "zeppoline",
+      "Pasta e patate": "pasta_patate", "Pasta e fagioli": "fagioli", "Pasta alla genovese": "genovese", "Gnocchi alla sorrentina": "gnocchi", "Pasta al ragù": "ragu",
+      "Spaghetti alla Nerano": "nerano_spaghetti", "Scarpariello": "scarpariello", "Spaghetti con gamberi": "gamberi",
+      "Rucola": "rucola", "Tonno": "tonno", "Caponata": "caponata", "Caprese": "caprese",
+      "Marinara": "marinara", "Cosacca": "cosacca", "Margherita": "margherita", "Filetto": "filetto", "Prosciutto e funghi": "prosciutto_funghi", "Diavola": "diavola",
+      "Capricciosa": "capricciosa", "Napoli": "napoli", "Calzone": "calzone", "Vegetariana": "vegetariana", "Completa": "completa", "Quattro stagioni": "stagioni",
+      "Salsiccia e friarielli": "salsiccia", "Fritta": "fritta", "Provola e pepe": "provola", "Tropea": "tropea", "Quattro formaggi": "formaggi",
+      "Wrustel e patatine": "wrustel", "Mimosa": "mimosa", "Burratina": "burratina", "Nerano": "nerano", "Cocozza": "cocozza", "Maremmana": "maremmana",
+      "Ragù": "pz_ragu", "Pizza parmigiana": "pz_parmigiana", "La saporita": "saporita",
+      "Zia Carolina": "zia", "Maradona": "maradona", "Sofia Loren": "sofia", "Trufa": "trufa", "Sugerencia del pizzaiolo": "pizzaiolo",
+      "Dolce della Zia": "dolce",
+      "Agua": "agua", "Agua con gas": "agua_gas", "Refrescos": "refrescos", "Copa de vino": "vino", "Peroni de barril": "peroni", "Cerveza italiana": "cerveza"
+    },
+    menu: [
+      ["Antipasti", [
+        ["Bruschetta", "3 piezas · pan tostado con tomates cherry, ajo, aceite de oliva, orégano y albahaca", 900],
+        ["Tris di montanare", "Masa de pizza frita: ragú napolitano, parmesano y albahaca · ragú genovés · mortadela, pesto y granella de pistacho, ricotta", 1500],
+        ["Scugnizzielli", "Porciones de pizza frita con parmesano, tomates cherry, rúcula y virutas de Grana Padano", 750],
+        ["Crocchè", "Croqueta de patata empanada y frita, rellena de scamorza", 250],
+        ["Arancino napoletano", "Bola de arroz empanada y frita, rellena de guisantes, salame y scamorza", 250],
+        ["Frittatina", "Frittata de bucatini rebozada, con bechamel, guisantes y carne picada", 250],
+        ["Parmigiana di melanzane", "Berenjenas fritas con scamorza, parmesano, pecorino, pimienta y ragú napolitano", 1100],
+        ["Burrata", "250 gramos de burrata con tomates rojos y rúcula", 1500],
+        ["Polpette al ragù napoletano", "Albóndigas fritas con ragú napolitano, parmesano y albahaca", 1200],
+        ["Zeppoline", "Masa frita con rúcula, sal y pimienta", 650]]],
+      ["Piatti della tradizione", [
+        ["Pasta e patate", "Pasta con patatas, provola, prosciutto y parmesano", 1400],
+        ["Pasta e fagioli", "Pasta con judías, apio, orégano, sal, pimienta, tomate y aceite", 1300],
+        ["Pasta alla genovese", "Pasta con estofado de ternera, cebolla, zanahoria y parmesano", 1500],
+        ["Gnocchi alla sorrentina", "Gnocchi con ragú, parmesano, albahaca, sal, pimienta y mozzarella", 1500],
+        ["Pasta al ragù", "Pasta con salsa de tomate, estofado de ternera, albahaca y parmesano", 1300],
+        ["Spaghetti alla Nerano", "Spaghetti con calabacín, provolone del Monaco, mantequilla, albahaca y parmesano", 1600],
+        ["Scarpariello", "Spaghetti con tomates cherry rojos y amarillos, mantequilla, pecorino y albahaca", 1500],
+        ["Spaghetti con gamberi", "Pasta con gambas, tomates cherry y perejil", 1800],
+        ["Sugerencia del chef", "Pasta del día con ingredientes de temporada. Pregunta por la propuesta de hoy", 1800]]],
+      ["Insalate", [
+        ["Rucola", "Rúcula, tomates cherry, lascas de parmesano, vinagre y aceite de oliva", 850],
+        ["Tonno", "Lechuga, rúcula, atún, maíz, tomates cherry, apio y aceite de oliva", 1000],
+        ["Caponata", "Pan tostado, tomate, lechuga, atún, aceitunas y mozzarella", 1150],
+        ["Caprese", "Mozzarella, tomate y albahaca", 1100]]],
+      ["Pizzas tradizionali", [
+        ["Marinara", "Tomate, orégano, ajo, albahaca y aceite de oliva virgen extra", 850],
+        ["Cosacca", "Tomate, pecorino romano, albahaca y aceite de oliva", 850],
+        ["Margherita", "Tomate, mozzarella, parmesano, aceite de oliva y albahaca", 900],
+        ["Filetto", "Mozzarella, tomates cherry, pecorino, albahaca y aceite de oliva", 990],
+        ["Prosciutto e funghi", "Tomate, mozzarella, jamón cocido, champiñones, parmesano, albahaca y aceite de oliva virgen extra", 1090],
+        ["Diavola", "Tomate, mozzarella, salame Napoli, guindilla, albahaca y aceite de oliva virgen extra", 1150],
+        ["Capricciosa", "Tomate, mozzarella, jamón, champiñones, salame Napoli, alcachofas, aceitunas, parmesano, albahaca y aceite de oliva", 1350],
+        ["Napoli", "Tomate, mozzarella, anchoas, aceitunas, alcaparras, aceite de oliva, orégano y albahaca", 1290],
+        ["Calzone", "Ricotta, mozzarella, salame, pimienta negra, parmesano, tomate, aceite de oliva virgen extra y albahaca", 1400],
+        ["Vegetariana", "Tomate, mozzarella, verduras de temporada, albahaca, parmesano y aceite de oliva virgen extra", 1050],
+        ["Completa", "Tomate, mozzarella, rúcula, prosciutto di Parma, lascas de parmesano y aceite de oliva virgen extra", 1550],
+        ["Quattro stagioni", "Tomate, mozzarella, champiñones, jamón cocido, salame, aceitunas, parmesano, albahaca y aceite de oliva virgen extra", 1300],
+        ["Salsiccia e friarielli", "De temporada · provola, parmesano, salchicha, friarielli, albahaca y aceite de oliva", 1400],
+        ["Fritta", "Calzone frito · ricotta, mozzarella, tomate, cicoli y pimienta negra", 1500],
+        ["Provola e pepe", "Provola, tomate, pimienta negra, parmesano y albahaca", 1100],
+        ["Tropea", "Mozzarella, cebolla, atún, aceitunas negras, tomate y albahaca", 1600],
+        ["Quattro formaggi", "Ricotta, mozzarella, parmesano, gorgonzola, aceite de oliva y albahaca", 1250]]],
+      ["Pizzas della casa", [
+        ["Wrustel e patatine", "Mozzarella, salchicha tipo frankfurt, patatas fritas, parmesano, aceite de oliva virgen extra y albahaca", 1200],
+        ["Mimosa", "Mozzarella, nata, maíz, jamón cocido, parmesano, albahaca y aceite de oliva virgen extra", 1200],
+        ["Burratina", "Tomate, tomates cherry, pecorino, burrata, albahaca y aceite de oliva virgen extra", 1500],
+        ["Nerano", "Crema de calabacín y albahaca, calabacín frito, mozzarella, parmesano, provolone del Monaco y albahaca", 1400],
+        ["Cocozza", "Crema de calabaza, gorgonzola, salchicha, albahaca, mozzarella y parmesano", 1500],
+        ["Maremmana", "Base de provola, patatas al horno con pimienta y romero, salchicha y albahaca", 1590],
+        ["Ragù", "Ragú napolitano, albóndigas fritas, parmesano, mozzarella y albahaca", 1590],
+        ["Pizza parmigiana", "Tomate, provola, parmigiana de berenjenas y albahaca", 1590],
+        ["La saporita", "Base de cebolla caramelizada, gorgonzola, salchicha y mozzarella", 1590]]],
+      ["Pizzas speciali", [
+        ["Zia Carolina", "Mozzarella, tomates cherry, nduja, guanciale, pecorino, aceite de oliva virgen extra y albahaca", 1750],
+        ["Maradona", "Mozzarella, mortadela, burrata, pesto de pistacho, pistachos triturados y aceite de oliva virgen extra", 1800],
+        ["Sofia Loren", "Pizza frita rellena de ricotta y mozzarella, con albahaca, tomate, rúcula, jamón crudo, stracciatella y lascas de Parmigiano Reggiano", 1900],
+        ["Trufa", "Paté de trufa, mozzarella, champiñones, porchetta, pecorino, albahaca y aceite de oliva virgen extra", 1600],
+        ["Sugerencia del pizzaiolo", "Pizza del día del maestro pizzero con ingredientes de temporada. Pregunta por la propuesta de hoy", 1800]]],
+      ["Dolce della Zia", [
+        ["Dolce della Zia", "Cada día, una selección de dulces de la tradición napolitana", 600]]],
+      ["Bebidas", [
+        ["Agua", "", 250], ["Agua con gas", "", 300],
+        ["Refrescos", "", 350, [["Coca-Cola", 350], ["Coca-Cola Zero", 350], ["Fanta naranja", 350], ["Nestea limón", 350], ["Aquarius", 350]]],
+        ["Copa de vino", "", 400, [["Tinto", 400], ["Rosado", 400], ["Blanco", 400]]],
+        ["Peroni de barril", "", 300, [["Vaso pequeño", 300], ["Jarra 500 ml", 500]]],
+        ["Cerveza italiana", "Botellín", 350]]]
+    ]
+  };
+  /*END:ziacarolina*/
+
+  var BARS = [ZIACAROLINA, SPORTSBAR, AKIRO, AKIROMADRID, CABONOU, BUENASMIGAS, SECRETS, GREENROOM, HELIOS]; /*BARS*/
   // One-bar page (public link of a single bar): no bar picker, no way to the other bars.
   var SOLO = BARS.length === 1;
   // Menu design version: default 2 (chosen by Alexey 29.11.2026); ?v=1 = the earlier design, ?v=3 = full-width photo version. See CSS «Menu design versions».
