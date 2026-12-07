@@ -350,6 +350,524 @@ textarea { min-height: 64px; resize: vertical; }
 
   // ===================== BARES =====================
   // Each bar sits between /*BAR:key*/ and /*END:key*/: build.mjs cuts a public one-bar page from these blocks (see _Demo_tools/public.json).
+  /*BAR:barnuri*/
+  // Bar Nuri (Familia Nuri), Rambla del Poblenou 34, 07.12.2026.
+  // Carta: PDF oficial barnuribarcelona.com/wp-content/uploads/2026/11/Carta-Bar-Nuri-Web_CAT.pdf (creado 11.11.2026), nombres en castellano tal cual; precios de sala, terraza +10%.
+  // Bebidas y menú del día no están publicados: no se incluyen. Fotos de su web: fachada, cocina, arroz y fricandó (el único plato de la carta actual con foto).
+  var BARNURI = {
+    key: "barnuri", dir: "bn", name: "Bar Nuri", short: "Bar Nuri", table: "4",
+    tagline: "Cocina catalana con historia · Rambla del Poblenou",
+    address: "Bar Nuri · Rambla del Poblenou, 34 · 08005 Barcelona",
+    logo: "img/bn/logo.jpg", cover: "img/bn/cover.jpg",
+    source: "Carta y precios de barnuribarcelona.com (carta de noviembre de 2026, precios de sala; en terraza +10%). Fotos de barnuribarcelona.com. La carta publicada no incluye bebidas.",
+    kitchen: ["Nuestros platillos", "Los platos de Nuri", "Arroces con historia", "Postres"],
+    upsell: ["Pan de coca con tomate y AOVE", "Crema catalana con carquiñolis", "Coulant de chocolate con helado de vainilla"],
+    sample: [["Patatas bravas", 0, 1, ""], ["Croquetas de jamón ibérico Juan Manuel con láminas de jamón (3 uds)", 0, 1, ""], ["Fricandó de ternera con setas", 0, 2, ""]],
+    banners: {"Arroces con historia": "b_arroz_mar_montana_restaurante_bar_nuri", "Los platos de Nuri": "b_cocina_plantillos_restaurant_bar_nuri"},
+    photos: {
+      "Fricandó de ternera con setas": "fricando_ternera_restaurante_bar_nuri"
+    },
+    menu: [
+      ["Nuestros platillos", [
+        ["Pan de coca con tomate y AOVE", "", 350],
+        ["Ensaladilla rusa con tartar de gamba blanca", "", 1250],
+        ["Patatas bravas", "", 800],
+        ["Croquetas de jamón ibérico Juan Manuel con láminas de jamón (3 uds)", "", 1100],
+        ["Mejillones a la plancha con ajo y perejil", "", 1350],
+        ["Berberechos a la plancha con refrito de ajos tiernos y salicornia", "", 1700],
+        ["Calamar a la andaluza con mayonesa acevichada", "", 1600],
+        ["Berenjena ahumada con yogur griego, tomate seco y pistachos", "", 1250],
+        ["Flores de alcachofa a la plancha con virutas de jamón ibérico y romesco", "", 1550],
+        ["Steak tartar de picaña con mantequilla Café de Paris y tostaditas", "", 1450],
+        ["Huevos estrellados con gambas al ajillo y patatas chips", "", 1600],
+        ["Ensalada de calabaza asada con stracciatella, nueces, granada y vinagreta de naranja y mostaza", "", 1300],
+        ["Coca de hojaldre con escalivada, anchoas y queso Idiazábal", "", 1400],
+        ["Tortilla abierta con setas, alcachofas y panceta ibérica", "", 1550]]],
+      ["Los platos de Nuri", [
+        ["Fricandó de ternera con setas", "", 1800],
+        ["Albóndigas de rabo de vacuno glaseadas con su salsa y parmentier", "", 2250],
+        ["Canelones de asado", "", 1500],
+        ["Milanesa de pluma ibérica con patatas rotas", "", 2450],
+        ["Calamar a la plancha relleno de butifarra y cebolla confitada con trinxat de la Cerdanya", "", 2200]]],
+      ["Arroces con historia", [
+        ["Arroz del señorito", "", 2350],
+        ["Arroz de fricandó de ternera con praliné de avellanas", "", 2400],
+        ["Arroz de verduras de temporada", "", 2100],
+        ["Arroz de butifarra de perol, gamba roja y alioli gratinado", "Berto Romero apadrina l’arròs solidari* - *Con cada paella colaboramos con Arrels Fundació para contribuir al acompañamiento y atención de personas sin hogar y hacer posible #nadiedurmiendoenlacalle", 2300]],
+        "Mínimo 2 personas, precio por persona."],
+      ["Postres", [
+        ["Crema catalana con carquiñolis", "", 700],
+        ["Espuma de mató con pera confitada a la ratafía y helado de turrón", "", 750],
+        ["Tarta de manzana con helado de canela", "", 850],
+        ["Coulant de chocolate con helado de vainilla", "", 750],
+        ["Tarta de queso con mermelada de higos", "", 750],
+        ["Helados y sorbetes", "", 650]]]
+    ]
+  };
+  /*END:barnuri*/
+  /*BAR:blubar*/
+  // Blu Bar, Rambla del Poblenou 11, 07.12.2026.
+  // Carta: blubar.es/es/comida y blubar.es/es/bebida tal cual (nombres pasados de mayúsculas a minúsculas). Menús de Navidad y de grupo (35 €) no se incluyen.
+  // Fotos: las de su web con el nombre del plato. Vinos: precio de botella y copa; cervezas con caña en la descripción.
+  var BLUBAR = {
+    key: "blubar", dir: "bb", name: "Blu Bar", short: "Blu Bar", table: "4",
+    tagline: "Bar-restaurante 100% vegano · Rambla del Poblenou",
+    address: "Blu Bar · Rambla del Poblenou, 11 · 08005 Barcelona",
+    logo: "img/bb/logo.jpg", cover: "img/bb/cover.jpg",
+    source: "Carta y precios de blubar.es (consultado el 7 de diciembre de 2026; en terraza +10%). Fotos de blubar.es.",
+    kitchen: ["Funky Tapas", "Vermuteo", "Signature Pizzas", "Healthy protein bowls", "Gourmet protein burgers", "Postres"],
+    upsell: ["Pan con tomate", "Dubai chocolate cookie", "Aperol Spritz classic", "Kombucha"],
+    sample: [["Bravas... ¡y guapas!", 0, 1, ""], ["Bufalina feliz", 0, 1, ""], ["Aperol Spritz classic", 0, 2, ""]],
+    featured: ["Crunchy tacos", "Bufalina feliz", "Blu Bar famous veggie burger (25gr proteínas)", "Surfers’ nachos", "Bravas... ¡y guapas!", "Lasagna bolognese (22gr proteínas)", "Tiramisù affogato", "Aperol Spritz tiki style"],
+    photos: {
+      "Albóndigas italianas": "albondigas_italianas",
+      "Crunchy tacos": "crunchy_tacos",
+      "Boniato stracciatella y chimichurri": "boniato_stracciatella_y_chimichurri",
+      "Next level avocado 2.0": "next_level_avocado_2_0",
+      "Surfers’ nachos": "surfers_nachos",
+      "Bravas... ¡y guapas!": "bravas_y_guapas",
+      "Gilda": "gilda",
+      "Chips": "chips",
+      "Olivas": "olivas",
+      "Pan con tomate": "pan_con_tomate",
+      "Bufalina feliz": "bufalina_feliz",
+      "Regina Margherita": "regina_margherita",
+      "Truffle & mushrooms": "truffle_mushrooms",
+      "Don’t call me margherita": "dont_call_me_margherita",
+      "Middle Eastern power (35gr proteínas)": "middle_eastern_power_35gr_proteinas",
+      "CAESAR SALAD (26gr proteínas)": "caesar_salad_26gr_proteinas",
+      "Lasagna bolognese (22gr proteínas)": "lasagna_bolognese_22gr_proteinas",
+      "Pulled pork goes happy (18gr proteínas)": "pulled_pork_goes_happy_18gr_proteinas",
+      "Blu Bar famous veggie burger (25gr proteínas)": "blu_bar_famous_veggie_burger_25gr_protei",
+      "Kebab gourmet (25gr proteínas)": "kebab_gourmet_25gr_proteinas",
+      "Dubai chocolate cookie": "dubai_chocolate_cookie",
+      "Tiramisù affogato": "tiramisu_affogato",
+      "Caramel carrot cake": "caramel_carrot_cake",
+      "Snickers": "snickers",
+      "Sangria gourmet": "sangria_gourmet",
+      "Aperol Spritz tiki style": "aperol_spritz_tiki_style",
+      "Aperol Spritz classic": "aperol_spritz_classic",
+      "Passion Martini": "passion_martini",
+      "Dr Michelada": "dr_michelada",
+      "Best vermut in town": "best_vermut_in_town",
+      "Kombucha": "kombucha",
+      "Vitamin booster hasta las 20h": "vitamin_booster_hasta_las_20h",
+      "Passion fruit lemonade": "passion_fruit_lemonade",
+      "Home-made iced tea": "home_made_iced_tea"
+    },
+    menu: [
+      ["Funky Tapas", [
+        ["Albóndigas italianas", "Albóndigas de proteina de soja y guisante, con salsa de tomate y parmesano de almendra.", 950],
+        ["Crunchy tacos", "Tres tacos crujientes de maíz, carnita vegana, crema de aguacate, rabanito, cilantro, pico de gallo y salsa picante. Extra taco: 4,50€", 1350],
+        ["Boniato stracciatella y chimichurri", "Boniato asado, stracciatella de anacardo y chimichurri. Extra pan de pita: 2,50", 750],
+        ["Next level avocado 2.0", "Carpaccio de aguacate con hummus, vinagreta cítrica de granada, trigo sarraceno y germinados. Extra pan de pita 2,50€", 1050],
+        ["Surfers’ nachos", "Totopos de maíz, crema “cheddar”, mole de frijoles, pico de gallo, jalapeño y guacamole. Extra guacamole: 2,50€.", 1390],
+        ["Bravas... ¡y guapas!", "Patatas al horno con alioli y salsa picante.", 690]]],
+      ["Vermuteo", [
+        ["Gilda", "Brocheta de aceituna Gordal, tomate seco, piparra y gírgolas encurtidas.", 220],
+        ["Chips", "Chips con salsa vermut", 250],
+        ["Olivas", "Aceitunas.", 280],
+        ["Pan con tomate", "Pan con tomate", 250]]],
+      ["Signature Pizzas", [
+        ["Bufalina feliz", "Salsa de tomate, mozzarella de anacardo estilo bufala, rúcula, cherrys y vinagreta de pistachos rústicos.", 1690],
+        ["Regina Margherita", "Salsa de tomate, mozzarella de anacardo y aceite de albahaca.", 1350],
+        ["Truffle & mushrooms", "Masa de pizza negra con carbón activado (le añade digeribilidad y textura), crema trufada, setas de temporada confitadas y rúcula.", 1690],
+        ["Don’t call me margherita", "Masa de pizza negra con carbón activado (le añade digeribilidad y textura), salsa de tomate, tomate cherry, pesto de rúcula y queso de anacardos fermentado.", 1550]]],
+      ["Healthy protein bowls", [
+        ["Middle Eastern power (35gr proteínas)", "Cous cous con kebab, brócoli bimi, salsa tahini, aceite de menta y rábanito rojo.", 1450],
+        ["CAESAR SALAD (26gr proteínas)", "\"Pollo\", lechuga tierna, hojas de temporada, salsa caesar, alioli al kimchi, croutons y “parmesano”.", 1450],
+        ["Lasagna bolognese (22gr proteínas)", "Lasagna alla bolognese con ragú de soja, bechamel, pesto y parmesano de almendra.", 1850]]],
+      ["Gourmet protein burgers", [
+        ["Pulled pork goes happy (18gr proteínas)", "Pan brioche casero con pulled \"pork\" de setas y soja , salsa barbacoa, coleslaw, cebolla encurtida, veganesa y cilantro. Servido con patatas al horno y veganesa de kimchi. (18gr proteínas)", 1490],
+        ["Blu Bar famous veggie burger (25gr proteínas)", "Hamburguesa casera de proteínas de guisantes y soja. Servida en pan brioche casero, lechuga, queso “cheddar”, cebolla caramelizada, pepinillo, tomate y nuestra salsa secreta. Servido con patatas al horno y alioli. *Extra aguacate: 2,90€. Cambiar a Heura: 0,90€.", 1490],
+        ["Kebab gourmet (25gr proteínas)", "Kebab con pita gyros, tzatziki, pepinillo y cebolla encurtidos, granada y hierbas frescas como cilantro, eneldo y menta.", 1350]]],
+      ["Postres", [
+        ["Dubai chocolate cookie", "Cookie de chocolate con crema de pistacho.", 450],
+        ["Tiramisù affogato", "Tiramisù “affogato” with coffee.", 790],
+        ["Caramel carrot cake", "Delicioso... con un toque de caramelo.", 590],
+        ["Snickers", "Barra de chocolate rellena de turrón, caramelo y cacahuetes triturados y salados.", 670]]],
+      ["Anytime Cocktails", [
+        ["Sangria gourmet", "Vino (tinto o blanco), Montenegro, limoncello, Havana Club, zumo de limón, fruta cítrica.", 750],
+        ["Aperol Spritz tiki style", "Aperol Spritz, amaro, fruta de la pasión, piña, limón.", 860],
+        ["Aperol Spritz classic", "Aperol Spritz, prosecco, soda.", 700],
+        ["Passion Martini", "Vodka, fruta de la pasión y sirope de azafrán.", 790],
+        ["Dr Michelada", "Cerveza, vermut, zumo de tomate picante, teriyaki, limón, especias tajín, apio.", 660],
+        ["Tinto de verano", "Vino tinto, limonada.", 550],
+        ["Vermut de la casa", "Miró Rojo", 400],
+        ["Best vermut in town", "Vermut, porto, fino, Pedro Ximénez.", 550]]],
+      ["Fresh & Healthy", [
+        ["Kombucha", "Kombucha casera.", 450],
+        ["Vitamin booster hasta las 20h", "Manzana, zanahoria, apio.", 560],
+        ["Passion fruit lemonade", "Limón, fruto de la pasión, agua con gas, sirope de agave.", 560],
+        ["Home-made iced tea", "Iced tea casero con limón, azúcar de caña.", 450]]],
+      ["Premium Gintonics", [
+        ["Bulldog", "Bulldog Gin con garnish de piel de naranja.", 990],
+        ["Hendrick's premium", "Gin escocés, floral, fresco con garnish de pepino.", 1190],
+        ["Gin hibiscus", "Gin MG aromatizado con flores de hibiscus y con garnish de menta.", 990],
+        ["Gin Mare", "Gin español aromático y gastronómico con garnish de romero.", 1290],
+        ["Nordes Galicia premium", "Gin de Galicia, cítrico y fresco con garnish de uva.", 1250]]],
+      ["Vinos", [
+        ["Tinto Tarima selección", "Syrah y Monastrell. D.O Alicante.", 450, [["Copa", 450], ["Botella", 2150]]],
+        ["Tinto 3 Pueblos", "Tinta Fina, Tempranillo. D.O Ribera del Duero.", 550, [["Copa", 550], ["Botella", 2650]]],
+        ["Blanco Peces de Ciudad", "Verdejo. DO Rueda.", 460, [["Copa", 460], ["Botella", 2200]]],
+        ["Blanco Modus Vivendi", "Albariño, Treixadura, Loureiro. D.O Ribeiro.", 530, [["Copa", 530], ["Botella", 2550]]],
+        ["Rosado Vinyes del Grau", "Garnacha negra. DO Terra Alta.", 400, [["Copa", 400], ["Botella", 1900]]],
+        ["Cava Can Mont Paral brut vintage", "Xarel·lo, Macabeu, Parellada. D.O Cava.", 400, [["Copa", 400], ["Botella", 1900]]]]],
+      ["Cervezas", [
+        ["Estrella Damm", "También en caña: 2,20 €", 330],
+        ["Turia tostada", "También en caña: 2,60 €", 390],
+        ["Voll Damm", "", 420],
+        ["Free Damm tostada", "", 390],
+        ["Complot IPA", "", 450],
+        ["Daura Damm", "", 390]]],
+      ["Coffees & Lattes", [
+        ["Espresso al pistacchio", "", 290],
+        ["Espresso", "", 150],
+        ["Cortado", "", 220],
+        ["Café con leche", "", 280],
+        ["Cappuccino", "", 300],
+        ["Latte", "", 320],
+        ["Flat White", "", 320],
+        ["Matcha Latte / Iced", "", 450],
+        ["Chai Latte", "", 350],
+        ["Iced Vanilla Latte", "", 400]]],
+      ["Infusiones", [
+        ["Menta fresca", "", 300],
+        ["Té Negro", "", 300],
+        ["Rooibos", "", 300],
+        ["Ginger & Lemon", "", 300]]]
+    ]
+  };
+  /*END:blubar*/
+  /*BAR:remol*/
+  // Rèmol, Carrer de Bilbao 30, Poblenou, 07.12.2026.
+  // Carta: remolrestaurant.com/carta, lista «Platos Más Destacados» tal cual (puede no ser la carta completa; bebidas no publicadas).
+  // Fotos de su web sin nombre de plato: solo como banner de sección, no se asignan a platos.
+  var REMOL = {
+    key: "remol", dir: "rm", name: "Rèmol", short: "Rèmol", table: "4",
+    tagline: "Cocina de mercado, arroces y brasa · Poblenou",
+    address: "Rèmol · Carrer de Bilbao, 30 · 08005 Barcelona",
+    logo: "img/rm/logo.jpg", cover: "img/rm/cover.jpg",
+    source: "Platos y precios de remolrestaurant.com («Platos más destacados», consultado el 7 de diciembre de 2026). Las fotos de su web ilustran cada sección.",
+    kitchen: ["Para tapear", "Verduras", "Arroces y fideos", "A la brasa... y más", "Dulce"],
+    upsell: ["Croqueta de jamón Ibérico (und)", "Pastel de queso con mermelada casera de arándanos", "Copa de chocolate"],
+    sample: [["Bravas de patatas cherie confitadas con hierbas", 0, 1, ""], ["Croquetas de pollo \"groc català\" y curry", 0, 1, ""], ["Paella del mar", 0, 2, ""]],
+    banners: {"Para tapear": "b_clams", "Verduras": "b_grilled_vegetables_orange_sauce", "Arroces y fideos": "b_rice_with_prawns", "A la brasa... y más": "b_grilled_fish_with_grilled_lettuce", "Dulce": "b_icecream_in_wafer_cup"},
+    photos: {
+
+    },
+    menu: [
+      ["Para tapear", [
+        ["Bravas de patatas cherie confitadas con hierbas", "", 600],
+        ["Croqueta de jamón Ibérico (und)", "", 300],
+        ["Croquetas de pollo \"groc català\" y curry", "6 und", 800],
+        ["Buñuelos de bacalao con melaza y mostaza", "6 uds", 1050],
+        ["Callos de mar", "Tripa de bacalao, cabeza ternera y chorizo ibérico picante", 1200],
+        ["Jamón ibérico de bellota de Extremadura", "", 2100],
+        ["Mejillones bouchot a la marinera", "", 950],
+        ["Almejas fina con manzanilla", "", 1900],
+        ["Platillo de calamares de playa con butifarra de perol", "", 1700],
+        ["Callos", "Tripa, cabeza de ternera y chorizo ibérico picante", 870],
+        ["Gambita blanca salteada", "", 1600],
+        ["Cazuela de patatas, pulpo y chistorra de Navarra", "", 1400]]],
+      ["Verduras", [
+        ["Xatonada", "Escarola, atún, bacalao y romesco", 1400],
+        ["Cogollos a la brasa con pimiento asado y ventresca de atún", "", 1000],
+        ["Verduras a la brasa con romesco", "", 950]]],
+      ["Arroces y fideos", [
+        ["Paella de verduras asadas", "", 1300],
+        ["Paella del mar", "", 1800],
+        ["Arroz de presa ibérica y manteca colora", "", 1800],
+        ["Arroz de calamares, butifarra de perol y calçot", "", 2000]]],
+      ["A la brasa... y más", [
+        ["Entrecot de vaca de Lugo (450grs)", "", 2400],
+        ["Salmón glaseado con patatas confitadas", "", 1400],
+        ["Cazuela de rape con pistachos y mejillones", "", 2200],
+        ["Pulpo a la brasa con crema de patata ahumada", "", 1900],
+        ["Suquet arromescado de bacalao", "", 1900],
+        ["Merluza en salsa verde con almejas y espárragos", "", 1700],
+        ["Carrilleras de cerdo ibérico, toque de chocolate y frutos rojos", "", 1700],
+        ["Bacalao con calçots y romesco", "", 1900]]],
+      ["Dulce", [
+        ["Pastel de queso con mermelada casera de arándanos", "", 600],
+        ["Copa de chocolate", "Helado chocolate 70% Ecuador, espuma de chocolate", 600],
+        ["Piña colocada", "Piña del Monte asada, helado de coco y ron de miel", 600],
+        ["Helado Sandro Desii Vainilla Mexicana", "", 550],
+        ["Helado Sandro Desii Leche merengada", "", 500],
+        ["Helado Sandro Desii Café ristretto", "", 500],
+        ["Helado Sandro Desii Almendra tostada con turrón de Jijona", "", 600],
+        ["Sorbete Sandro Desii Frambuesa silvestre", "", 500],
+        ["Sorbete Sandro Desii Limón exprimido", "", 500],
+        ["Dado de chocolate 62% y naranja", "Pastelería de Autora (Perséfone)", 650],
+        ["Pastel de galleta Oreo y queso", "Pastelería de Autora (Perséfone)", 650]]]
+    ]
+  };
+  /*END:remol*/
+  /*BAR:wapa*/
+  // Wapa BCN (Tapes i Restaurant), Av. Diagonal 203, frente a Westfield Glòries, 07.12.2026.
+  // Carta: wapabcn.com/es/carta tal cual. Menú del día: solo precios publicados (los platos del día no están en la web).
+  // Sin fotos de platos en su web: solo logo y su tarjeta de redes como portada.
+  var WAPA = {
+    key: "wapa", dir: "wp", name: "Wapa", short: "Wapa", table: "4",
+    tagline: "Tapes i restaurant · Glòries",
+    address: "Wapa · Av. Diagonal, 203 · 08018 Barcelona",
+    logo: "img/wp/logo.jpg", cover: "img/wp/cover.jpg",
+    source: "Carta y precios de wapabcn.com (consultado el 7 de diciembre de 2026). El local no publica fotos de sus platos.",
+    kitchen: ["Menú del día", "Desayunos en Glòries", "Entrantes fríos", "Entrantes calientes", "Tapas frías", "Tapas calientes", "Paellas y fideuá", "Carnes", "Pescados", "Pasta", "Pizzas", "Bocadillos", "Bocadillos · Precio único", "Postres"],
+    upsell: ["Pan con tomate", "Croquetas de jamón", "Flan casero", "Aperol Spritz"],
+    sample: [["Patatas bravas", 0, 1, ""], ["Paella mixta", 0, 2, ""], ["Moritz 7", 0, 2, ""]],
+    photos: {
+
+    },
+    menu: [
+      ["Menú del día", [
+        ["Menú completo", "primero y segundo", 1390],
+        ["Medio menú", "un plato", 1050]],
+        "Incluye pan, refresco o vino, y café o postre. Los platos del día no están publicados."],
+      ["Desayunos en Glòries", [
+        ["Café con pasta", "", 290],
+        ["Café con bocadillo pequeño", "", 380, [["Sin extra", 380], ["Con extra", 400]]],
+        ["Bebida con bocadillo pequeño", "", 480, [["Sin extra", 480], ["Con extra", 500]]],
+        ["Café con bocadillo grande", "", 600, [["Sin extra", 600], ["Con extra", 650]]],
+        ["Bebida con bocadillo grande", "", 650, [["Sin extra", 650], ["Con extra", 700]]]],
+        "Hasta las 12:00."],
+      ["Entrantes fríos", [
+        ["Ensalada de la huerta", "", 790],
+        ["Ensalada griega", "", 790],
+        ["Ensalada de tomate y atún", "", 890]]],
+      ["Entrantes calientes", [
+        ["Mejillones a la marinera", "Listo en 15 min", 1050],
+        ["Risotto con setas y verduras", "Tiempo de espera 20-25 min", 1150],
+        ["Gambas a la plancha", "8 unidades", 1800]]],
+      ["Tapas frías", [
+        ["Patatas chips", "", 195],
+        ["Olivas", "", 250],
+        ["Pan con tomate", "", 350],
+        ["Ensaladilla rusa", "", 550],
+        ["Hummus", "", 650],
+        ["Anchoas", "", 790],
+        ["Boquerones", "", 790],
+        ["Queso manchego", "", 990],
+        ["Jamón ibérico", "", 1850]]],
+      ["Tapas calientes", [
+        ["Patatas fritas", "", 500],
+        ["Patatas bravas", "", 550],
+        ["Morro frito", "", 590],
+        ["Nuggets veganos", "", 650],
+        ["Salchipapas", "", 650],
+        ["Chorizo al vino", "", 650],
+        ["Croquetas de pollo", "5 unidades", 650],
+        ["Croquetas de jamón", "5 unidades", 650],
+        ["Croquetas de setas", "5 unidades", 650],
+        ["Croquetas de espinacas", "5 unidades", 650],
+        ["Pimientos del padrón", "", 650],
+        ["Pinchos morunos caseros", "", 680],
+        ["Falafel", "5 unidades", 700],
+        ["Delicias de brie con mermelada de arándanos", "", 750],
+        ["Alitas de pollo", "", 750],
+        ["Fingers de pollo", "", 750],
+        ["Rabas a la andaluza", "", 750],
+        ["Chipirones a la andaluza", "", 790],
+        ["Calamares a la romana", "", 790],
+        ["Huevos estrellados con jamón", "", 850]]],
+      ["Paellas y fideuá", [
+        ["Paella de verduras", "", 1390],
+        ["Fideuá de verduras", "", 1490],
+        ["Paella valenciana", "", 1590],
+        ["Paella marinera", "", 1590],
+        ["Paella mixta", "", 1590],
+        ["Fideuá marinera", "", 1590]],
+        "Tiempo de espera 20-25 min."],
+      ["Carnes", [
+        ["Hamburguesa WAPA", "Bacon, huevo frito, queso, lechuga, tomate, patatas y cebolla caramelizada. También vegana", 1090],
+        ["Bistec de Girona con guarnición", "", 1150],
+        ["Muslo de pollo a la brasa con guarnición", "", 1150],
+        ["Butifarra de payés con guarnición", "", 1150],
+        ["Picaña de ternera con guarnición", "", 1350],
+        ["Churrasco de ternera a la brasa con guarnición", "", 1350],
+        ["Entrecot de ternera (300 g) con guarnición", "", 1760],
+        ["Chuletón de ternera (450 g) con guarnición", "", 2390]]],
+      ["Pescados", [
+        ["Bacalao a la mousseline", "", 1350],
+        ["Filete de merluza a la plancha", "", 1390],
+        ["Dorada a la plancha", "", 1650]]],
+      ["Pasta", [
+        ["Espagueti al ajo, aceite y guindilla", "", 850],
+        ["Espagueti a la napolitana", "", 990],
+        ["Espagueti a la carbonara", "", 990],
+        ["Espagueti a la boloñesa", "", 1090]]],
+      ["Pizzas", [
+        ["Margarita", "", 1050],
+        ["Cuatro quesos", "", 1090],
+        ["Atún", "", 1090],
+        ["Vegetariana", "", 1150],
+        ["Jamón dulce", "", 1150]]],
+      ["Bocadillos", [
+        ["Fuet", "", 300, [["Pequeño", 300], ["Grande", 500]]],
+        ["Pollo", "", 300, [["Pequeño", 300], ["Grande", 550]]],
+        ["Queso", "", 300, [["Pequeño", 300], ["Grande", 550]]],
+        ["Atún", "", 300, [["Pequeño", 300], ["Grande", 550]]],
+        ["Lomo", "", 300, [["Pequeño", 300], ["Grande", 550]]],
+        ["Jamón cocido", "", 300, [["Pequeño", 300], ["Grande", 550]]],
+        ["Jamón serrano", "", 300, [["Pequeño", 300], ["Grande", 550]]],
+        ["Bacon", "", 300, [["Pequeño", 300], ["Grande", 550]]],
+        ["Tortilla de patata", "", 300, [["Pequeño", 300], ["Grande", 550]]],
+        ["Tortilla de calabacín", "", 300, [["Pequeño", 300], ["Grande", 550]]],
+        ["Chorizo", "", 300, [["Pequeño", 300], ["Grande", 550]]],
+        ["Chistorra", "", 350, [["Pequeño", 350], ["Grande", 600]]],
+        ["Hamburguesa", "", 450, [["Pequeño", 450], ["Grande", 650]]]]],
+      ["Bocadillos · Precio único", [
+        ["Tostadas con mantequilla y mermelada", "", 200],
+        ["Tostadas con tomate", "", 250],
+        ["Tostadas con mantequilla", "", 250],
+        ["Bikini", "", 350],
+        ["Frankfurt", "", 480],
+        ["Butifarra", "", 550],
+        ["Pincho", "", 600],
+        ["Salchicha", "", 600],
+        ["Salchicha vegana", "", 600],
+        ["Calamares", "", 650],
+        ["Pepito de ternera", "", 750]]],
+      ["Postres", [
+        ["Profiteroles", "", 390],
+        ["Flan casero", "", 390],
+        ["Pudín casero", "", 390],
+        ["Yogur natural", "", 390],
+        ["Fruta de temporada", "", 390],
+        ["Tarta de chocolate", "", 390]]],
+      ["Cafés", [
+        ["Solo", "", 150],
+        ["Cortado", "", 160],
+        ["Con leche", "", 170],
+        ["Capuchino", "", 240],
+        ["Carajillo", "", 300]]],
+      ["Refrescos y zumos", [
+        ["Agua", "1,50 € / 2,50 €", 150],
+        ["Colacao", "", 250],
+        ["Aquarius", "", 260],
+        ["Coca-Cola / Coca-Cola Zero", "", 260],
+        ["Fanta Limón", "", 260],
+        ["Nestea", "", 260],
+        ["Sprite", "", 260],
+        ["Agua Vichy (con gas)", "", 290],
+        ["Cacaolat", "", 290],
+        ["Moritz 0,0", "Sin alcohol", 300],
+        ["Moritz Tostada 0,0", "Sin alcohol", 300],
+        ["Zumo de naranja", "", 350]]],
+      ["Cervezas", [
+        ["Moritz Original (rubia)", "", 260, [["Caña o botella", 260], ["Jarra", 390]]],
+        ["Moritz 7", "", 260, [["Caña o botella", 260], ["Jarra", 390]]],
+        ["Ambar Especial", "", 300],
+        ["Moritz Epidor", "", 300, [["Caña o botella", 300], ["Jarra", 450]]],
+        ["Corona", "", 380],
+        ["Pilsner Urquell", "", 390],
+        ["O8", "", 390],
+        ["Magners", "", 390, [["33 cl", 390], ["0,5 l", 580]]],
+        ["Montseny IPA", "", 400],
+        ["Praga", "0,50 l", 420],
+        ["Maisel's Weisse", "", 420]]],
+      ["Vinos", [
+        ["Vermut", "", 390],
+        ["Tinto de la casa", "", 300, [["Copa", 300], ["Botella", 1200]]],
+        ["Blanco de la casa", "", 300, [["Copa", 300], ["Botella", 1200]]],
+        ["Rosado", "", 300, [["Copa", 300], ["Botella", 1200]]],
+        ["Cava", "", 350, [["Copa", 350], ["Botella", 1600]]],
+        ["Blanco Verdejo De Gótica", "", 400, [["Copa", 400], ["Botella", 1800]]],
+        ["Tinto Bodegas de Ábalos", "", 400, [["Copa", 400], ["Botella", 2000]]],
+        ["Tinto Autor Priorat", "", 4000]]],
+      ["Cócteles", [
+        ["Calimocho", "", 500],
+        ["Tinto de verano", "", 500],
+        ["Aperol Spritz", "", 800],
+        ["Mojito", "", 800],
+        ["Caipirinha", "", 800],
+        ["Sangría", "", 800, [["Copa", 800], ["1 litro", 1800]]]]],
+      ["Combinados", [
+        ["Gin tonic", "", 800],
+        ["Vodka tonic", "", 800],
+        ["Legendario Cola", "", 800],
+        ["Whiskey Cola", "", 800],
+        ["Havana 7 Cola", "", 900],
+        ["Barceló Cola", "", 900],
+        ["Cardhu Cola", "", 900],
+        ["Black Label Cola", "", 900],
+        ["Jack Daniel's Cola", "", 900]]]
+    ]
+  };
+  /*END:wapa*/
+  /*BAR:kuletos*/
+  // Restaurant Kuletos (Familia Recasens), Carrer del Doctor Trueta 220, Poblenou, 07.12.2026.
+  // Carta: PDF restaurantekuletos.com/wp-content/uploads/bsk-pdf-manager/2025/10/CARTA-KULETOS-CAS-15.pdf (impreso 16/9/25), comprobado contra el PDF.
+  // Platos sin precio (S.M., del chef, individuales) y menús Milú/Tintín no se incluyen. Sin fotos de platos: portada con su logo.
+  var KULETOS = {
+    key: "kuletos", dir: "ku", name: "Kuletos", short: "Kuletos", table: "4",
+    tagline: "Arroces y paellas desde 1992 · Poblenou",
+    address: "Kuletos · Carrer del Doctor Trueta, 220 · 08005 Barcelona",
+    logo: "img/ku/logo.jpg", cover: "img/ku/cover.jpg",
+    source: "Carta y precios de restaurantekuletos.com (carta en PDF, septiembre de 2025). El local no publica fotos de sus platos.",
+    kitchen: ["Para compartir", "Nuestra especialidad: Arroces y Paellas", "Del mar", "Las carnes", "Para acompañar", "Platos de noche", "Postres caseros"],
+    upsell: ["Coca de vidrio con tomate, aceite de oliva y escamas de sal", "Patatas fritas artesanas", "Crema Catalana*", "Coulant de chocolate con helado al gusto"],
+    sample: [["Bravas “Recasens” con “all i oli” de albahaca y kimchee", 0, 1, ""], ["Paella Marinera", 0, 2, ""], ["Croquetas caseras de la “iaia Dolors”", 0, 4, ""]],
+    photos: {
+
+    },
+    menu: [
+      ["Para compartir", [
+        ["Calamarcitos de playa a la andaluza con mayonesa de lima", "", 1490],
+        ["Jamón ibérico", "", 1690],
+        ["Anchoas del Cantábrico con salsa Espinaler (4 filetes)", "", 990],
+        ["Humus libanés con aceite de sésamo y tostaditas", "", 790],
+        ["Ensalada Verde con atún al Módena", "", 1290],
+        ["Burrata italiana con frutos secos y salsa de miel y mostaza antigua", "", 1390],
+        ["Pulpo a la gallega con Pimentón de la Vera", "", 2290],
+        ["Croquetas caseras de la “iaia Dolors”", "(¿De qué son hoy?) -por unidad-", 275],
+        ["Delicias de Brie con dulce de arándanos e higos", "", 890],
+        ["Bravas “Recasens” con “all i oli” de albahaca y kimchee", "", 650],
+        ["Yummys de boniato con mayonesa trufada", "", 990],
+        ["Parrillada de verduras con Romesco", "", 1290]]],
+      ["Nuestra especialidad: Arroces y Paellas", [
+        ["Paella Marinera", "(langostinos, cigalas, mejillones, almejas y sepia)", 2290],
+        ["Paella “Senyoret”", "(langostinos, mejillones, sepia, almejas y calamarcitos), todo pelado", 2450],
+        ["Paella Vegetariana", "(Verduras de temporada)", 1990],
+        ["Arroz Negro", "(sepia, almejas y “all i oli”)", 2190],
+        ["Fideuá Clásica", "(sepia, almejas y “all i oli”)", 2190],
+        ["Fideuá Negra", "(cigalas, sepia y romesco)", 2290],
+        ["Arroz caldoso de bogavante", "", 2490],
+        ["Arroz caldoso de bacalao y verduritas", "", 2190]],
+        "Mínimo 2 personas, precios por persona."],
+      ["Del mar", [
+        ["Morro de bacalao a la miel con “Mató” y frutos secos", "", 2290],
+        ["Morro de bacalao a la muselina suave con wok de verduras", "", 2190]]],
+      ["Las carnes", [
+        ["Confit de pato con salsa de frutos rojos", "", 1690],
+        ["Entrecot de ternera a la brasa con su guarnición", "", 2490],
+        ["Solomillo de cerdo con salsa de “ceps” y parmentier", "", 1990],
+        ["Beyond Burger (opción vegana)", "", 1250]]],
+      ["Para acompañar", [
+        ["Patatas fritas artesanas", "", 350],
+        ["Coca de vidrio con tomate, aceite de oliva y escamas de sal", "", 250],
+        ["Pan sin gluten", "", 190]]],
+      ["Platos de noche", [
+        ["Mejillones gallegos al vapor", "", 1290],
+        ["Mejillones gallegos a la Marinera", "", 1390],
+        ["Calamarcitos a la plancha con ajo y perejil", "", 1390],
+        ["Llagostins a la sal (5u)", "", 1490],
+        ["Pulpo a la brasa con parmentier", "", 2290],
+        ["Cigalas a la plancha (5u)", "", 1990]],
+        "Disponibles en horario de cenas."],
+      ["Postres caseros", [
+        ["Helados y sorbetes*", "", 590],
+        ["Macedonia natural*", "", 390],
+        ["Flan con nata*", "", 450],
+        ["Crema Catalana*", "", 590],
+        ["“Mel i mató” con nueces*", "", 490],
+        ["Postre del día*", "", 590],
+        ["Coulant de chocolate con helado al gusto", "", 690],
+        ["Muerte por chocolate", "", 750],
+        ["Sorbete de limón al Marc de Cava", "", 690]]]
+    ]
+  };
+  /*END:kuletos*/
   /*BAR:helios*/
   // Helios: carta tal como quedó en el panel de BARLINK tras importar heliosgreekfood.com (15.11.2026). Fotos: heliosgreekfood.com.
   var HD = "Con pitta y tzatziki", HP = "Con patatas, tzatziki, pitta y ensalada mixta";
@@ -1487,7 +2005,7 @@ textarea { min-height: 64px; resize: vertical; }
   };
   /*END:ziacarolina*/
 
-  var BARS = [ZIACAROLINA, SPORTSBAR, AKIRO, AKIROMADRID, CABONOU, BUENASMIGAS, SECRETS, GREENROOM, HELIOS]; /*BARS*/
+  var BARS = [ZIACAROLINA, SPORTSBAR, AKIRO, AKIROMADRID, CABONOU, BUENASMIGAS, BARNURI, BLUBAR, REMOL, WAPA, KULETOS, HELIOS]; /*BARS*/
   // One-bar page (public link of a single bar): no bar picker, no way to the other bars.
   var SOLO = BARS.length === 1;
   // Menu design version: default 2 (chosen by Alexey 29.11.2026); ?v=1 = the earlier design, ?v=3 = full-width photo version. See CSS «Menu design versions».
@@ -1619,7 +2137,7 @@ textarea { min-height: 64px; resize: vertical; }
             '<img class="ph" src="' + b.cover + '" alt="" loading="lazy">' +
             '<span class="bi"><img class="lg" src="' + b.logo + '" alt="Logo de ' + esc(b.short) + '">' +
               '<span class="tx"><b>' + esc(b.name) + '</b><span class="sub">' + esc(b.tagline) + '</span>' +
-              '<span class="meta">' + c.n + ' platos y bebidas · ' + c.p + ' con foto · Mesa ' + b.table + '</span></span>' +
+              '<span class="meta">' + c.n + ' platos y bebidas · ' + (c.p ? c.p + ' con foto · ' : '') + 'Mesa ' + b.table + '</span></span>' +
               '<span class="go" aria-hidden="true">→</span></span>' +
           '</button>';
         }).join("") + '</div>' +

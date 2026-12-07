@@ -600,7 +600,7 @@ textarea { min-height: 64px; resize: vertical; }
             '<img class="ph" src="' + b.cover + '" alt="" loading="lazy">' +
             '<span class="bi"><img class="lg" src="' + b.logo + '" alt="Logo de ' + esc(b.short) + '">' +
               '<span class="tx"><b>' + esc(b.name) + '</b><span class="sub">' + esc(b.tagline) + '</span>' +
-              '<span class="meta">' + c.n + ' platos y bebidas · ' + c.p + ' con foto · Mesa ' + b.table + '</span></span>' +
+              '<span class="meta">' + c.n + ' platos y bebidas · ' + (c.p ? c.p + ' con foto · ' : '') + 'Mesa ' + b.table + '</span></span>' +
               '<span class="go" aria-hidden="true">→</span></span>' +
           '</button>';
         }).join("") + '</div>' +
