@@ -604,20 +604,51 @@ textarea { min-height: 64px; resize: vertical; }
   };
   /*END:remol*/
   /*BAR:wapa*/
-  // Wapa BCN (Tapes i Restaurant), Av. Diagonal 203, frente a Westfield Glòries, 07.12.2026.
+  // Wapa BCN (Tapes i Restaurant), Av. Diagonal 203, frente a Westfield Glòries, 07.12.2026; fotos 08.12.2026.
   // Carta: wapabcn.com/es/carta tal cual. Menú del día: solo precios publicados (los platos del día no están en la web).
-  // Sin fotos de platos en su web: solo logo y su tarjeta de redes como portada.
+  // Fotos: Google Maps (Food & drink, 112 fotos revisadas 08.12.2026), elegidas por aspecto; descartadas las de otros locales (manteles de papel de otro bar).
   var WAPA = {
     key: "wapa", dir: "wp", name: "Wapa", short: "Wapa", table: "4",
     tagline: "Tapes i restaurant · Glòries",
     address: "Wapa · Av. Diagonal, 203 · 08018 Barcelona",
     logo: "img/wp/logo.jpg", cover: "img/wp/cover.jpg",
-    source: "Carta y precios de wapabcn.com (consultado el 7 de diciembre de 2026). El local no publica fotos de sus platos.",
+    source: "Carta y precios de wapabcn.com (consultado el 7 de diciembre de 2026). Fotos de clientes en Google Maps; algunas son ilustrativas.",
     kitchen: ["Menú del día", "Desayunos en Glòries", "Entrantes fríos", "Entrantes calientes", "Tapas frías", "Tapas calientes", "Paellas y fideuá", "Carnes", "Pescados", "Pasta", "Pizzas", "Bocadillos", "Bocadillos · Precio único", "Postres"],
     upsell: ["Pan con tomate", "Croquetas de jamón", "Flan casero", "Aperol Spritz"],
     sample: [["Patatas bravas", 0, 1, ""], ["Paella mixta", 0, 2, ""], ["Moritz 7", 0, 2, ""]],
+    banners: {"Desayunos en Glòries": "b_desayunos_en_glories", "Paellas y fideuá": "b_paellas_y_fideua", "Carnes": "b_carnes", "Pizzas": "b_pizzas", "Tapas calientes": "b_tapas_calientes"},
     photos: {
-
+      "Ensalada de la huerta": "ensalada_de_la_huerta",
+      "Mejillones a la marinera": "mejillones_a_la_marinera",
+      "Pan con tomate": "pan_con_tomate",
+      "Patatas fritas": "patatas_fritas",
+      "Patatas bravas": "patatas_bravas",
+      "Salchipapas": "salchipapas",
+      "Croquetas de jamón": "croquetas_de_jamon",
+      "Rabas a la andaluza": "rabas_a_la_andaluza",
+      "Calamares a la romana": "calamares_a_la_romana",
+      "Paella marinera": "paella_marinera",
+      "Paella mixta": "paella_mixta",
+      "Hamburguesa WAPA": "hamburguesa_wapa",
+      "Bistec de Girona con guarnición": "bistec_de_girona_con_guarnicion",
+      "Entrecot de ternera (300 g) con guarnición": "entrecot_de_ternera_300_g_con_guarnici",
+      "Bacalao a la mousseline": "bacalao_a_la_mousseline",
+      "Dorada a la plancha": "dorada_a_la_plancha",
+      "Espagueti a la boloñesa": "espagueti_a_la_bolonesa",
+      "Jamón serrano": "jamon_serrano",
+      "Tortilla de patata": "tortilla_de_patata",
+      "Chorizo": "chorizo",
+      "Bikini": "bikini",
+      "Tarta de chocolate": "tarta_de_chocolate",
+      "Cortado": "cortado",
+      "Con leche": "con_leche",
+      "Coca-Cola / Coca-Cola Zero": "coca_cola_coca_cola_zero",
+      "Moritz Original (rubia)": "moritz_original_rubia",
+      "Moritz 7": "moritz_7",
+      "Corona": "corona",
+      "Montseny IPA": "montseny_ipa",
+      "Praga": "praga",
+      "Sangría": "sangria"
     },
     menu: [
       ["Menú del día", [
@@ -798,18 +829,42 @@ textarea { min-height: 64px; resize: vertical; }
   /*BAR:kuletos*/
   // Restaurant Kuletos (Familia Recasens), Carrer del Doctor Trueta 220, Poblenou, 07.12.2026.
   // Carta: PDF restaurantekuletos.com/wp-content/uploads/bsk-pdf-manager/2025/10/CARTA-KULETOS-CAS-15.pdf (impreso 16/9/25), comprobado contra el PDF.
-  // Platos sin precio (S.M., del chef, individuales) y menús Milú/Tintín no se incluyen. Sin fotos de platos: portada con su logo.
+  // Platos sin precio (S.M., del chef, individuales) y menús Milú/Tintín no se incluyen.
+  // Fotos 08.12.2026: Google Maps (del propietario 49, etiquetadas por plato 214, Food & drink 37 revisadas), elegidas por plato de la carta.
   var KULETOS = {
     key: "kuletos", dir: "ku", name: "Kuletos", short: "Kuletos", table: "4",
     tagline: "Arroces y paellas desde 1992 · Poblenou",
     address: "Kuletos · Carrer del Doctor Trueta, 220 · 08005 Barcelona",
     logo: "img/ku/logo.jpg", cover: "img/ku/cover.jpg",
-    source: "Carta y precios de restaurantekuletos.com (carta en PDF, septiembre de 2025). El local no publica fotos de sus platos.",
+    source: "Carta y precios de restaurantekuletos.com (carta en PDF, septiembre de 2025). Fotos del local y de clientes en Google Maps; algunas son ilustrativas.",
     kitchen: ["Para compartir", "Nuestra especialidad: Arroces y Paellas", "Del mar", "Las carnes", "Para acompañar", "Platos de noche", "Postres caseros"],
     upsell: ["Coca de vidrio con tomate, aceite de oliva y escamas de sal", "Patatas fritas artesanas", "Crema Catalana*", "Coulant de chocolate con helado al gusto"],
     sample: [["Bravas “Recasens” con “all i oli” de albahaca y kimchee", 0, 1, ""], ["Paella Marinera", 0, 2, ""], ["Croquetas caseras de la “iaia Dolors”", 0, 4, ""]],
+    banners: {"Nuestra especialidad: Arroces y Paellas": "b_nuestra_especialidad_arroces_y_paellas", "Las carnes": "b_las_carnes", "Del mar": "b_del_mar", "Para compartir": "b_para_compartir"},
     photos: {
-
+      "Calamarcitos de playa a la andaluza con mayonesa de lima": "calamarcitos_de_playa_a_la_andaluza_co",
+      "Humus libanés con aceite de sésamo y tostaditas": "humus_libanes_con_aceite_de_sesamo_y_t",
+      "Burrata italiana con frutos secos y salsa de miel y mostaza antigua": "burrata_italiana_con_frutos_secos_y_sa",
+      "Croquetas caseras de la “iaia Dolors”": "croquetas_caseras_de_la_iaia_dolors",
+      "Delicias de Brie con dulce de arándanos e higos": "delicias_de_brie_con_dulce_de_arandano",
+      "Bravas “Recasens” con “all i oli” de albahaca y kimchee": "bravas_recasens_con_all_i_oli_de_albah",
+      "Yummys de boniato con mayonesa trufada": "yummys_de_boniato_con_mayonesa_trufada",
+      "Parrillada de verduras con Romesco": "parrillada_de_verduras_con_romesco",
+      "Paella Marinera": "paella_marinera",
+      "Paella “Senyoret”": "paella_senyoret",
+      "Paella Vegetariana": "paella_vegetariana",
+      "Arroz Negro": "arroz_negro",
+      "Fideuá Clásica": "fideua_clasica",
+      "Fideuá Negra": "fideua_negra",
+      "Arroz caldoso de bogavante": "arroz_caldoso_de_bogavante",
+      "Morro de bacalao a la miel con “Mató” y frutos secos": "morro_de_bacalao_a_la_miel_con_mato_y",
+      "Morro de bacalao a la muselina suave con wok de verduras": "morro_de_bacalao_a_la_muselina_suave_c",
+      "Confit de pato con salsa de frutos rojos": "confit_de_pato_con_salsa_de_frutos_roj",
+      "Entrecot de ternera a la brasa con su guarnición": "entrecot_de_ternera_a_la_brasa_con_su",
+      "Solomillo de cerdo con salsa de “ceps” y parmentier": "solomillo_de_cerdo_con_salsa_de_ceps_y",
+      "Llagostins a la sal (5u)": "llagostins_a_la_sal_5u",
+      "Crema Catalana*": "crema_catalana",
+      "Coulant de chocolate con helado al gusto": "coulant_de_chocolate_con_helado_al_gus"
     },
     menu: [
       ["Para compartir", [
@@ -827,7 +882,7 @@ textarea { min-height: 64px; resize: vertical; }
         ["Parrillada de verduras con Romesco", "", 1290]]],
       ["Nuestra especialidad: Arroces y Paellas", [
         ["Paella Marinera", "(langostinos, cigalas, mejillones, almejas y sepia)", 2290],
-        ["Paella “Senyoret”", "(langostinos, mejillones, sepia, almejas y calamarcitos), todo pelado", 2450],
+        ["Paella “Senyoret”", "(langostinos, mejillones, sepia, almejas y calamarcitos) –todo pelado-", 2450],
         ["Paella Vegetariana", "(Verduras de temporada)", 1990],
         ["Arroz Negro", "(sepia, almejas y “all i oli”)", 2190],
         ["Fideuá Clásica", "(sepia, almejas y “all i oli”)", 2190],

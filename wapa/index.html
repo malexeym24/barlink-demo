@@ -351,20 +351,51 @@ textarea { min-height: 64px; resize: vertical; }
   // ===================== BARES =====================
   // Each bar sits between: build.mjs cuts a public one-bar page from these blocks (see _Demo_tools/public.json).
   /*BAR:wapa*/
-  // Wapa BCN (Tapes i Restaurant), Av. Diagonal 203, frente a Westfield Glòries, 07.12.2026.
+  // Wapa BCN (Tapes i Restaurant), Av. Diagonal 203, frente a Westfield Glòries, 07.12.2026; fotos 08.12.2026.
   // Carta: wapabcn.com/es/carta tal cual. Menú del día: solo precios publicados (los platos del día no están en la web).
-  // Sin fotos de platos en su web: solo logo y su tarjeta de redes como portada.
+  // Fotos: Google Maps (Food & drink, 112 fotos revisadas 08.12.2026), elegidas por aspecto; descartadas las de otros locales (manteles de papel de otro bar).
   var WAPA = {
     key: "wapa", dir: "wp", name: "Wapa", short: "Wapa", table: "4",
     tagline: "Tapes i restaurant · Glòries",
     address: "Wapa · Av. Diagonal, 203 · 08018 Barcelona",
     logo: "img/wp/logo.jpg", cover: "img/wp/cover.jpg",
-    source: "Carta y precios de wapabcn.com (consultado el 7 de diciembre de 2026). El local no publica fotos de sus platos.",
+    source: "Carta y precios de wapabcn.com (consultado el 7 de diciembre de 2026). Fotos de clientes en Google Maps; algunas son ilustrativas.",
     kitchen: ["Menú del día", "Desayunos en Glòries", "Entrantes fríos", "Entrantes calientes", "Tapas frías", "Tapas calientes", "Paellas y fideuá", "Carnes", "Pescados", "Pasta", "Pizzas", "Bocadillos", "Bocadillos · Precio único", "Postres"],
     upsell: ["Pan con tomate", "Croquetas de jamón", "Flan casero", "Aperol Spritz"],
     sample: [["Patatas bravas", 0, 1, ""], ["Paella mixta", 0, 2, ""], ["Moritz 7", 0, 2, ""]],
+    banners: {"Desayunos en Glòries": "b_desayunos_en_glories", "Paellas y fideuá": "b_paellas_y_fideua", "Carnes": "b_carnes", "Pizzas": "b_pizzas", "Tapas calientes": "b_tapas_calientes"},
     photos: {
-
+      "Ensalada de la huerta": "ensalada_de_la_huerta",
+      "Mejillones a la marinera": "mejillones_a_la_marinera",
+      "Pan con tomate": "pan_con_tomate",
+      "Patatas fritas": "patatas_fritas",
+      "Patatas bravas": "patatas_bravas",
+      "Salchipapas": "salchipapas",
+      "Croquetas de jamón": "croquetas_de_jamon",
+      "Rabas a la andaluza": "rabas_a_la_andaluza",
+      "Calamares a la romana": "calamares_a_la_romana",
+      "Paella marinera": "paella_marinera",
+      "Paella mixta": "paella_mixta",
+      "Hamburguesa WAPA": "hamburguesa_wapa",
+      "Bistec de Girona con guarnición": "bistec_de_girona_con_guarnicion",
+      "Entrecot de ternera (300 g) con guarnición": "entrecot_de_ternera_300_g_con_guarnici",
+      "Bacalao a la mousseline": "bacalao_a_la_mousseline",
+      "Dorada a la plancha": "dorada_a_la_plancha",
+      "Espagueti a la boloñesa": "espagueti_a_la_bolonesa",
+      "Jamón serrano": "jamon_serrano",
+      "Tortilla de patata": "tortilla_de_patata",
+      "Chorizo": "chorizo",
+      "Bikini": "bikini",
+      "Tarta de chocolate": "tarta_de_chocolate",
+      "Cortado": "cortado",
+      "Con leche": "con_leche",
+      "Coca-Cola / Coca-Cola Zero": "coca_cola_coca_cola_zero",
+      "Moritz Original (rubia)": "moritz_original_rubia",
+      "Moritz 7": "moritz_7",
+      "Corona": "corona",
+      "Montseny IPA": "montseny_ipa",
+      "Praga": "praga",
+      "Sangría": "sangria"
     },
     menu: [
       ["Menú del día", [
