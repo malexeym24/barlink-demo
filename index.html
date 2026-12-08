@@ -1064,20 +1064,53 @@ textarea { min-height: 64px; resize: vertical; }
   };
   /*END:garage*/
   /*BAR:copasyencants*/
-  // Copas y Encants (en Uber Eats: «Copas y Encants Pizza Napoletana»), Carrer de Bilbao 18-22, Poblenou, 07.12.2026.
-  // Sin web propia: carta y precios de Uber Eats (precios delivery), caña/vino/cóctel de Privateaser. Avisado en «source».
-  // Sin fotos ni logo publicados: logo y portada de texto con su nombre.
+  // Copas y Encants, Carrer de Bilbao 18-22, Poblenou. 07.12.2026, rehecho 08.12.2026.
+  // Carta: foto de la carta del local en Google Maps (agosto de 2026) + Uber Eats para lo que no sale en esa foto (entrantes, pizzas rojas, ensaladas y pasta).
+  // Fotos: del propietario en Google Maps (estudio y local), elegidas por plato.
   var COPASYENCANTS = {
     key: "copasyencants", dir: "ce", name: "Copas y Encants", short: "Copas y Encants", table: "4",
     tagline: "Pizza napoletana y tapas · Poblenou",
     address: "Copas y Encants · Carrer de Bilbao, 18-22 · 08005 Barcelona",
     logo: "img/ce/logo.jpg", cover: "img/ce/cover.jpg",
-    source: "Carta y precios de su tienda en Uber Eats (precios de entrega a domicilio; en el local pueden ser distintos). Caña, vino y cóctel: precios orientativos de Privateaser. Consultado el 7 de diciembre de 2026. El local no publica fotos ni logo: portada con su nombre.",
-    kitchen: ["Entrantes", "Pizze Classiche", "Pizze Bianche", "Insalata e Pasta", "Dolci", "Paella"],
-    upsell: ["Focaccia", "Tiramisú", "Cerveza (caña)"],
-    sample: [["Pizza Margherita", 0, 1, ""], ["Pizza Mortadella", 0, 1, ""], ["Cerveza (caña)", 0, 2, ""]],
+    source: "Carta del local (foto de agosto de 2026 en Google Maps): pizzas blancas, segundos, postres y bebidas. Entrantes, pizzas rojas, ensaladas y pasta: precios de Uber Eats (entrega a domicilio; en sala pueden ser más bajos). Fotos del local en Google Maps.",
+    kitchen: ["Entrantes", "Pizzas rojas", "Pizzas blancas", "Ensaladas y pasta", "Segundos", "Postres"],
+    upsell: ["Focaccia", "Tiramisú", "Copa Estrella Damm"],
+    sample: [["Pizza Margherita", 0, 1, ""], ["Pizza Mortadella", 0, 1, ""], ["Copa Estrella Damm", 0, 2, ""]],
     photos: {
-
+      "Bruschetta": "bruschetta",
+      "Focaccia": "focaccia",
+      "Pan de Ajo": "pan_de_ajo",
+      "Gambas al Ajillo": "gambas_al_ajillo",
+      "Mejillones al Vapor": "mejillones_al_vapor",
+      "Chorizo al Vino": "chorizo_al_vino",
+      "Chorizo Provolone": "chorizo_provolone",
+      "Albóndigas Caseras": "albondigas_caseras",
+      "Tagliere Salumi e Formaggi": "tagliere_salumi_e_formaggi",
+      "Pizza Margherita": "pizza_margherita",
+      "Pizza de Búfala": "pizza_de_bufala",
+      "Pizza Marinara": "pizza_marinara",
+      "Pizza Diavola": "pizza_diavola",
+      "Pizza Vegetariana": "pizza_vegetariana",
+      "Pizza Prosciutto Cotto": "pizza_prosciutto_cotto",
+      "Pizza Prosciutto Cotto e Funghi": "pizza_prosciutto_cotto_e_funghi",
+      "Pizza 4 Formaggi": "pizza_4_formaggi",
+      "Pizza 4 Stagioni": "pizza_4_stagioni",
+      "Pizza Calzone": "pizza_calzone",
+      "Pizza Ibérico": "pizza_iberico",
+      "Pizza Napoli": "pizza_napoli",
+      "Pizza Mortadella": "pizza_mortadella",
+      "Pizza Pancetta": "pizza_pancetta",
+      "Pizza Parma": "pizza_parma",
+      "Insalata Burrata": "insalata_burrata",
+      "Spaghetti Pesto y Atún": "spaghetti_pesto_y_atun",
+      "Entrecot de ternera, 400 g": "entrecot_de_ternera_400_g",
+      "Paella de mariscos": "paella_de_mariscos",
+      "Pizza de Nutella": "pizza_de_nutella",
+      "Cannoli siciliano": "cannoli_siciliano",
+      "Tiramisú": "tiramisu",
+      "Coca-Cola normal o zero": "coca_cola_normal_o_zero",
+      "Estrella Galicia": "estrella_galicia",
+      "Café espresso": "cafe_espresso"
     },
     menu: [
       ["Entrantes", [
@@ -1091,7 +1124,7 @@ textarea { min-height: 64px; resize: vertical; }
         ["Albóndigas Caseras", "Albóndigas de carne caseras en salsa de tomate tradicional.", 1050],
         ["Tagliere Salumi e Formaggi", "Tabla variada con una selección de embutidos y quesos italianos.", 1750]],
         "Precios de Uber Eats (entrega a domicilio)."],
-      ["Pizze Classiche", [
+      ["Pizzas rojas", [
         ["Pizza Margherita", "Pomodoro y Mozzarella.", 1350],
         ["Pizza de Búfala", "Pomodoro y Mozzarella di Búfala.", 1550],
         ["Pizza Marinara", "Pomodoro, aglio y origano.", 1200],
@@ -1105,37 +1138,95 @@ textarea { min-height: 64px; resize: vertical; }
         ["Pizza Calzone", "Pomodoro, Mozzarella, prosciutto cotto y champiñones.", 1550],
         ["Pizza de Atún y Cebolla", "Pomodoro, Mozzarella, atún y cebolla.", 1650],
         ["Pizza Ibérico", "Pomodoro, Mozzarella y jamón ibérico.", 1700],
-        ["Pizza Napoli", "Pomodoro, Mozzarella, anchoas, alcaparras y aceitunas.", 1600]]],
-      ["Pizze Bianche", [
-        ["Pizza Mortadella", "Mozzarella, mortadella y crema di pistacchio.", 1650],
-        ["Pizza Carbonara Tóppada", "Mozzarella, pancetta, huevo, Pecorino y crema de trufa.", 1750],
-        ["Pizza de Pera Gorgonzola", "Mozzarella, queso de Cabra, pera y Gorgonzola.", 1550],
-        ["Pizza Pancetta", "Mozzarella, pancetta y Parmigiano.", 1590],
-        ["Pizza Parma", "Tomate cherry, jamón de Parma, rúcula y Burrata.", 2050]]],
-      ["Insalata e Pasta", [
+        ["Pizza Napoli", "Pomodoro, Mozzarella, anchoas, alcaparras y aceitunas.", 1600]],
+        "Precios de Uber Eats (entrega a domicilio)."],
+      ["Pizzas blancas", [
+        ["Pizza Mortadella", "Mortadela, mozzarella y crema de pistacho.", 1550],
+        ["Pizza Carbonara de trufa", "Mozzarella, panceta, crema de trufa y rúcula.", 1650],
+        ["Pizza Pera y gorgonzola", "Mozzarella, pera, gorgonzola y nueces.", 1450],
+        ["Pizza Pancetta", "Mozzarella, panceta y parmigiano.", 1490],
+        ["Pizza Parma", "Tomates cherry, rúcula, jamón de Parma y burrata.", 1950]]],
+      ["Ensaladas y pasta", [
         ["Insalata Cesar", "Lechuga iceberg , pollo, pan, grana padano , salsa cesar", 1200],
         ["Insalata Burrata", "Lechuga , tomate seco , burrata , pistacho, aoev.", 1350],
         ["Spaghetti Pesto y Atún", "Spaghetti de cecco con salsa de pesto y atun del Atlantico", 1600],
         ["Tagliatelle ai fruti di mare", "Tagliatelle de cecco , gambas , mejillones,vongole , tomates cherry , Aoev , perejil", 1850],
-        ["Pasta Carbonara", "Spaghetti o macarrones, pancheta, huevos , peccorino romano , y grana padano", 1400]]],
+        ["Pasta Carbonara", "Spaghetti o macarrones, pancheta, huevos , peccorino romano , y grana padano", 1400]],
+        "Precios de Uber Eats (entrega a domicilio)."],
+      ["Segundos", [
+        ["Entrecot de ternera, 400 g", "Con patatas o ensalada.", 2250],
+        ["Milanesa de pollo", "Con salsa napolitana y patatas.", 1450],
+        ["Paella de mariscos", "Mínimo 2 personas.", 1890]],
+        "Paella de mariscos: mínimo 2 personas."],
+      ["Postres", [
+        ["Pizza de Nutella", "", 900],
+        ["Cannoli siciliano", "", 650],
+        ["Tiramisú", "", 750]]],
       ["Bebidas", [
-        ["Coca-Cola Normal", "Coca cola", 280],
-        ["Coca-Cola Zero", "Cola zero", 280],
-        ["Agua", "Agua", 200],
-        ["Fanta Naranja", "Fanta naranja", 280],
-        ["Fanta Limón", "Fanta limon", 280],
-        ["Aquarius Limón", "Bebida refrescante con electrolitos", 280]]],
-      ["Dolci", [
-        ["Pizza de Nutella", "Base de pizza fina horneada y cubierta con Nutella.", 1000],
-        ["Cannoli Siciliano", "Masa crujiente en forma de tubo rellena de crema de Ricotta dulce.", 700],
-        ["Tiramisú", "Postre casero tradicional con capas de bizcocho, café y Mascarpone.", 800]]],
-      ["Paella", [
-        ["Seafood paella", "Seafood paella , fresh ingredientes, home made.", 2100]]],
-      ["Caña, vino y cóctel", [
-        ["Cerveza (caña)", "", 200],
-        ["Copa de vino", "", 300],
-        ["Cóctel", "", 700]],
-        "Precios orientativos de Privateaser."]
+        ["Agua", "", 230],
+        ["Agua con gas", "", 330],
+        ["Coca-Cola normal o zero", "", 280],
+        ["Fanta", "", 280],
+        ["Aquarius", "", 280],
+        ["Zumo", "Melocotón, piña o naranja.", 300],
+        ["Bitter Kas", "", 300],
+        ["Nestea", "", 280],
+        ["Sprite", "", 280]]],
+      ["Cervezas", [
+        ["Copa Estrella Damm", "", 250],
+        ["Copa Turia", "", 270],
+        ["Moretti", "", 350],
+        ["Estrella Galicia", "", 270],
+        ["Daura", "", 300],
+        ["Free Damm", "", 300],
+        ["Peroni Nastro Azzurro", "", 350],
+        ["Leffe", "", 500],
+        ["Paulaner 0,5 l", "", 600],
+        ["Alhambra", "", 300],
+        ["Ichnusa", "", 350]]],
+      ["Café", [
+        ["Café espresso", "", 170],
+        ["Cortado", "", 180],
+        ["Americano", "", 220],
+        ["Cappuccino", "", 250],
+        ["Café con leche", "", 220],
+        ["Carajillo", "", 300],
+        ["Freddo", "", 350]]],
+      ["Cócteles", [
+        ["Mojito clásico", "", 800],
+        ["Mojito de frutos rojos", "", 800],
+        ["Aperol Spritz", "", 800],
+        ["Sex on the Beach", "", 800],
+        ["Espresso Martini", "", 1000]]],
+      ["Vinos", [
+        ["Copa de vino", "", 450],
+        ["Vermut rojo o blanco", "", 450],
+        ["Copa de cava", "", 400],
+        ["Faustino Rioja tinto", "Botella.", 2200],
+        ["Ramón Bilbao Verdejo", "Botella.", 2200],
+        ["Duer Brut Cava", "Botella.", 2200]]],
+      ["Combinados", [
+        ["Vodka con tónica", "", 800],
+        ["Whisky con Coca-Cola", "", 800],
+        ["Ron con Coca-Cola", "", 800]]],
+      ["Whisky", [
+        ["James Webb", "", 600],
+        ["Ballantine's", "", 600],
+        ["J&b", "", 600],
+        ["Chivas 12 años", "", 1600],
+        ["Johnnie Walker Double Black", "", 1600],
+        ["Jack Daniel's", "", 1000],
+        ["Cardhu", "", 1600],
+        ["Hibiki", "", 2500]]],
+      ["Ginebras", [
+        ["Tanqueray", "", 1000],
+        ["Bombay", "", 1000],
+        ["Hendrick's", "", 1000],
+        ["Gin Mare", "", 1100],
+        ["Roku", "", 1500],
+        ["Beefeater", "", 1200],
+        ["Bulldog", "", 1000],
+        ["Tanqueray Nº Ten", "", 1200]]]
     ]
   };
   /*END:copasyencants*/
