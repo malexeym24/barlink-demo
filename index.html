@@ -354,18 +354,43 @@ textarea { min-height: 64px; resize: vertical; }
   // Bar Nuri (Familia Nuri), Rambla del Poblenou 34, 07.12.2026.
   // Carta: PDF oficial barnuribarcelona.com/wp-content/uploads/2026/11/Carta-Bar-Nuri-Web_CAT.pdf (creado 11.11.2026), nombres en castellano tal cual; precios de sala, terraza +10%.
   // Bebidas y menú del día no están publicados: no se incluyen. Fotos de su web: fachada, cocina, arroz y fricandó (el único plato de la carta actual con foto).
+  // Fotos 08.12.2026: 226 fotos del propietario en Google Maps, elegidas por plato de la carta.
   var BARNURI = {
     key: "barnuri", dir: "bn", name: "Bar Nuri", short: "Bar Nuri", table: "4",
     tagline: "Cocina catalana con historia · Rambla del Poblenou",
     address: "Bar Nuri · Rambla del Poblenou, 34 · 08005 Barcelona",
     logo: "img/bn/logo.jpg", cover: "img/bn/cover.jpg",
-    source: "Carta y precios de barnuribarcelona.com (carta de noviembre de 2026, precios de sala; en terraza +10%). Fotos de barnuribarcelona.com. La carta publicada no incluye bebidas.",
+    source: "Carta y precios de barnuribarcelona.com (carta de noviembre de 2026, precios de sala; en terraza +10%). Fotos de barnuribarcelona.com y del propio restaurante en Google Maps; algunas son ilustrativas. La carta publicada no incluye bebidas.",
     kitchen: ["Nuestros platillos", "Los platos de Nuri", "Arroces con historia", "Postres"],
     upsell: ["Pan de coca con tomate y AOVE", "Crema catalana con carquiñolis", "Coulant de chocolate con helado de vainilla"],
     sample: [["Patatas bravas", 0, 1, ""], ["Croquetas de jamón ibérico Juan Manuel con láminas de jamón (3 uds)", 0, 1, ""], ["Fricandó de ternera con setas", 0, 2, ""]],
     banners: {"Arroces con historia": "b_arroz_mar_montana_restaurante_bar_nuri", "Los platos de Nuri": "b_cocina_plantillos_restaurant_bar_nuri"},
     photos: {
-      "Fricandó de ternera con setas": "fricando_ternera_restaurante_bar_nuri"
+      "Pan de coca con tomate y AOVE": "pan_de_coca_con_tomate_y_aove",
+      "Ensaladilla rusa con tartar de gamba blanca": "ensaladilla_rusa_con_tartar_de_gamba_b",
+      "Patatas bravas": "patatas_bravas",
+      "Croquetas de jamón ibérico Juan Manuel con láminas de jamón (3 uds)": "croquetas_de_jamon_iberico_juan_manuel",
+      "Mejillones a la plancha con ajo y perejil": "mejillones_a_la_plancha_con_ajo_y_pere",
+      "Berberechos a la plancha con refrito de ajos tiernos y salicornia": "berberechos_a_la_plancha_con_refrito_d",
+      "Calamar a la andaluza con mayonesa acevichada": "calamar_a_la_andaluza_con_mayonesa_ace",
+      "Berenjena ahumada con yogur griego, tomate seco y pistachos": "berenjena_ahumada_con_yogur_griego_tom",
+      "Flores de alcachofa a la plancha con virutas de jamón ibérico y romesco": "flores_de_alcachofa_a_la_plancha_con_v",
+      "Huevos estrellados con gambas al ajillo y patatas chips": "huevos_estrellados_con_gambas_al_ajill",
+      "Ensalada de calabaza asada con stracciatella, nueces, granada y vinagreta de naranja y mostaza": "ensalada_de_calabaza_asada_con_stracci",
+      "Coca de hojaldre con escalivada, anchoas y queso Idiazábal": "coca_de_hojaldre_con_escalivada_anchoa",
+      "Tortilla abierta con setas, alcachofas y panceta ibérica": "tortilla_abierta_con_setas_alcachofas",
+      "Fricandó de ternera con setas": "fricando_de_ternera_con_setas",
+      "Albóndigas de rabo de vacuno glaseadas con su salsa y parmentier": "albondigas_de_rabo_de_vacuno_glaseadas",
+      "Canelones de asado": "canelones_de_asado",
+      "Milanesa de pluma ibérica con patatas rotas": "milanesa_de_pluma_iberica_con_patatas",
+      "Calamar a la plancha relleno de butifarra y cebolla confitada con trinxat de la Cerdanya": "calamar_a_la_plancha_relleno_de_butifa",
+      "Arroz del señorito": "arroz_del_senorito",
+      "Arroz de fricandó de ternera con praliné de avellanas": "arroz_de_fricando_de_ternera_con_prali",
+      "Arroz de butifarra de perol, gamba roja y alioli gratinado": "arroz_de_butifarra_de_perol_gamba_roja",
+      "Crema catalana con carquiñolis": "crema_catalana_con_carquinolis",
+      "Coulant de chocolate con helado de vainilla": "coulant_de_chocolate_con_helado_de_vai",
+      "Tarta de queso con mermelada de higos": "tarta_de_queso_con_mermelada_de_higos",
+      "Helados y sorbetes": "helados_y_sorbetes"
     },
     menu: [
       ["Nuestros platillos", [
@@ -543,18 +568,45 @@ textarea { min-height: 64px; resize: vertical; }
   // Rèmol, Carrer de Bilbao 30, Poblenou, 07.12.2026.
   // Carta: remolrestaurant.com/carta, lista «Platos Más Destacados» tal cual (puede no ser la carta completa; bebidas no publicadas).
   // Fotos de su web sin nombre de plato: solo como banner de sección, no se asignan a platos.
+  // Fotos 08.12.2026: Google Maps (Food & drink 194 + etiquetas pulpo, paella, bravas 56), elegidas por plato.
   var REMOL = {
     key: "remol", dir: "rm", name: "Rèmol", short: "Rèmol", table: "4",
     tagline: "Cocina de mercado, arroces y brasa · Poblenou",
     address: "Rèmol · Carrer de Bilbao, 30 · 08005 Barcelona",
     logo: "img/rm/logo.jpg", cover: "img/rm/cover.jpg",
-    source: "Platos y precios de remolrestaurant.com («Platos más destacados», consultado el 7 de diciembre de 2026). Las fotos de su web ilustran cada sección.",
+    source: "Platos y precios de remolrestaurant.com («Platos más destacados», consultado el 7 de diciembre de 2026). Fotos de su web y de clientes en Google Maps; algunas son ilustrativas.",
     kitchen: ["Para tapear", "Verduras", "Arroces y fideos", "A la brasa... y más", "Dulce"],
     upsell: ["Croqueta de jamón Ibérico (und)", "Pastel de queso con mermelada casera de arándanos", "Copa de chocolate"],
     sample: [["Bravas de patatas cherie confitadas con hierbas", 0, 1, ""], ["Croquetas de pollo \"groc català\" y curry", 0, 1, ""], ["Paella del mar", 0, 2, ""]],
     banners: {"Para tapear": "b_clams", "Verduras": "b_grilled_vegetables_orange_sauce", "Arroces y fideos": "b_rice_with_prawns", "A la brasa... y más": "b_grilled_fish_with_grilled_lettuce", "Dulce": "b_icecream_in_wafer_cup"},
     photos: {
-
+      "Bravas de patatas cherie confitadas con hierbas": "bravas_de_patatas_cherie_confitadas_co",
+      "Croqueta de jamón Ibérico (und)": "croqueta_de_jamon_iberico_und",
+      "Croquetas de pollo \"groc català\" y curry": "croquetas_de_pollo_groc_catala_y_curry",
+      "Buñuelos de bacalao con melaza y mostaza": "bunuelos_de_bacalao_con_melaza_y_mosta",
+      "Mejillones bouchot a la marinera": "mejillones_bouchot_a_la_marinera",
+      "Gambita blanca salteada": "gambita_blanca_salteada",
+      "Cazuela de patatas, pulpo y chistorra de Navarra": "cazuela_de_patatas_pulpo_y_chistorra_d",
+      "Cogollos a la brasa con pimiento asado y ventresca de atún": "cogollos_a_la_brasa_con_pimiento_asado",
+      "Verduras a la brasa con romesco": "verduras_a_la_brasa_con_romesco",
+      "Paella de verduras asadas": "paella_de_verduras_asadas",
+      "Paella del mar": "paella_del_mar",
+      "Arroz de presa ibérica y manteca colora": "arroz_de_presa_iberica_y_manteca_color",
+      "Arroz de calamares, butifarra de perol y calçot": "arroz_de_calamares_butifarra_de_perol",
+      "Entrecot de vaca de Lugo (450grs)": "entrecot_de_vaca_de_lugo_450grs",
+      "Salmón glaseado con patatas confitadas": "salmon_glaseado_con_patatas_confitadas",
+      "Cazuela de rape con pistachos y mejillones": "cazuela_de_rape_con_pistachos_y_mejill",
+      "Pulpo a la brasa con crema de patata ahumada": "pulpo_a_la_brasa_con_crema_de_patata_a",
+      "Suquet arromescado de bacalao": "suquet_arromescado_de_bacalao",
+      "Merluza en salsa verde con almejas y espárragos": "merluza_en_salsa_verde_con_almejas_y_e",
+      "Carrilleras de cerdo ibérico, toque de chocolate y frutos rojos": "carrilleras_de_cerdo_iberico_toque_de",
+      "Bacalao con calçots y romesco": "bacalao_con_calcots_y_romesco",
+      "Pastel de queso con mermelada casera de arándanos": "pastel_de_queso_con_mermelada_casera_d",
+      "Copa de chocolate": "copa_de_chocolate",
+      "Piña colocada": "pina_colocada",
+      "Helado Sandro Desii Vainilla Mexicana": "helado_sandro_desii_vainilla_mexicana",
+      "Sorbete Sandro Desii Frambuesa silvestre": "sorbete_sandro_desii_frambuesa_silvest",
+      "Dado de chocolate 62% y naranja": "dado_de_chocolate_62_y_naranja"
     },
     menu: [
       ["Para tapear", [
@@ -924,21 +976,39 @@ textarea { min-height: 64px; resize: vertical; }
   };
   /*END:kuletos*/
   /*BAR:warike*/
-  // Warike Project, Carrer de Bilbao 24, Poblenou, 07.12.2026. En la nota del comercial: «Warke Project» (nombre deducido: no hay otro local parecido en la zona).
+  // Warike Project, Carrer de Bilbao 24, Poblenou, 07.12.2026. En la nota del comercial: «Warke Project» (nombre deducido por la calle).
   // Carta: imágenes MENUpag1/2 de warikeproject.com (mayo 2026) tal cual; cilindro con precios «e.» y «m.» como en la carta. Alérgenos entre paréntesis, como en la carta.
   // Fotos de su web (2016-2020) sin nombre de plato: portada y banners de sección.
+  // Fotos 08.12.2026: Google Maps, 71 del propietario + etiquetas (ceviche, lomo saltado, chaufa), elegidas por plato.
   var WARIKE = {
     key: "warike", dir: "wk", name: "Warike Project", short: "Warike", table: "4",
     tagline: "Cocina peruana, cebiches y cilindro · Poblenou",
     address: "Warike Project · Carrer de Bilbao, 24 · 08005 Barcelona",
     logo: "img/wk/logo.jpg", cover: "img/wk/cover.jpg",
-    source: "Carta y precios de warikeproject.com (carta de mayo de 2026). Fotos de warikeproject.com, de años anteriores; ilustran cada sección. La carta publicada no incluye bebidas.",
+    source: "Carta y precios de warikeproject.com (carta de mayo de 2026). Fotos del propio local y de clientes en Google Maps; algunas son ilustrativas. La carta publicada no incluye bebidas.",
     kitchen: ["Entrantes fríos", "Entrantes calientes (brasa)", "Cebiches & tiraditos", "Platos principales", "Cilindro", "Wok", "Guarniciones", "Postres"],
     upsell: ["Choclo brasa", "Patacones", "Tres leches"],
     sample: [["Clásico", 0, 1, ""], ["Lomo saltado", 0, 1, ""], ["Pollo al cilindro (m.)", 0, 1, ""]],
     banners: {"Cebiches & tiraditos": "b_ceviches_cuencos_cenital", "Cilindro": "b_pollo_combo", "Guarniciones": "b_choclos_mazorcas", "Entrantes calientes (brasa)": "b_mazorca_flameada_soplete"},
     photos: {
-
+      "Conchas de abanico a la brasa (Paracas, Perú) 2und": "conchas_de_abanico_a_la_brasa_paracas",
+      "Clásico": "clasico",
+      "Carretillero": "carretillero",
+      "Warike nikkei": "warike_nikkei",
+      "Chifa": "chifa",
+      "Ají amarillo": "aji_amarillo",
+      "Lomo saltado": "lomo_saltado",
+      "Seco de pato": "seco_de_pato",
+      "Pollo al cilindro (e.)": "pollo_al_cilindro_e",
+      "Pollo al cilindro (m.)": "pollo_al_cilindro_m",
+      "Cerdo al cilindro (e.)": "cerdo_al_cilindro_e",
+      "Cerdo al cilindro (m.)": "cerdo_al_cilindro_m",
+      "Combo plate": "combo_plate",
+      "Arroz chaufa de mariscos": "arroz_chaufa_de_mariscos",
+      "Arroz chaufa de cerdo al cilindro": "arroz_chaufa_de_cerdo_al_cilindro",
+      "Arroz chaufa": "arroz_chaufa",
+      "Choclo brasa": "choclo_brasa",
+      "Crema volteada": "crema_volteada"
     },
     menu: [
       ["Entrantes fríos", [

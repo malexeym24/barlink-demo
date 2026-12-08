@@ -351,21 +351,39 @@ textarea { min-height: 64px; resize: vertical; }
   // ===================== BARES =====================
   // Each bar sits between: build.mjs cuts a public one-bar page from these blocks (see _Demo_tools/public.json).
   /*BAR:warike*/
-  // Warike Project, Carrer de Bilbao 24, Poblenou, 07.12.2026. En la nota del comercial: «Warke Project» (nombre deducido: no hay otro local parecido en la zona).
+  // Warike Project, Carrer de Bilbao 24, Poblenou, 07.12.2026. En la nota del comercial: «Warke Project» (nombre deducido por la calle).
   // Carta: imágenes MENUpag1/2 de warikeproject.com (mayo 2026) tal cual; cilindro con precios «e.» y «m.» como en la carta. Alérgenos entre paréntesis, como en la carta.
   // Fotos de su web (2016-2020) sin nombre de plato: portada y banners de sección.
+  // Fotos 08.12.2026: Google Maps, 71 del propietario + etiquetas (ceviche, lomo saltado, chaufa), elegidas por plato.
   var WARIKE = {
     key: "warike", dir: "wk", name: "Warike Project", short: "Warike", table: "4",
     tagline: "Cocina peruana, cebiches y cilindro · Poblenou",
     address: "Warike Project · Carrer de Bilbao, 24 · 08005 Barcelona",
     logo: "img/wk/logo.jpg", cover: "img/wk/cover.jpg",
-    source: "Carta y precios de warikeproject.com (carta de mayo de 2026). Fotos de warikeproject.com, de años anteriores; ilustran cada sección. La carta publicada no incluye bebidas.",
+    source: "Carta y precios de warikeproject.com (carta de mayo de 2026). Fotos del propio local y de clientes en Google Maps; algunas son ilustrativas. La carta publicada no incluye bebidas.",
     kitchen: ["Entrantes fríos", "Entrantes calientes (brasa)", "Cebiches & tiraditos", "Platos principales", "Cilindro", "Wok", "Guarniciones", "Postres"],
     upsell: ["Choclo brasa", "Patacones", "Tres leches"],
     sample: [["Clásico", 0, 1, ""], ["Lomo saltado", 0, 1, ""], ["Pollo al cilindro (m.)", 0, 1, ""]],
     banners: {"Cebiches & tiraditos": "b_ceviches_cuencos_cenital", "Cilindro": "b_pollo_combo", "Guarniciones": "b_choclos_mazorcas", "Entrantes calientes (brasa)": "b_mazorca_flameada_soplete"},
     photos: {
-
+      "Conchas de abanico a la brasa (Paracas, Perú) 2und": "conchas_de_abanico_a_la_brasa_paracas",
+      "Clásico": "clasico",
+      "Carretillero": "carretillero",
+      "Warike nikkei": "warike_nikkei",
+      "Chifa": "chifa",
+      "Ají amarillo": "aji_amarillo",
+      "Lomo saltado": "lomo_saltado",
+      "Seco de pato": "seco_de_pato",
+      "Pollo al cilindro (e.)": "pollo_al_cilindro_e",
+      "Pollo al cilindro (m.)": "pollo_al_cilindro_m",
+      "Cerdo al cilindro (e.)": "cerdo_al_cilindro_e",
+      "Cerdo al cilindro (m.)": "cerdo_al_cilindro_m",
+      "Combo plate": "combo_plate",
+      "Arroz chaufa de mariscos": "arroz_chaufa_de_mariscos",
+      "Arroz chaufa de cerdo al cilindro": "arroz_chaufa_de_cerdo_al_cilindro",
+      "Arroz chaufa": "arroz_chaufa",
+      "Choclo brasa": "choclo_brasa",
+      "Crema volteada": "crema_volteada"
     },
     menu: [
       ["Entrantes fríos", [
