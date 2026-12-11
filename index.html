@@ -2718,7 +2718,176 @@ textarea { min-height: 64px; resize: vertical; }
   };
   /*END:ziacarolina*/
 
-  var BARS = [AKIRO, AKIROMADRID, BARNURI, BLUBAR, BUENASMIGAS, CABONOU, COPASYENCANTS, GARAGE, HELIOS, KULETOS, REMOL, SPORTSBAR, WAPA, WARIKE, ZIACAROLINA]; /*BARS*/
+  /*BAR:eldelmar*/
+  // Eldelmar - Hermanos Torres, Port Olímpic (Moll de Gregal, Local 3), 11.12.2026. Pantea Group. Google 4,7 (3.015 reseñas), Michelin Guide, 1 Sol Repsol 2026.
+  // Carta y precios: eldelmarhermanostorres.com/carta (leída 11.12.2026). Vinos: solo los «by glass» de su carta en Winerim (copa / botella).
+  // Según mercado (S/M) en la carta, sin precio fijo: arroz en lata de pescado o marisco del día, pescado salvaje de lonja, bogavante o langosta. Van como nota de la sección.
+  // Fotos reales: del local (propietario) y de clientes en Google Maps, 833 revisadas a mano. La botella 1583 Albariño es una foto de cliente en su mesa.
+  // Ilustrativas (generadas 11.12.2026 en su estilo): quesos, aceitunas, caviar 30 g, vitello tonnato, milhojas de colinabo, berenjena, arroz con leche, helados.
+  var ELDELMAR = {
+    key: "eldelmar", dir: "ed", name: "Eldelmar", short: "Eldelmar", table: "4",
+    tagline: "Pescado de lonja, marisco y arroces · Hermanos Torres · Port Olímpic",
+    address: "Eldelmar Hermanos Torres · Moll de Gregal, Local 3, Port Olímpic · 08005 Barcelona",
+    logo: "img/ed/logo.jpg", cover: "img/ed/cover.jpg",
+    source: "Carta y precios de eldelmarhermanostorres.com; vinos por copa de su carta en Winerim (diciembre 2026). Fotos del local y de clientes en Google Maps; algunas son ilustrativas.",
+    kitchen: ["Para empezar", "Crudos · ostras · caviar", "Clásicos de Eldelmar", "Verduras y temporada", "Pasta y fideos", "Arroces en lata", "De nuestra lonja", "Carnes a la brasa", "Postres"],
+    upsell: ["Pan de la casa", "Gilda doble Eldelmar", "Croquetas de jamón ibérico", "Torrija con helado de temporada"],
+    sample: [["Patatas bravas de los Hermanos Torres", 0, 1, ""], ["Steak tartar de picaña madurada", 0, 1, ""], ["Gramona III Lustros Brut Nature", 0, 2, ""]],
+    featured: ["Arroz en lata de rodaballo al pil-pil y almeja gallega", "Steak tartar de picaña madurada", "Patatas bravas de los Hermanos Torres", "Calamar relleno de butifarra del Perol", "Brioche con caviar Imperial Gold", "Carabinero", "Gilda doble Eldelmar", "Montadito de anchoa 00", "Stracciatella", "Torrija con helado de temporada", "Tarta de queso Nevat", "Croquetas de jamón ibérico"],
+    banners: {"Crudos · ostras · caviar": "b_ostras", "Arroces en lata": "b_arroces", "De nuestra lonja": "b_lonja", "Vinos blancos": "b_blancos", "Rosados": "b_rosados", "Vinos tintos": "b_tintos"},
+    // Design versions 2 and 3 (?v=2, ?v=3): photo on top of the menu; no professional dish photos from the restaurant, so the first row uses the best guest photos.
+    menuHero: { "2": "hero_spread", "3": "hero_room" }, rating: "4,7 ★ en Google",
+    featuredPro: ["Arroz en lata de rodaballo al pil-pil y almeja gallega", "Steak tartar de picaña madurada", "Patatas bravas de los Hermanos Torres", "Calamar relleno de butifarra del Perol", "Brioche con caviar Imperial Gold", "Carabinero", "Gilda doble Eldelmar", "Montadito de anchoa 00", "Stracciatella", "Torrija con helado de temporada", "Tarta de queso Nevat", "Croquetas de jamón ibérico"],
+    hi: ["Arroz en lata de rodaballo al pil-pil y almeja gallega", "Steak tartar de picaña madurada", "Patatas bravas de los Hermanos Torres", "Calamar relleno de butifarra del Perol", "Brioche con caviar Imperial Gold", "Carabinero", "Gilda doble Eldelmar", "Montadito de anchoa 00", "Stracciatella", "Torrija con helado de temporada", "Tarta de queso Nevat", "Croquetas de jamón ibérico"],
+    photos: {
+      "Gilda doble Eldelmar": "gilda_doble",
+      "Montadito de anchoa 00": "montadito_anchoa_00",
+      "Brioche con caviar Imperial Gold": "brioche_caviar_imperial",
+      "Cecina Wagyu ligeramente ahumada": "cecina_wagyu_ligeramente",
+      "Jamón 100% ibérico de bellota Fisán": "jamon_iberico_bellota",
+      "Nuestra selección de quesos": "seleccion_quesos",
+      "Selección de aceitunas aliñadas Eldelmar": "seleccion_aceitunas_alinadas",
+      "Coca de cristal": "coca_cristal",
+      "Pan de la casa": "pan_casa",
+      "Crudo de ventresca de atún Balfegó": "crudo_ventresca_atun",
+      "Ostra Spéciale Utah Beach": "ostra_speciale_utah",
+      "Ostra cóctel Spéciale de Claire": "ostra_coctel_speciale",
+      "Caviar Imperial Gold 30 g": "caviar_imperial_gold",
+      "Patatas bravas de los Hermanos Torres": "patatas_bravas_hermanos",
+      "Ensaladilla rusa": "ensaladilla_rusa",
+      "Steak tartar de picaña madurada": "steak_tartar_picana",
+      "Vitello tonnato de solomillo de ternera Angus": "vitello_tonnato_solomillo",
+      "Croquetas de jamón ibérico": "croquetas_jamon_iberico",
+      "Croquetas de setas y parmesano": "croquetas_setas_parmesano",
+      "Mejillones": "mejillones",
+      "Stracciatella": "stracciatella",
+      "Milhojas de colinabo asado": "milhojas_colinabo_asado",
+      "Berenjena braseada": "berenjena_braseada",
+      "Raviolone de ceps y gamba roja": "raviolone_ceps_gamba",
+      "Canelones caseros de la abuela Catalina": "canelones_caseros_abuela",
+      "Rossejat de fideos": "rossejat_fideos",
+      "Arroz en lata de rodaballo al pil-pil y almeja gallega": "arroz_lata_rodaballo",
+      "Arroz en lata de secreto ibérico": "arroz_lata_secreto",
+      "Arroz cremoso": "arroz_cremoso",
+      "Lubina salvaje a la sal de hierbas": "lubina_salvaje_sal",
+      "Lomo de bacalao extra": "lomo_bacalao_extra",
+      "Sopa de pescador": "sopa_pescador",
+      "Calamar relleno de butifarra del Perol": "calamar_relleno_butifarra",
+      "Carabinero": "carabinero",
+      "Carabineros a la Formentera": "carabineros_formentera",
+      "Chuletón de Rubia Selección LyO": "chuleton_rubia_seleccion",
+      "Lomo bajo de Black Angus": "lomo_bajo_black",
+      "Paletilla de cordero lechal": "paletilla_cordero_lechal",
+      "Cheeseburger de Wagyu a la brasa": "cheeseburger_wagyu_brasa",
+      "Tarta de queso Nevat": "tarta_queso_nevat",
+      "Torrija con helado de temporada": "torrija_helado_temporada",
+      "Mousse de chocolate, pasión y mango": "mousse_chocolate_pasion",
+      "Almendra, pera y cardamomo": "almendra_pera_cardamomo",
+      "Arroz con leche cremoso": "arroz_leche_cremoso",
+      "Lingote de avellana de Reus": "lingote_avellana_reus",
+      "Trufas de chocolate": "trufas_chocolate",
+      "Helados artesanales": "helados_artesanales",
+      "1583 Albariño de Fefiñanes": "1583_albarino_fefinanes"
+    },
+    menu: [
+      ["Para empezar", [
+        ["Gilda doble Eldelmar", "Gordal, anchoa y piparra con pimiento rojo, ligeramente picante", 750],
+        ["Montadito de anchoa 00", "Anchoa del Cantábrico sobre brioche tostado de mantequilla", 750],
+        ["Brioche con caviar Imperial Gold", "Crema agria, 10 g de caviar y cebollino", 2800],
+        ["Cecina Wagyu ligeramente ahumada", "Cecina madurada con un toque de aceite de oliva virgen extra", 3000],
+        ["Jamón 100% ibérico de bellota Fisán", "D.O. Guijuelo · seleccionado por su curación y equilibrio", 3000],
+        ["Nuestra selección de quesos", "Quesos afinados de temporada, pan de frutos secos y confituras artesanas", 2000, [["Tabla de 3 quesos", 2000], ["Tabla de 6 quesos", 3700]]],
+        ["Selección de aceitunas aliñadas Eldelmar", "", 450],
+        ["Coca de cristal", "Pan crujiente con tomate, aceite de oliva virgen extra y flor de sal", 450],
+        ["Pan de la casa", "Mantequilla ahumada · opción: alioli de mortero", 700]]],
+      ["Crudos · ostras · caviar", [
+        ["Crudo de ventresca de atún Balfegó", "Curada, con vinagreta de cítricos, bergamota y calamansi", 2950],
+        ["Ostra Spéciale Utah Beach", "Natural, aliñada (agua de tomate, piparra y pimiento biquinho) o con caviar Imperial Gold", 550, [["Natural", 550], ["Aliñada", 650], ["Con caviar Imperial Gold", 1350]]],
+        ["Ostra cóctel Spéciale de Claire", "Natural o aliñada (agua de tomate, piparra y pimiento biquinho)", 550, [["Natural", 550], ["Aliñada", 650]]],
+        ["Caviar Imperial Gold 30 g", "Brioche de mantequilla, crema agria y pistachos", 11500]]],
+      ["Clásicos de Eldelmar", [
+        ["Patatas bravas de los Hermanos Torres", "Patatas platillo crujientes con salsa brava", 1200],
+        ["Ensaladilla rusa", "Escabeche de akami de atún salvaje y huevas de trucha", 1800],
+        ["Steak tartar de picaña madurada", "Carne madurada 60 días de Cárnicas LyO, encurtidos y crujientes de pan carasau", 1900, [["Steak tartar", 1900], ["Con 10 g de caviar Imperial Gold", 4900]]],
+        ["Vitello tonnato de solomillo de ternera Angus", "Tonnato, encurtidos, katsuobushi, crujiente de pan y vinagreta de trufa", 2600],
+        ["Croquetas de jamón ibérico", "3 uds. · jamón ibérico y su velo", 1400],
+        ["Croquetas de setas y parmesano", "3 uds. · setas y parmesano curado", 1050],
+        ["Mejillones", "A la francesa con un toque cítrico", 1800]]],
+      ["Verduras y temporada", [
+        ["Stracciatella", "Tomate Monticello, aceitunas negras de Kalamata y pesto de orégano fresco", 1150],
+        ["Milhojas de colinabo asado", "Crema de raíces, emulsión de ajo negro, setas de temporada y almendra", 1500],
+        ["Berenjena braseada", "Crema de azafrán y vinagreta de especias marroquíes", 1450]]],
+      ["Pasta y fideos", [
+        ["Raviolone de ceps y gamba roja", "Homenaje a Santi Santamaria · ceps de temporada y gamba roja del Mediterráneo", 2700],
+        ["Canelones caseros de la abuela Catalina", "Gratinados con manchego", 2300],
+        ["Rossejat de fideos", "Lubina salvaje y alioli de ajo negro de Las Pedroñeras", 2600]]],
+      ["Arroces en lata", [
+        ["Arroz en lata de rodaballo al pil-pil y almeja gallega", "Rodaballo a la brasa con su pil-pil y almeja gallega al punto", 3700],
+        ["Arroz en lata de secreto ibérico", "Secreto ibérico, sofrito de carne madurada y jugos concentrados", 2700],
+        ["Arroz cremoso", "Mantecado con verduras y setas de temporada", 2350]],
+        "Arroz en lata de pescado o marisco del día, de su lonja: precio según mercado, el equipo te lo indica."],
+      ["De nuestra lonja", [
+        ["Lubina salvaje a la sal de hierbas", "Berenjena asada y meunière cítrica", 3600],
+        ["Lomo de bacalao extra", "Pil-pil, pimiento del piquillo confitado y alubias de Santa Pau", 3500],
+        ["Sopa de pescador", "Caldo intenso de pescado de roca, rape, almejas y gamba blanca", 3500],
+        ["Calamar relleno de butifarra del Perol", "Berza y piñones", 3200],
+        ["Carabinero", "A la brasa, al ajillo o con mayonesa cítrica", 2800, [["A la brasa", 2800], ["Al ajillo", 2800], ["Con mayonesa cítrica", 2800]]],
+        ["Carabineros a la Formentera", "Dos carabineros con patatas fritas, pimientos asados y huevos fritos", 6800]],
+        "Pescado salvaje de lonja, bogavante o langosta: precio según mercado, el equipo te lo indica."],
+      ["Carnes a la brasa", [
+        ["Chuletón de Rubia Selección LyO", "Precio por 100 g · madurado 60 días, con cogollos aliñados y patatas platillo a la mantequilla de hierbas", 1400],
+        ["Lomo bajo de Black Angus", "400 g · bearnesa de hinojo marino", 5900],
+        ["Paletilla de cordero lechal", "A baja temperatura y terminada a la brasa, con patatas panaderas y hierbas provenzales", 4900],
+        ["Cheeseburger de Wagyu a la brasa", "200 g · en pan brioche y patatas crujientes", 2950]]],
+      ["Postres", [
+        ["Tarta de queso Nevat", "Cremosa y horneada", 900],
+        ["Torrija con helado de temporada", "Brioche infusionado con canela y naranja, helado de temporada", 1200],
+        ["Mousse de chocolate, pasión y mango", "Chocolate 70%, fruta de la pasión, chile y jengibre, crujiente de cacao y helado de mango", 1250],
+        ["Almendra, pera y cardamomo", "Vegano y sin gluten · bizcocho de almendra y coco, pera, anís y helado de cardamomo", 950],
+        ["Arroz con leche cremoso", "Coco y fruta fresca de temporada", 950],
+        ["Lingote de avellana de Reus", "Mousse de avellana de Reus y praliné crujiente", 1000],
+        ["Trufas de chocolate", "", 600],
+        ["Helados artesanales", "Precio por bola · avellana, chocolate, sorbete de limón o vainilla de Tahití", 400]]],
+      ["Cavas y champagne", [
+        ["Celler Kripta Franc Brut Reserva", "Corpinnat · Agustí Torelló Mata · xarel·lo, parellada y macabeo", 650, [["Copa", 650], ["Botella", 3100]]],
+        ["Ars Collecta Gran Reserva Blanc de Blancs", "Cava · Codorníu · chardonnay, parellada y xarel·lo", 850, [["Copa", 850], ["Botella", 3800]]],
+        ["Ars Collecta Grand Rosé Brut Reserva", "Codorníu · pinot noir, trepat y xarel·lo", 850, [["Copa", 850], ["Botella", 3900]]],
+        ["Gramona III Lustros Brut Nature", "Gramona · 2017 · macabeo y xarel·lo", 1400, [["Copa", 1400], ["Botella", 6700]]],
+        ["Louis Roederer Collection", "Champagne · chardonnay, meunier y pinot noir", 1800, [["Copa", 1800], ["Botella", 8500]]]]],
+      ["Vinos blancos", [
+        ["Santa María de Martorelles", "Alella · Can Matons · pansa blanca", 780, [["Copa", 780], ["Botella", 3700]]],
+        ["La Vicalanda Blanco", "Rioja · Bodegas Bilbaínas · tempranillo blanco", 800, [["Copa", 800], ["Botella", 3800]]],
+        ["Edetària Selecció Blanc", "Terra Alta · garnacha blanca", 950, [["Copa", 950], ["Botella", 4500]]],
+        ["La Misión Menade", "Rueda · verdejo", 1020, [["Copa", 1020], ["Botella", 4900]]],
+        ["Finca Racons", "Costers del Segre · Tomàs Cusiné · macabeo", 1140, [["Copa", 1140], ["Botella", 5400]]],
+        ["1583 Albariño de Fefiñanes", "Rías Baixas · albariño", 1150, [["Copa", 1150], ["Botella", 5500]]],
+        ["Eva Fricke Rheingau Riesling Trocken", "Rheingau · riesling", 1200, [["Copa", 1200], ["Botella", 5600]]],
+        ["Chablis La Chanfleure", "Chablis · Louis Latour · chardonnay", 1200, [["Copa", 1200], ["Botella", 5700]]],
+        ["Milmanda", "Conca de Barberà · Familia Torres · chardonnay", 2300, [["Copa", 2300], ["Botella", 10800]]],
+        ["Kolonne Null 00 Riesling", "Sin alcohol (0,0º) · riesling", 780, [["Copa", 780], ["Botella", 3100]]]]],
+      ["Rosados", [
+        ["By.Ott Rosé", "Côtes de Provence · Domaines Ott", 810, [["Copa", 810], ["Botella", 3900]]],
+        ["Pla dels Àngels", "Priorat · Scala Dei · garnacha", 900, [["Copa", 900], ["Botella", 5000]]]]],
+      ["Vinos tintos", [
+        ["Abadal 3.9", "Pla de Bages · syrah y cabernet sauvignon", 940, [["Copa", 940], ["Botella", 4400]]],
+        ["Propiedad de la Yerga", "Rioja · Palacios Remondo · garnacha", 1140, [["Copa", 1140], ["Botella", 5200]]],
+        ["Cartoixa", "Priorat · Scala Dei · cariñena y garnacha", 1450, [["Copa", 1450], ["Botella", 6700]]],
+        ["ReVolt", "Empordà · Vins de la Memòria · cariñena", 1610, [["Copa", 1610], ["Botella", 7000]]],
+        ["Gonfaus", "Costers del Segre · Familia Torres", 1800, [["Copa", 1800], ["Botella", 7200]]],
+        ["El Nogal", "Ribera del Duero · Pago de los Capellanes · tinto fino", 2500, [["Copa", 2500], ["Botella", 11800]]]]],
+      ["Generosos y dulces", [
+        ["Hidalgo Fino", "Copa · Jerez · Emilio Hidalgo", 550],
+        ["La Riva Manzanilla Fina Miraflores Baja", "Copa · De la Riva · palomino fino", 650],
+        ["Maestro Sierra Oloroso 15 Años", "Copa · El Maestro Sierra · palomino fino", 800],
+        ["Penjat d'un Fil", "Copa · Alella · Celler Can Roda · pansa blanca", 700],
+        ["Quinta do Noval LBV Unfiltered", "Copa · Oporto · Quinta do Noval · 2019", 900],
+        ["10 Year Old Tawny", "Copa · Oporto · Quinta do Noval", 1400],
+        ["Disznókó Tokaji Aszú 5 Puttonyos", "Copa · Tokaj · 2014 · furmint y hárslevelü", 2000]]]
+    ]
+  };
+  /*END:eldelmar*/
+
+  var BARS = [AKIRO, AKIROMADRID, BARNURI, BLUBAR, BUENASMIGAS, CABONOU, COPASYENCANTS, ELDELMAR, GARAGE, HELIOS, KULETOS, REMOL, SPORTSBAR, WAPA, WARIKE, ZIACAROLINA]; /*BARS*/
   // One-bar page (public link of a single bar): no bar picker, no way to the other bars.
   var SOLO = BARS.length === 1;
   // Menu design version: default 2 (chosen by Alexey 29.11.2026); ?v=1 = the earlier design, ?v=3 = full-width photo version. See CSS «Menu design versions».
