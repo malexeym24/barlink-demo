@@ -363,23 +363,24 @@ textarea { min-height: 64px; resize: vertical; }
   // Eldelmar - Hermanos Torres, Port Olímpic (Moll de Gregal, Local 3), 11.12.2026. Pantea Group. Google 4,7 (3.015 reseñas), Michelin Guide, 1 Sol Repsol 2026.
   // Carta y precios: eldelmarhermanostorres.com/carta (leída 11.12.2026). Vinos: solo los «by glass» de su carta en Winerim (copa / botella).
   // Según mercado (S/M) en la carta, sin precio fijo: arroz en lata de pescado o marisco del día, pescado salvaje de lonja, bogavante o langosta. Van como nota de la sección.
-  // Fotos reales: del local (propietario) y de clientes en Google Maps, 833 revisadas a mano. La botella 1583 Albariño es una foto de cliente en su mesa.
-  // Ilustrativas (generadas 11.12.2026 en su estilo): quesos, aceitunas, caviar 30 g, vitello tonnato, milhojas de colinabo, berenjena, arroz con leche, helados.
+  // Fotos profesionales del propio restaurante: su web (biblioteca de medios de eldelmarhermanostorres.com) e Instagram @eldelmar_hermanostorres (carabinero, mejillones, arroz cremoso, tartar, bacalao, sopa, Formentera, lomo bajo, torrija, lingote, quesos, arroz con leche, 1583).
+  // Resto: fotos de clientes en Google Maps (833 revisadas), con retoque suave de color y nitidez. Ostras Utah Beach y stracciatella frente al mar: capturas que mandó Alexey (11.12.2026).
+  // Vinos: botella de cada vino desde su carta en Winerim, sobre fondo desenfocado de su terraza. Ilustrativas (generadas): aceitunas, caviar 30 g, vitello tonnato, milhojas, berenjena, helados.
   var ELDELMAR = {
     key: "eldelmar", dir: "ed", name: "Eldelmar", short: "Eldelmar", table: "4",
     tagline: "Pescado de lonja, marisco y arroces · Hermanos Torres · Port Olímpic",
     address: "Eldelmar Hermanos Torres · Moll de Gregal, Local 3, Port Olímpic · 08005 Barcelona",
     logo: "img/ed/logo.jpg", cover: "img/ed/cover.jpg",
-    source: "Carta y precios de eldelmarhermanostorres.com; vinos por copa de su carta en Winerim (diciembre 2026). Fotos del local y de clientes en Google Maps; algunas son ilustrativas.",
+    source: "Carta y precios de eldelmarhermanostorres.com; vinos por copa de su carta en Winerim (diciembre 2026). Fotos de su web, su Instagram y de clientes en Google Maps; algunas son ilustrativas.",
     kitchen: ["Para empezar", "Crudos · ostras · caviar", "Clásicos de Eldelmar", "Verduras y temporada", "Pasta y fideos", "Arroces en lata", "De nuestra lonja", "Carnes a la brasa", "Postres"],
     upsell: ["Pan de la casa", "Gilda doble Eldelmar", "Croquetas de jamón ibérico", "Torrija con helado de temporada"],
     sample: [["Patatas bravas de los Hermanos Torres", 0, 1, ""], ["Steak tartar de picaña madurada", 0, 1, ""], ["Gramona III Lustros Brut Nature", 0, 2, ""]],
-    featured: ["Arroz en lata de rodaballo al pil-pil y almeja gallega", "Steak tartar de picaña madurada", "Patatas bravas de los Hermanos Torres", "Calamar relleno de butifarra del Perol", "Brioche con caviar Imperial Gold", "Carabinero", "Gilda doble Eldelmar", "Montadito de anchoa 00", "Stracciatella", "Torrija con helado de temporada", "Tarta de queso Nevat", "Croquetas de jamón ibérico"],
-    banners: {"Crudos · ostras · caviar": "b_ostras", "Arroces en lata": "b_arroces", "De nuestra lonja": "b_lonja", "Vinos blancos": "b_blancos", "Rosados": "b_rosados", "Vinos tintos": "b_tintos"},
-    // Design versions 2 and 3 (?v=2, ?v=3): photo on top of the menu; no professional dish photos from the restaurant, so the first row uses the best guest photos.
+    featured: ["Carabinero", "Mejillones", "Arroz cremoso", "Steak tartar de picaña madurada", "Carabineros a la Formentera", "Ostra Spéciale Utah Beach", "Arroz en lata de rodaballo al pil-pil y almeja gallega", "Lomo bajo de Black Angus", "Torrija con helado de temporada", "Stracciatella", "Patatas bravas de los Hermanos Torres", "Lingote de avellana de Reus"],
+    banners: {"Crudos · ostras · caviar": "b_crudos", "Arroces en lata": "b_arroces", "De nuestra lonja": "b_lonja", "Carnes a la brasa": "b_carnes", "Cavas y champagne": "b_cavas", "Vinos blancos": "b_blancos", "Rosados": "b_rosados", "Vinos tintos": "b_tintos"},
+    // Design versions 2 and 3 (?v=2, ?v=3): photo on top of the menu; no professional dish photos from the restaurant, so the hero = their own sea-view terrace and facade photos (web).
     menuHero: { "2": "hero_spread", "3": "hero_room" }, rating: "4,7 ★ en Google",
-    featuredPro: ["Arroz en lata de rodaballo al pil-pil y almeja gallega", "Steak tartar de picaña madurada", "Patatas bravas de los Hermanos Torres", "Calamar relleno de butifarra del Perol", "Brioche con caviar Imperial Gold", "Carabinero", "Gilda doble Eldelmar", "Montadito de anchoa 00", "Stracciatella", "Torrija con helado de temporada", "Tarta de queso Nevat", "Croquetas de jamón ibérico"],
-    hi: ["Arroz en lata de rodaballo al pil-pil y almeja gallega", "Steak tartar de picaña madurada", "Patatas bravas de los Hermanos Torres", "Calamar relleno de butifarra del Perol", "Brioche con caviar Imperial Gold", "Carabinero", "Gilda doble Eldelmar", "Montadito de anchoa 00", "Stracciatella", "Torrija con helado de temporada", "Tarta de queso Nevat", "Croquetas de jamón ibérico"],
+    featuredPro: ["Carabinero", "Mejillones", "Arroz cremoso", "Steak tartar de picaña madurada", "Carabineros a la Formentera", "Ostra Spéciale Utah Beach", "Arroz en lata de rodaballo al pil-pil y almeja gallega", "Lomo bajo de Black Angus", "Torrija con helado de temporada", "Stracciatella", "Patatas bravas de los Hermanos Torres", "Lingote de avellana de Reus"],
+    hi: ["Carabinero", "Mejillones", "Arroz cremoso", "Steak tartar de picaña madurada", "Carabineros a la Formentera", "Ostra Spéciale Utah Beach", "Arroz en lata de rodaballo al pil-pil y almeja gallega", "Lomo bajo de Black Angus", "Torrija con helado de temporada", "Patatas bravas de los Hermanos Torres", "Lingote de avellana de Reus"],
     photos: {
       "Gilda doble Eldelmar": "gilda_doble",
       "Montadito de anchoa 00": "montadito_anchoa_00",
@@ -428,7 +429,36 @@ textarea { min-height: 64px; resize: vertical; }
       "Lingote de avellana de Reus": "lingote_avellana_reus",
       "Trufas de chocolate": "trufas_chocolate",
       "Helados artesanales": "helados_artesanales",
-      "1583 Albariño de Fefiñanes": "1583_albarino_fefinanes"
+      "Celler Kripta Franc Brut Reserva": "celler_kripta_franc",
+      "Ars Collecta Gran Reserva Blanc de Blancs": "ars_collecta_gran",
+      "Ars Collecta Grand Rosé Brut Reserva": "ars_collecta_grand",
+      "Gramona III Lustros Brut Nature": "gramona_iii_lustros",
+      "Louis Roederer Collection": "louis_roederer_collection",
+      "Santa María de Martorelles": "santa_maria_martorelles",
+      "La Vicalanda Blanco": "vicalanda_blanco",
+      "Edetària Selecció Blanc": "edetaria_seleccio_blanc",
+      "La Misión Menade": "mision_menade",
+      "Finca Racons": "finca_racons",
+      "1583 Albariño de Fefiñanes": "1583_albarino_fefinanes",
+      "Eva Fricke Rheingau Riesling Trocken": "eva_fricke_rheingau",
+      "Chablis La Chanfleure": "chablis_chanfleure",
+      "Milmanda": "milmanda",
+      "Kolonne Null 00 Riesling": "kolonne_null_00",
+      "By.Ott Rosé": "by_ott_rose",
+      "Pla dels Àngels": "pla_dels_angels",
+      "Abadal 3.9": "abadal_3_9",
+      "Propiedad de la Yerga": "propiedad_yerga",
+      "Cartoixa": "cartoixa",
+      "ReVolt": "revolt",
+      "Gonfaus": "gonfaus",
+      "El Nogal": "nogal",
+      "Hidalgo Fino": "hidalgo_fino",
+      "La Riva Manzanilla Fina Miraflores Baja": "riva_manzanilla_fina",
+      "Maestro Sierra Oloroso 15 Años": "maestro_sierra_oloroso",
+      "Penjat d'un Fil": "penjat_d_un",
+      "Quinta do Noval LBV Unfiltered": "quinta_do_noval",
+      "10 Year Old Tawny": "10_year_old",
+      "Disznókó Tokaji Aszú 5 Puttonyos": "disznoko_tokaji_aszu"
     },
     menu: [
       ["Para empezar", [
