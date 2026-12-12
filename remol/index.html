@@ -614,7 +614,7 @@ textarea { min-height: 64px; resize: vertical; }
           '<div class="muted">La carta del bar, siempre al día.</div>' +
           '<div class="table-chip"><span class="dot"></span><b>Mesa ' + B.table + '</b><span class="faint">· vinculada por QR</span></div>' +
           '<button class="cta" data-act="open-menu">Abrir la carta</button>' +
-          '<div class="foot"><span>Cómo funciona · Privacidad · Ayuda</span><span>RGPD · Solo tu nombre, solo para tu pedido</span></div>' +
+          '<div class="foot"><span>Cómo funciona · Privacidad · Ayuda</span></div>' +
         '</div>' +
       '</section>';
   }
@@ -746,12 +746,9 @@ textarea { min-height: 64px; resize: vertical; }
           '<div class="tot"><span>Total</span><span>' + fmt(total) + '</span></div>' +
           '<div class="faint" style="font-size:12px;display:block">IVA incluido.</div>' +
         '</div>' +
-        '<div><label class="lbl" for="guest-name" style="margin-top:2px">Tu nombre</label>' +
-        '<input class="field" id="guest-name" autocomplete="given-name" placeholder="Para avisarte cuando esté listo" value="' + esc(S.name) + '"></div>' +
       '</main>' +
-      '<div class="paybar"><button class="cta" id="pay" data-act="pay"' + (S.name.trim() ? "" : " disabled") + '>Pagar ' + fmt(total) + '</button>' +
+      '<div class="paybar"><button class="cta" id="pay" data-act="pay">Pagar ' + fmt(total) + '</button>' +
       '<div class="note">Pagas ahora y el pedido va directo a cocina.</div></div>';
-    $("#guest-name").addEventListener("input", function (e) { S.name = e.target.value; $("#pay").disabled = !S.name.trim(); });
   }
 
   var STEPS = [
@@ -767,11 +764,11 @@ textarea { min-height: 64px; resize: vertical; }
     app.innerHTML =
       '<header class="hdr pad"><div class="pillrow">' + demoPill() + '</div>' +
         '<div class="row"><div class="logo-s"><img src="' + B.logo + '" alt=""></div><div class="who"><b>' + esc(B.name) + '</b><span><span class="dot"></span>Mesa ' + B.table + '</span></div>' +
-        '<div class="avatar">' + esc(o.name.charAt(0).toUpperCase()) + '</div></div></header>' +
+        '<div class="avatar' + (o.name ? "" : " empty") + '" aria-hidden="true">' + (o.name ? esc(o.name.charAt(0).toUpperCase()) : "·") + '</div></div></header>' +
       '<main class="pad stack" style="padding-bottom:40px">' +
         '<div class="done"><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
           '<h1>¡Pedido enviado a cocina!</h1>' +
-          '<div class="muted">Pedido <span class="ordno">' + o.no + '</span> · ' + esc(o.name) + ' · ' + fmt(o.total) + '</div></div>' +
+          '<div class="muted">Pedido <span class="ordno">' + o.no + '</span> · ' + (o.name ? esc(o.name) + ' · ' : '') + fmt(o.total) + '</div></div>' +
         '<ol class="block track" id="track">' + trackHtml() + '</ol>' +
         '<div class="btns">' +
           '<button class="cta" data-act="kitchen">Ver el ticket que sale en cocina</button>' +
@@ -950,7 +947,7 @@ textarea { min-height: 64px; resize: vertical; }
           '<div class="sep"></div>' +
           '<div class="c big">MESA ' + B.table + '</div>' +
           '<div class="c">Pedido ' + o.no + ' · ' + hhmm(o.times[0]) + '</div>' +
-          '<div class="c">' + esc(o.name) + '</div>' +
+          (o.name ? '<div class="c">' + esc(o.name) + '</div>' : '') +
           (food.length ? '<div class="sep"></div><div style="font-weight:700">COCINA</div>' + lines(food) : "") +
           (drinks.length ? '<div class="sep"></div><div style="font-weight:700">BARRA</div>' + lines(drinks) : "") +
           '<div class="sep"></div>' +
@@ -1020,7 +1017,7 @@ textarea { min-height: 64px; resize: vertical; }
       var y = window.scrollY; render(); window.scrollTo(0, y); return;
     }
     if (act === "up-add") { var u = byId(a.getAttribute("data-id")); addToCart(u.id, 0, 1, ""); var y2 = window.scrollY; render(); window.scrollTo(0, y2); toast("Añadido: " + u.name); return; }
-    if (act === "pay") { if (!S.name.trim()) return; return openPay(); }
+    if (act === "pay") { return openPay(); }
     if (act === "kitchen") return openKitchen();
     if (act === "receipt") return openReceipt();
     if (act === "again") { S.cart = []; return go("menu"); }
