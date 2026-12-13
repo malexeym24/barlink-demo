@@ -1356,19 +1356,20 @@ textarea { min-height: 64px; resize: vertical; }
   // Carta y precios: fotos de su carta impresa en Google Maps + menú estructurado de Google (leídos 13.12.2026). Ticket del 12.12.2026 (mesa 11): Cacaolat 2,80 y copa Mahou 2,80, igual que la carta.
   // Pizzas: redonda 33 cm o pinsa romana 60x20 cm (variantes). Tónica: la carta impresa dice 2,50, el menú de Google 2,80; va la carta impresa. Combinados 8,50 sin desglose de marcas.
   // Fotos: 101 fotos de Google Maps (clientes y propietario) asignadas por ingredientes. Ilustrativas (generadas, Figma): pizzas Marinara, Bacon, Alemana, Tropical, Pugliese, Campera, Parmigiana, Ortolana; calzoni Diavolo y 4 Formaggi; empanadas; focaccias salvo Italiana; ensaladas Mediterránea y Pomodoro; parte del café y la bollería; rollo frankfurt; bocadillo de focaccia.
+  // Just Eat (13.12.2026, Come Va Pizza's, La Rambla 6): mismas pizzas, salsas y precios; allí la pinsa es 33x22 al precio de la redonda (aquí va la de la carta impresa, 60x20). Postres extra de Just Eat: cheesecakes de pistacho, Oreo y Kinder 6,00, cannoli 5,00. Sus fotos de platos llevan «Generada por IA» (de Just Eat): no se usan. El banner de la página es foto propia: va en el inicio.
   // Bebidas, café de la barra y aperitivos: fotos genéricas de otros demos (img/wp, ce, bb, gb). Red Bull y Mahou 0,0 Tostada: fotos de producto de Open Food Facts (CC BY-SA). Helados, gofres y crêpes (Instagram, mayo 2026) sin precios: no van.
   var COMEVA = {
     key: "comeva", dir: "cv", name: "Come Va?", short: "Come Va?", table: "4",
     tagline: "Pizzería napolitana y cafetería · masa artesana · El Vendrell",
     address: "Come Va? · La Rambla, 6 · 43700 El Vendrell (Tarragona)",
     logo: "img/cv/logo.jpg", cover: "img/cv/cover.jpg",
-    source: "Carta y precios de su carta en Google Maps (diciembre 2026). Fotos de clientes y del local en Google Maps; algunas son ilustrativas.",
+    source: "Carta y precios de su carta en Google Maps y de su página en Just Eat (diciembre 2026). Fotos de clientes y del local en Google Maps y de su página en Just Eat; algunas son ilustrativas.",
     kitchen: ["Pizzas Classiche", "Pizzas Selezione", "Pizzas Gourmet", "Calzoni", "La Focaccia", "Ensaladas", "Empanadas argentinas caseras", "Rosticceria siciliana", "Bocadillos", "Postres"],
     upsell: ["Empanada de carne", "La nostra cheesecake", "Mahou de barril", "Focaccia Italiana"],
     sample: [["Tartufo", 0, 1, ""], ["Margherita", 0, 1, ""], ["Mahou de barril", 1, 2, ""]],
     featured: ["Tartufo", "Bologna", "Margherita", "Carbonara", "Barbacoa", "Italiana Bianca", "Peppe", "Capricciosa", "Ensalada César", "Focaccia Italiana", "Diavola", "La nostra cheesecake"],
     banners: {"Pizzas Classiche": "b_b_horno", "Pizzas Selezione": "b_b_pinsas", "Pizzas Gourmet": "b_b_gourmet", "Ensaladas": "b_b_ensaladas", "Café": "b_b_cafe", "Bollería": "b_b_bolleria"},
-    // Design versions 2 and 3: start photo = their Tartufo pizza (Google Maps), version 3 = the facade at night.
+    // Design versions 2 and 3: start photo = their own banner from Just Eat (pizzas from above), version 3 = the facade at night.
     menuHero: { "2": "hero_spread", "3": "hero_room" }, rating: "4,4 ★ en Google",
     featuredPro: ["Tartufo", "Bologna", "Margherita", "Carbonara", "Barbacoa", "Italiana Bianca", "Peppe", "Capricciosa", "Ensalada César", "Focaccia Italiana", "Diavola", "La nostra cheesecake"],
     hi: ["Tartufo", "Bologna", "Margherita", "Carbonara", "Barbacoa", "Italiana Bianca", "Peppe", "Capricciosa", "Ensalada César", "Focaccia Italiana", "La nostra cheesecake"],
@@ -1434,6 +1435,11 @@ textarea { min-height: 64px; resize: vertical; }
       "Saltimbocca": "saltimbocca",
       "Focaccia (bocadillo)": "focaccia_bocadillo",
       "La nostra cheesecake": "la_nostra_cheesecake",
+      "Cheesecake de pistacho": "cheesecake_de_pistacho",
+      "Cheesecake Oreo": "cheesecake_oreo",
+      "Cheesecake Kinder": "cheesecake_kinder",
+      "Cannolo siciliano de ricotta": "cannolo_siciliano_de_ricotta",
+      "Cannolo siciliano de Nutella o pistacho": "cannolo_siciliano_de_nutella_o_pistach",
       "Piadipizza dulce": "piadipizza_dulce",
       "Aperol Spritz": "aperol_spritz",
       "Vermut": "vermut",
@@ -1548,16 +1554,21 @@ textarea { min-height: 64px; resize: vertical; }
         ["Empanada de atún", "Atún, cebolla, ajo, tomate, pimiento rojo, pimentón de la Vera, nuez moscada", 325],
         ["Empanada carbonara", "Mozzarella, bacon, cebolla caramelizada, nuez moscada", 325]]],
       ["Rosticceria siciliana", [
-        ["Calzone jamón y queso", "Pieza de rosticceria al horno", 325],
-        ["Rollo frankfurt", "Pieza de rosticceria al horno", 325],
-        ["Bacon y queso", "Pieza de rosticceria al horno", 325]]],
+        ["Calzone jamón y queso", "", 325],
+        ["Rollo frankfurt", "", 325],
+        ["Bacon y queso", "", 325]]],
       ["Bocadillos", [
         ["Mini clásico", "", 240],
         ["Saltimbocca", "", 650],
         ["Focaccia (bocadillo)", "", 450]]],
       ["Postres", [
-        ["La nostra cheesecake", "Hecha en casa", 450],
-        ["Piadipizza dulce", "Para compartir", 1200, [["Nutella", 1200], ["Pistacho", 1200], ["Kinder", 1200]]]]],
+        ["La nostra cheesecake", "Tarta de queso cremosa con base de galleta", 450],
+        ["Cheesecake de pistacho", "Tarta cremosa de queso con pistacho", 600],
+        ["Cheesecake Oreo", "Tarta cremosa de queso con galletas Oreo", 600],
+        ["Cheesecake Kinder", "Tarta cremosa de queso con chocolate Kinder", 600],
+        ["Cannolo siciliano de ricotta", "Tubo crujiente siciliano con ricotta cremosa", 500],
+        ["Cannolo siciliano de Nutella o pistacho", "Tubo crujiente siciliano relleno de Nutella o de crema de pistacho", 500, [["Nutella", 500], ["Pistacho", 500]]],
+        ["Piadipizza dulce", "", 1200, [["Nutella", 1200], ["Pistacho", 1200], ["Kinder", 1200]]]]],
       ["Aperitivos", [
         ["Aperol Spritz", "", 650],
         ["Vermut", "", 550],
@@ -1609,7 +1620,7 @@ textarea { min-height: 64px; resize: vertical; }
         ["Cerveza de botella", "", 350, [["Alhambra Reserva", 350], ["Alhambra 1925", 350], ["Alhambra Fermentación Lenta", 350], ["Mahou Maestra Tostada", 350], ["Mahou Especial", 350]]],
         ["Cerveza sin alcohol", "", 350, [["Mahou 0,0 Tostada", 350], ["San Miguel Magna 0,0 Tostada", 350], ["Alhambra Sin", 350]]]]],
       ["Combinados", [
-        ["Combinado", "Con refresco a elegir", 850, [["Ginebra", 850], ["Puerto de Indias", 850], ["Whisky", 850], ["Vodka", 850], ["Ron", 850], ["Destilados italianos", 850]]]]]
+        ["Combinado", "", 850, [["Ginebra", 850], ["Puerto de Indias", 850], ["Whisky", 850], ["Vodka", 850], ["Ron", 850], ["Destilados italianos", 850]]]]]
     ]
   };
   /*END:comeva*/
