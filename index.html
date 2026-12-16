@@ -1254,6 +1254,62 @@ textarea { min-height: 64px; resize: vertical; }
     ]
   };
   /*END:warike*/
+  /*BAR:farinus*/
+  // Farinus Joan XXIII, Carrer del Dr. Mallafré 3, Tarragona (frente al Hospital Joan XXIII). 16.12.2026, para la visita de Carlos Ortiz. Red Farinus (farinus.cat): Altafulla, Arrabassada, Joan XXIII, Creixell, Corsini; ticket de Rambla Vella 6 = otra tienda de la misma empresa (Farinus Pa i Cafè S.L.).
+  // El local no tiene carta con precios (solo carta de tés Moment Teo con precios tapados). Precios de tickets de Google Maps: 28.01.2026 croissant mantega 2,15, Cacaolat vidre 3,10, cafè amb llet 1,95, mini ensaïmada xoco 1,10; 05.11.2025 entrepà petit truita francesa 3,40, copa vi de la casa 2,70, croissant vegetal 3,20, te chai latte 3,50; 18.07.2026 suc de pinya Granini 2,70, tallat 1,75; 10.05.2024 cafè americà 1,85.
+  // De reseñas: carajillo con hielo 3,90 (hace ~6 meses), pan de maíz 4,50 (hace ~1 año). Ticket Farinus Rambla Vella 04.01.2026: mini croissant 0,70, artesanet xoco 0,80. Suplemento para llevar 0,20 (ticket 2023, reseñas), no incluido.
+  // Fotos: farinus.cat (interior Joan XXIII, brioxeria, entrepans, fogassa de moresc, barrots), Google Maps clientes (cafés, croissant). Ilustrativas de otros demos: chai latte, carajillo, Cacaolat, zumo, vino.
+  var FARINUS = {
+    key: "farinus", dir: "fa", name: "Farinus Joan XXIII", short: "Farinus", table: "4",
+    tagline: "Pa & Cafè · panaderos y pasteleros desde 1949 · Tarragona",
+    address: "Farinus Joan XXIII · Carrer del Dr. Mallafré, 3 · Tarragona",
+    logo: "img/fa/logo.jpg", cover: "img/fa/cover.jpg",
+    source: "Precios de tickets de este local que los clientes publicaron en Google Maps (2024-2026) y de reseñas; mini croissant y artesanet, de un ticket de Farinus Rambla Vella (enero 2026). Algunos precios pueden haber cambiado. Fotos de farinus.cat y de clientes en Google Maps; algunas son ilustrativas.",
+    kitchen: ["Salado"],
+    upsell: ["Croissant de mantequilla", "Mini croissant", "Cacaolat"],
+    sample: [["Café con leche", 0, 2, ""], ["Croissant de mantequilla", 0, 2, ""], ["Bocadillo pequeño de tortilla francesa", 0, 1, ""]],
+    featured: ["Café con leche", "Croissant de mantequilla", "Cortado", "Fogassa de maíz", "Mini croissant", "Café americano"],
+    banners: {"Cafés": "b_ban_cafe", "Bollería": "b_desayuno", "Salado": "b_entrepans", "Pan artesano": "b_barrots_de_kg_1"},
+    menuHero: { "2": "hero_brioxeria", "3": "cover" },
+    featuredPro: ["Croissant de mantequilla", "Café con leche", "Cortado", "Fogassa de maíz", "Café americano", "Mini croissant"],
+    hi: ["Café con leche", "Croissant de mantequilla", "Cortado", "Café americano", "Fogassa de maíz"],
+    photos: {
+      "Café con leche": "a35",
+      "Cortado": "a41",
+      "Café americano": "americano",
+      "Carajillo con hielo": "g_carajillo",
+      "Chai latte": "g_chai_latte",
+      "Croissant de mantequilla": "a14",
+      "Mini croissant": "brioxeria",
+      "Cacaolat": "cacaolat",
+      "Zumo de piña Granini": "g_zumo",
+      "Copa de vino de la casa": "vino_tinto",
+      "Fogassa de maíz": "fogassa_de_moresc"
+    },
+    menu: [
+      ["Cafés", [
+        ["Café con leche", "Con café recién tostado", 195],
+        ["Cortado", "", 175],
+        ["Café americano", "", 185],
+        ["Carajillo con hielo", "", 390],
+        ["Chai latte", "Té negro con especias y leche", 350]]],
+      ["Bollería", [
+        ["Croissant de mantequilla", "De su obrador artesano", 215],
+        ["Mini croissant", "Por unidad", 70],
+        ["Mini ensaimada de chocolate", "Por unidad", 110],
+        ["Artesanet de chocolate", "Por unidad", 80]]],
+      ["Salado", [
+        ["Bocadillo pequeño de tortilla francesa", "", 340],
+        ["Croissant vegetal", "Croissant salado relleno de vegetal", 320]]],
+      ["Bebidas", [
+        ["Cacaolat", "Botella de vidrio", 310],
+        ["Zumo de piña Granini", "", 270],
+        ["Copa de vino de la casa", "", 270]]],
+      ["Pan artesano", [
+        ["Fogassa de maíz", "Pan artesano de maíz, para llevar", 450]]]
+    ]
+  };
+  /*END:farinus*/
   /*BAR:garage*/
   // Garage Beer Co. Poblenou (P9), Passeig de Calvell 45, 07.12.2026; fotos y cervezas 08.12.2026.
   // Carta: garagebeer.co/menup9 tal cual (nombres pasados de mayúsculas). P9 = Poblenou según garagebeer.co/calvell45.
@@ -3190,7 +3246,7 @@ textarea { min-height: 64px; resize: vertical; }
   };
   /*END:eldelmar*/
 
-  var BARS = [AKIRO, AKIROMADRID, BARNURI, BLUBAR, BUENASMIGAS, CABONOU, COMEVA, COPASYENCANTS, ELDELMAR, GARAGE, HELIOS, KULETOS, REMOL, SPORTSBAR, WAPA, WARIKE, ZIACAROLINA]; /*BARS*/
+  var BARS = [AKIRO, AKIROMADRID, BARNURI, BLUBAR, BUENASMIGAS, CABONOU, COMEVA, COPASYENCANTS, ELDELMAR, FARINUS, GARAGE, HELIOS, KULETOS, REMOL, SPORTSBAR, WAPA, WARIKE, ZIACAROLINA]; /*BARS*/
   // One-bar page (public link of a single bar): no bar picker, no way to the other bars.
   var SOLO = BARS.length === 1;
   // Menu design version: default 2 (chosen by Alexey 29.11.2026); ?v=1 = the earlier design, ?v=3 = full-width photo version. See CSS «Menu design versions».
