@@ -1255,7 +1255,7 @@ textarea { min-height: 64px; resize: vertical; }
   };
   /*END:warike*/
   /*BAR:farinus*/
-  // Farinus Joan XXIII, Carrer del Dr. Mallafré 3, Tarragona (frente al Hospital Joan XXIII). 16.12.2026, para la visita de Carlos Ortiz. Red Farinus (farinus.cat): Altafulla, Arrabassada, Joan XXIII, Creixell, Corsini; ticket de Rambla Vella 6 = otra tienda de la misma empresa (Farinus Pa i Cafè S.L.).
+  // Farinus Joan XXIII, Carrer del Dr. Mallafré 3, Tarragona (frente al Hospital Joan XXIII). 16.12.2026. Red Farinus (farinus.cat): Altafulla, Arrabassada, Joan XXIII, Creixell, Corsini; ticket de Rambla Vella 6 = otra tienda de la misma empresa (Farinus Pa i Cafè S.L.).
   // El local no tiene carta con precios (solo carta de tés Moment Teo con precios tapados). Precios de tickets de Google Maps: 28.01.2026 croissant mantega 2,15, Cacaolat vidre 3,10, cafè amb llet 1,95, mini ensaïmada xoco 1,10; 05.11.2025 entrepà petit truita francesa 3,40, copa vi de la casa 2,70, croissant vegetal 3,20, te chai latte 3,50; 18.07.2026 suc de pinya Granini 2,70, tallat 1,75; 10.05.2024 cafè americà 1,85.
   // De reseñas: carajillo con hielo 3,90 (hace ~6 meses), pan de maíz 4,50 (hace ~1 año). Ticket Farinus Rambla Vella 04.01.2026: mini croissant 0,70, artesanet xoco 0,80. Suplemento para llevar 0,20 (ticket 2023, reseñas), no incluido.
   // Fotos (16.12, segunda pasada): Instagram @farinuspaicafe (mini croissants, taza Farinus, pizarra de panes, latte art). Fotos: farinus.cat (interior Joan XXIII, brioxeria, entrepans, fogassa de moresc, barrots), Google Maps clientes (cafés, croissant). Ilustrativas de otros demos: chai latte, carajillo, Cacaolat, zumo, vino.
@@ -1310,6 +1310,58 @@ textarea { min-height: 64px; resize: vertical; }
     ]
   };
   /*END:farinus*/
+  /*BAR:coffeetime*/
+  // Coffee Time, Carrer Pau Claris 3, Tarragona. 23.12.2026. Fuentes y lo que falta: Sales/Bares/Coffee Time Tarragona/Demo/Carta_CoffeeTime_2026-12-23.md
+  var COFFEETIME = {
+    key: "coffeetime", dir: "ct", name: "Coffee Time", short: "Coffee Time", table: "4",
+    tagline: "Mucho más que café · Tarragona",
+    address: "Coffee Time · Carrer Pau Claris, 3 · Tarragona",
+    logo: "img/ct/logo.jpg", cover: "img/ct/cover.jpg",
+    source: "Precios de los carteles del local, vistos en Google Maps y en su Instagram (2025-2026); algunos pueden haber cambiado. Es solo una parte de la carta. Fotos de su Instagram y de Google Maps; algunas son ilustrativas.",
+    kitchen: ["Brunch y arepas", "Churros con chocolate"],
+    upsell: ["Café con leche XL", "Taza de chocolate", "Ración de 5 churros"],
+    sample: [["¿Dulce o salado?", 0, 1, ""], ["5 churros + taza de chocolate", 0, 1, ""], ["Café con leche XL", 0, 2, ""]],
+    featured: ["¿Dulce o salado?", "Arepa paisa rellena", "5 churros + taza de chocolate", "Café + bikini", "Café con leche XL", "Café + vigilante argentino"],
+    banners: {"Brunch y arepas": "b_brunch", "Churros con chocolate": "b_churros", "Café + algo rico": "b_ofertas", "Cafés": "b_cafes"},
+    menuHero: { "2": "hero_mesa", "3": "hero_local" },
+    featuredPro: ["¿Dulce o salado?", "Arepa paisa rellena", "5 churros + taza de chocolate", "Café + bikini", "Café con leche XL", "Café + vigilante argentino"],
+    hi: ["¿Dulce o salado?", "Arepa paisa rellena", "5 churros + taza de chocolate", "Café + vigilante argentino", "Café + ½ bocadillo frío", "Café + bikini", "Café con leche XL"],
+    photos: {
+      "¿Dulce o salado?": "dulce_salado",
+      "Arepa paisa rellena": "arepa",
+      "5 churros + taza de chocolate": "churros_choc",
+      "Ración de 5 churros": "churros",
+      "Taza de chocolate": "chocolate",
+      "Café + vigilante argentino": "cafe_vigilante",
+      "Café + ½ bocadillo frío": "cafe_bocadillo",
+      "Café + tostada de aceite y tomate": "tostada_tomate",
+      "Café + tostada de mantequilla y mermelada": "tostada_mantequilla",
+      "Café + bikini": "cafe_bikini",
+      "Café con leche XL": "cafe_xl",
+      "British Coffee": "british",
+      "Shakerato": "shakerato"
+    },
+    menu: [
+      ["Brunch y arepas", [
+        ["¿Dulce o salado?", "Tortitas con fruta, bacon, dos huevos y mini longaniza", 850],
+        ["Arepa paisa rellena", "Pollo, pulled pork, bacon ahumado y mozzarella, con la salsa que prefieras. Incluye bebida y patatas", 1090]]],
+      ["Churros con chocolate", [
+        ["5 churros + taza de chocolate", "Crujientes por fuera, tiernos por dentro", 500],
+        ["Ración de 5 churros", "", 250],
+        ["Taza de chocolate", "Chocolate a la taza", 350]]],
+      ["Café + algo rico", [
+        ["Café + vigilante argentino", "Café con leche y bollería argentina", 250],
+        ["Café + tostada de aceite y tomate", "Con café con leche", 360],
+        ["Café + tostada de mantequilla y mermelada", "Con café con leche", 360],
+        ["Café + bikini", "Con café con leche", 380],
+        ["Café + ½ bocadillo frío", "Con café con leche", 400]]],
+      ["Cafés", [
+        ["Café con leche XL", "", 250],
+        ["British Coffee", "Café, hielo y crema de whisky", 290],
+        ["Shakerato", "Café, hielo y azúcar o edulcorante al gusto", 380]]]
+    ]
+  };
+  /*END:coffeetime*/
   /*BAR:garage*/
   // Garage Beer Co. Poblenou (P9), Passeig de Calvell 45, 07.12.2026; fotos y cervezas 08.12.2026.
   // Carta: garagebeer.co/menup9 tal cual (nombres pasados de mayúsculas). P9 = Poblenou según garagebeer.co/calvell45.
@@ -3246,7 +3298,7 @@ textarea { min-height: 64px; resize: vertical; }
   };
   /*END:eldelmar*/
 
-  var BARS = [AKIRO, AKIROMADRID, BARNURI, BLUBAR, BUENASMIGAS, CABONOU, COMEVA, COPASYENCANTS, ELDELMAR, FARINUS, GARAGE, HELIOS, KULETOS, REMOL, SPORTSBAR, WAPA, WARIKE, ZIACAROLINA]; /*BARS*/
+  var BARS = [AKIRO, AKIROMADRID, BARNURI, BLUBAR, BUENASMIGAS, CABONOU, COFFEETIME, COMEVA, COPASYENCANTS, ELDELMAR, FARINUS, GARAGE, HELIOS, KULETOS, REMOL, SPORTSBAR, WAPA, WARIKE, ZIACAROLINA]; /*BARS*/
   // One-bar page (public link of a single bar): no bar picker, no way to the other bars.
   var SOLO = BARS.length === 1;
   // Menu design version: default 2 (chosen by Alexey 29.11.2026); ?v=1 = the earlier design, ?v=3 = full-width photo version. See CSS «Menu design versions».
